@@ -37,6 +37,8 @@ Owns `build`.
 
 Build order: one complete loop, then feedback on every action (movement, hit, pickup, end), then content. Stop adding features once the loop is complete and polish what exists.
 
+Before the playtest, script two lazy players and run them: one that never touches the controls and one that repeats a single motion. If either does about as well as a careful player, the game has no skill in it; hand that to the designer as a balance problem and keep the scripted players as a test.
+
 ## Playtester
 
 Owns `playtest`. Runs in a separate context and gets the pitch, the run command, the controls and the rubric. It does not get the developer's notes or the source, and it plays freely before it judges.
@@ -47,7 +49,7 @@ Owns `playtest`. Runs in a separate context and gets the pitch, the run command,
 - `rubric_results`: `pass` or `fail` per rubric id, judged after free play.
 - `fixes`: `{"id", "severity", "status", "note"}` with severity `blocker`, `major` or `minor` and status `open`, `fixed` or `wontfix`.
 
-A playtester that drives the real build finds rendering, input and timing problems that rereading code does not.
+A playtester that drives the real build finds rendering, input and timing problems that rereading code does not. An agent playtester cannot react in real time, so it may never see the late game. Give it a recorded skilled run to watch (inputs replayed through the real controls) and let it judge the late rubric items from that.
 
 ## Changes and rounds
 
