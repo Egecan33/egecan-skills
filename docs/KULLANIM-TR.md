@@ -1,29 +1,84 @@
-# Türkçe kısa kullanım
+# Türkçe kullanım rehberi
 
-Yedi skill, seçilen araçların üzerine özgün ve kanıta dayalı iş akışları ekler. Paket araçları kurmaz, erişim anahtarı sağlamaz ve gerçek entegrasyonları otomatik çalıştırmaz.
+Egecan's Skills, kodlama ajanları (Claude Code, Codex ve `AGENTS.md` ya da Agent Skills okuyan diğer araçlar) için bir skill kataloğudur. Temel fikri şu: kurulu her skill'in açıklaması her oturumda context'te durur ve yer kaplar. Bu repo o maliyeti küçük tutmak için tasarlandı.
 
-| İhtiyaç | Skill |
+## Ne var?
+
+| Parça | İçerik |
 | --- | --- |
-| Ajan araç sırası/argüman regresyonu | `agent-trajectory-regression` |
-| Tenant izolasyonu ve RLS rol matrisi | `postgres-tenant-isolation` |
-| OpenAPI uç durumları ve sözleşme hataları | `openapi-contract-probes` |
-| Ajan/RAG izlerinde gecikme ve hata analizi | `trace-failure-diagnosis` |
-| İzinli, maskelenmiş oturumdan SOP çıkarma | `masked-session-to-sop` |
-| Kaynaklı sentetik test verisi ve sızıntı kontrolü | `grounded-synthetic-datasets` |
-| PDF tablosunda sayfa/koordinat kanıtı | `pdf-table-evidence` |
+| Çalışma anlaşması | Projenizin `AGENTS.md` dosyasına eklenen sekiz kurallık kısa bir blok |
+| Essentials paketi | Günlük mühendislik işleri için 6 skill: değişikliği kapsamla, kod tabanını haritala, kök nedeni bul, regresyon testi yaz, diff incele, bitti demeden doğrula |
+| RAG paketi | 6 skill: mimari inceleme, chunk denetimi, hibrit arama, retrieval ölçümü, kaynağa dayalı cevap, hata triyajı |
+| Ops paketi | 4 skill: Kubernetes pod teşhisi, manifest incelemesi, Dockerfile incelemesi, GitHub Actions sıkılaştırma |
+| Evidence paketi | Sabitlenmiş açık kaynak araçlar üzerine 7 dar iş akışı |
+| Router | Kataloğu diskte arayıp göreve uyan tek skill'i yükleyen tek bir skill |
 
-Önce ilgili `SKILL.md`, `references/example.md` ve `assets/case.json` dosyalarını okuyun. [Kurulum rehberindeki](INSTALLATION.md) doğru alana seçtiğiniz skill klasörünü bütünüyle kopyalayın; varsa aynı adlı dosyaları incelemeden değiştirmeyin.
+RAG ve ops skill'lerinin çoğu, yalnızca Python standart kütüphanesini kullanan bir script ile gelir. Scriptler ağa çıkmaz, başka süreç başlatmaz ve dosya yazmaz. Girdiyi okur, sonucu JSON olarak basar.
 
-Claude Code'da `/trace-failure-diagnosis`, Codex CLI/IDE'de `$trace-failure-diagnosis` ile görev verebilirsiniz. Örnek: “Bu sentetik span'lerde örtüşen süreleri iki kez saymadan gecikmeyi hesapla; eksik kanıtı belirt.”
+## Kurulum
 
-Yerel kontroller:
+En hafif seçenekten başlayın.
+
+**1. Yalnızca çalışma anlaşması**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Egecan33/egecan-skills/main/essentials/AGENTS.md >> AGENTS.md
+```
+
+**2. Router modu.** Context'te yalnızca bir skill açıklaması durur, gerisi ihtiyaç olunca diskten yüklenir.
+
+```sh
+git clone https://github.com/Egecan33/egecan-skills ~/.egecan-skills
+python3 ~/.egecan-skills/scripts/install.py router --apply
+```
+
+**3. Paketler.** Her gün kullandığınız paketleri doğrudan kurun.
+
+```sh
+python3 ~/.egecan-skills/scripts/install.py pack rag ops --apply
+```
+
+Codex için `--host codex` ekleyin. `--apply` vermezseniz komut yalnızca ne yapacağını gösterir. Var olan bir klasörün üzerine asla yazmaz. Ayrıntılar [kurulum rehberinde](INSTALLATION.md).
+
+Claude Code'da plugin olarak da kurabilirsiniz:
+
+```text
+/plugin install rag --marketplace Egecan33/egecan-skills
+```
+
+## Kullanım
+
+Skill'ler göreve göre kendiliğinden devreye girer. Adıyla çağırmak için Claude Code'da `/rag-retrieval-eval`, Codex'te `$rag-retrieval-eval` yazın.
+
+Scriptleri ajan olmadan da çalıştırabilirsiniz. Her skill klasöründe sentetik bir örnek girdi vardır:
+
+```sh
+cd ~/.egecan-skills/skills/dockerfile-review
+python3 scripts/dockerfile_lint.py assets/Dockerfile.bad
+```
+
+Router'ı denemek için:
+
+```sh
+python3 ~/.egecan-skills/skills/skill-router/scripts/route.py "pod sürekli yeniden başlıyor, exit code 137"
+```
+
+## Neler ölçüldü, neler ölçülmedi?
+
+Repodaki kontroller şunlardır:
 
 ```sh
 python3 scripts/validate_package.py
 python3 scripts/check_fixture.py
-python3 -m unittest discover -s tests -v
+python3 scripts/context_budget.py --check
+python3 scripts/eval_routing.py --check
+python3 -m unittest discover -s tests
 ```
 
-Bunlar model veya gerçek araç testleri değildir. [Değerlendirme planı](EVALUATION.md) gerçek Claude/Codex oturumlarını ayrı ölçer. Gerçek host değerlendirmeleri ve upstream entegrasyonları henüz yapılmadı.
+Bunlar skill sözleşmesini, context bütçesini, scriptlerin doğruluğunu (sentetik girdilerle) ve router'ın arama kalitesini (skill'leri görmeden yazılmış sorgularla) ölçer.
 
-Örnekler tamamen sentetiktir. Gerçek müşteri verisi, anahtar, kişisel dosya, üretim veritabanı veya izinsiz oturum kaydı kullanmayın. Özgün içerik MIT lisanslıdır; upstream lisans bildirimleri kendi koşullarını korur.
+Şunlar henüz yapılmadı: gerçek bir modelin skill'leri ne kadar doğru izlediğinin ölçümü, Claude Code ve Codex'te otomatik keşif testleri, evidence paketindeki araçların (pgTAP, Schemathesis ve diğerleri) gerçek çalıştırmaları, scriptlerin gerçek bir küme ya da gerçek bir veri kümesi üzerinde denenmesi. [Doğrulama kaydı](VALIDATION.md) neyin çalıştırıldığını tek tek yazar.
+
+## Veri ve lisans
+
+Örneklerin hepsi sentetiktir. Gerçek müşteri verisi, erişim anahtarı, kişisel dosya ya da üretim veritabanı kullanmayın. Özgün içerik MIT lisanslıdır. Evidence paketinin dayandığı araçların lisans bildirimleri kendi koşullarıyla ayrıca saklanır.

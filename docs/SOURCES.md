@@ -1,5 +1,7 @@
 # Sources and file-level license review
 
+This file covers the evidence pack, whose seven workflows are built on pinned open-source tools. The RAG and ops skills list the papers and documentation they rely on in each skill's own `references/sources.md`. The working agreement's background is at the end of this file.
+
 Reviewed on 2026-10-16 using read-only GitHub resources at the exact commits below. Remote source code was inspected as text and was not executed. The original workflows add task-specific interpretation and safety/evidence requirements; they are not claims that upstream tools natively produce those outputs.
 
 | Source | Pinned commit | Reviewed license | Upstream capability | Workflow added here |
@@ -81,3 +83,12 @@ Before copying/adapting: record repository and immutable commit; exact upstream 
 - [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html): restricted role/bypass and policy semantics.
 
 These live documentation pages are linked and summarized independently, not vendored. Installed skill-authoring, documentation, testing, Supabase and PDF guidance informed the process and is not redistributed.
+
+## Working agreement and essentials
+
+The eight-rule working agreement in `essentials/AGENTS.md` and the six essentials skills are original text. Two public sources prompted them:
+
+- [Andrej Karpathy's post on how coding models fail](https://x.com/karpathy/status/2015883857489522876): wrong assumptions that are never checked, overcomplicated code, and edits to code that was not part of the task.
+- [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), reviewed at commit [2c606141936f](https://github.com/multica-ai/andrej-karpathy-skills/commit/2c606141936f1eeef17fa3043a72095b4765b9c2) on 2026-12-05: a four-principle guideline file built on that post. Its `CLAUDE.md` at that commit is 65 lines and 358 words. No license file was present at that commit, so nothing from it is copied or adapted here. Only the general ideas, which are common engineering practice, overlap.
+
+The essentials skills were adapted from an earlier unpublished draft by the same author. [Design decisions](DESIGN.md) explains what was kept and what was added.

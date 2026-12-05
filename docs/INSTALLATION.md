@@ -1,26 +1,83 @@
-# Local installation and platform adapters
+# Installation
 
-Official documentation checked 2026-10-16. The shared `skills/` source tree uses the Agent Skills format; installation is a thin host-specific layer.
+Pick the smallest option that covers what you need. They can be combined.
 
-| Host | Project location | Personal location | Explicit invocation |
+| Option | Always in context | Best for |
+| --- | --- | --- |
+| Working agreement only | one `AGENTS.md` block | any project, any agent |
+| Router mode | one skill description | access to the whole catalog at the lowest standing cost |
+| Packs | the descriptions of the packs you choose | work you do every day |
+
+The current sizes are in the README's budget table.
+
+## 1. Working agreement
+
+Append the block to your project's `AGENTS.md`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Egecan33/egecan-skills/main/essentials/AGENTS.md >> AGENTS.md
+```
+
+From a checkout, `python3 scripts/install.py core --project <your-project> --apply` does the same and will not add it twice. If your Claude Code version does not read `AGENTS.md`, add a `CLAUDE.md` containing the single line `@AGENTS.md`.
+
+## 2. Router mode
+
+```sh
+git clone https://github.com/Egecan33/egecan-skills ~/.egecan-skills
+python3 ~/.egecan-skills/scripts/install.py router --apply
+```
+
+This links `skill-router` into `~/.claude/skills/`. Add `--host codex` for `~/.agents/skills/`, or `--dest <folder>` for a project-level skills folder. The router finds the rest of the catalog through the link, and `git pull` in the checkout updates everything.
+
+## 3. Packs
+
+```sh
+python3 ~/.egecan-skills/scripts/install.py pack rag ops --apply
+python3 ~/.egecan-skills/scripts/install.py all --apply --host codex
+```
+
+Pack names: `essentials`, `rag`, `ops`, `evidence`. Without `--apply` the command prints its plan and changes nothing. A destination that already exists is skipped, never overwritten. `--copy` makes standalone copies instead of links.
+
+### Claude Code plugins
+
+The repository is also a plugin marketplace with one plugin per pack:
+
+```text
+/plugin install essentials --marketplace Egecan33/egecan-skills
+/plugin install rag --marketplace Egecan33/egecan-skills
+/plugin install ops --marketplace Egecan33/egecan-skills
+/plugin install evidence --marketplace Egecan33/egecan-skills
+/plugin install router --marketplace Egecan33/egecan-skills
+```
+
+If your version does not accept `--marketplace`, add the marketplace first:
+
+```text
+/plugin marketplace add Egecan33/egecan-skills
+/plugin install rag@egecan-skills
+```
+
+The manifest passes `claude plugin validate`. See the validation record for what was and was not exercised.
+
+### Other installers
+
+The layout is the conventional `skills/<name>/SKILL.md`, which is what `npx skills add Egecan33/egecan-skills` and similar tools look for. That path has not been tested from this repository.
+
+### By hand
+
+Copy a whole skill folder, with its `references/`, `scripts/` and `assets/`, into the host's skills folder:
+
+| Host | Project | Personal | Explicit use |
 | --- | --- | --- | --- |
 | Claude Code | `.claude/skills/<name>/` | `~/.claude/skills/<name>/` | `/skill-name` |
-| Codex | `.agents/skills/<name>/` | `~/.agents/skills/<name>/` | `$skill-name` in CLI/IDE |
+| Codex | `.agents/skills/<name>/` | `~/.agents/skills/<name>/` | `$skill-name` |
 
-Sources: [Claude Code skills](https://code.claude.com/docs/en/skills), [OpenAI Build skills](https://learn.chatgpt.com/docs/build-skills). Codex CLI/IDE also exposes `/skills`.
+Host locations were checked against the hosts' documentation on 2026-10-16: [Claude Code skills](https://code.claude.com/docs/en/skills), [OpenAI Build skills](https://learn.chatgpt.com/docs/build-skills).
 
-## Manual install
+## Uninstall
 
-1. Read the selected `skills/<name>/SKILL.md`, its example and source references.
-2. Inspect the destination for an existing directory with the same name. Resolve a collision deliberately before copying.
-3. Copy the entire selected skill directory, retaining `references/` and `assets/`, under one location from the table. The repository root is not itself a skill.
-4. Start a fresh session if discovery is stale. Confirm the loaded file path and run a synthetic behavior case before trusting automatic selection.
-5. Install external tools only when a task needs actual execution and scope allows it; consult the pinned source and current dependency documentation first.
+Remove the link or folder you installed from the host's skills folder, and delete the block between `essentials:start` and `essentials:end` from `AGENTS.md`. Nothing else was changed.
 
-To uninstall a manual copy, identify and remove only that installed skill directory after preserving any local edits. Nothing in this repository installs itself or edits user settings.
+## What the scripts need
 
-## Distribution
-
-OpenAI recommends plugins for reusable distribution. Its current portable packaging uses root `plugin.json` with `skills/`; a Codex compatibility manifest is a separate option. See [package your plugin](https://developers.openai.com/plugins/build/plugins) and [supported plugin surfaces](https://learn.chatgpt.com/docs/plugins). Plugin catalog submission is separate from publishing this GitHub source. No catalog manifest or submission is included in this first release; direct skill folders are the tested static artifact.
-
-Claude plugin packaging is a separate adapter, and its manifest is not assumed interchangeable with OpenAI's. Claude.ai/Cowork/API uploads are outside the initial runtime target. A local Claude Code personal directory does not install to those services.
+Python 3.10 or newer, standard library only. Nothing is installed, nothing is downloaded. The upstream tools named by the evidence pack (pgTAP, Schemathesis and so on) are needed only if you run those tools for real; see [compatibility](COMPATIBILITY.md).

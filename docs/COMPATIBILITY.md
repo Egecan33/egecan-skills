@@ -1,6 +1,6 @@
 # Compatibility and dependencies
 
-The portable entry point is YAML frontmatter plus Markdown. This package deliberately uses only `name` and `description`; names agree with directory names. Each skill's relative references and synthetic asset travel with it. See the [Agent Skills specification](https://agentskills.io/specification).
+The portable entry point is YAML frontmatter plus Markdown. This package deliberately uses only `name` and `description`; names agree with directory names. Each skill's relative references, scripts and synthetic samples travel with it. See the [Agent Skills specification](https://agentskills.io/specification).
 
 | Layer | What is established | What remains unverified |
 | --- | --- | --- |
@@ -8,11 +8,23 @@ The portable entry point is YAML frontmatter plus Markdown. This package deliber
 | Local discovery paths | Verified against host documentation | Actual Claude Code and Codex loading |
 | Workflow examples | Original synthetic cases and negative controls | Model execution and trigger accuracy |
 | Tool integrations | Pinned source/API references and explicit prerequisites | Installed-library behavior in this environment |
-| Plugin distribution | Documented separately | Manifests, catalogs and submission |
+| Bundled scripts | Unit tests on synthetic inputs, static safety check | Behavior on real clusters, registries, corpora and repositories |
+| Skill router | Retrieval metrics on held-out queries, link and copy installs | Whether a given host and model follow the routing workflow |
+| Plugin distribution | Claude Code marketplace manifest passes `claude plugin validate` | An install from GitHub, other catalogs and submission |
 
-No host variables, command interpolation, allowed-tools grants, hooks or MCP server configuration are bundled. Implicit selection remains controlled by the host.
+No host variables, command interpolation, allowed-tools grants, hooks or MCP server configuration are bundled. Bundled scripts need Python 3.10 or newer and nothing else. Implicit selection remains controlled by the host.
 
-## Execution prerequisites by workflow
+## What each pack needs
+
+| Pack | Needed to use it | Needed only to produce inputs |
+| --- | --- | --- |
+| Essentials | Nothing | Nothing |
+| RAG | Python 3.10+ for the scripts | Your own chunks, runs, relevance labels and answers as JSON or JSONL |
+| Ops | Python 3.10+ for the linters | `kubectl` to export pods, events and manifests as JSON |
+| Router | Python 3.10+ and the catalog on disk | Nothing |
+| Evidence | See the table below | See the table below |
+
+## Execution prerequisites for the evidence pack
 
 | Workflow | Needed for real execution | Useful fallback |
 | --- | --- | --- |

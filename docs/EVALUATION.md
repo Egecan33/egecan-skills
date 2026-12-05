@@ -1,12 +1,35 @@
 # Validation and evaluation design
 
-Keep three evidence layers separate. The source tree alone cannot establish host compatibility or model quality.
+Keep the evidence layers separate. The source tree alone cannot establish host compatibility or model quality.
+
+| Layer | Status |
+| --- | --- |
+| Skill contract, budgets, script safety | Run in CI |
+| Bundled scripts on synthetic inputs | Run in CI |
+| Router retrieval on held-out queries | Run in CI |
+| Evidence-pack teaching fixtures | Run in CI |
+| Upstream tool integrations | Not run |
+| Host discovery and model behavior | Not run |
+
+## Router retrieval evaluation
+
+The router is evaluated as a retrieval system: the catalog is the corpus, a task description is the query and the right skill is the relevant document. `scripts/eval_routing.py` produces every number the README reports.
+
+**Queries.** `evals/routing/queries.jsonl` holds 160 queries: six per routable skill (four English, two Turkish) and 22 that no skill should answer. They were written by a separate agent that was given a Turkish paraphrase of each skill's purpose and was told not to open the repository. It saw no skill text, no description and no search hint. A third of the positives are deliberately confusable with a neighboring skill. The evidence pack's 28 older routing prompts from `evals/cases.json` are included as well; their negatives are near misses for one named skill, so they are scored as "the named skill must not be ranked first".
+
+**Split.** Queries are divided in half by a hash of their id. Any change to tokenization, weights or thresholds is judged on the dev half. The README reports the test half, and `evals/routing/thresholds.json` sets floors on it that CI enforces.
+
+**Measures.** For positives: how often the right skill is ranked first, how often it is in the top three (what the agent actually reads), and mean reciprocal rank over the first five. For out-of-scope queries: the share flagged `confident: false`. Results are broken down by language, and each ranker is scored alone against the fusion.
+
+**Leak guard.** The validator rejects any query whose text appears in a skill file or in the catalog hints, so the queries cannot quietly become part of the index.
+
+**What this does not show.** It measures the search, not the agent. Whether a model picks the right candidate from three descriptions, declines a near miss, or follows the routed skill well is a behavior question that needs a host and a model. That has not been run. The query author was a language model working from a paraphrase, not a population of real users, so real wording will differ.
 
 ## 1. Offline package and fixture checks
 
-`validate_package.py` checks this package's narrow two-field frontmatter profile, names, inline relative links, JSON structure, source/license pins, file hygiene, and evaluation coverage. It is not a general YAML/Markdown parser, an official validator or a complete secret scanner. It never fetches remote links or runs upstream code.
+`validate_package.py` checks the two-field frontmatter profile, the context budgets, catalog membership, inline relative links, bundled-script safety (standard library only, no network, subprocess or writes, by a static check of each script's syntax tree), routing data, source and license pins, file hygiene and evaluation coverage. It is not a general YAML/Markdown parser, an official validator or a complete secret scanner. It never fetches remote links or runs upstream code.
 
-`check_fixture.py` checks 33 original normalized teaching scenarios across seven workflows, including negative controls. Installed `skills/*/assets/case.json` files contain task data; case verdicts and hand-authored answer oracles live separately in `evals/oracles/teaching.json`, which the local checker loads evaluator-side. The grounded-dataset source includes a locator-to-text inventory: a nonempty but nonexistent or empty-text locator fails provenance validation. Locator existence does not establish answer entailment.
+`check_fixture.py` checks 33 original normalized teaching scenarios across the seven evidence workflows, including negative controls. Installed `skills/*/assets/case.json` files contain task data; case verdicts and hand-authored answer oracles live separately in `evals/oracles/teaching.json`, which the local checker loads evaluator-side. The grounded-dataset source includes a locator-to-text inventory: a nonempty but nonexistent or empty-text locator fails provenance validation. Locator existence does not establish answer entailment.
 
 These are teaching-case invariants: simplified call comparison, reported row-set auditing, one integer-property API contract, span interval unions, session evidence references, hand-authored answer oracles, and mock PDF cell ledgers. They are not substitutes for upstream libraries or general domain validators. JSON does not execute RLS, render PDFs, replay rrweb, or prove semantic entailment. Worked prose examples intentionally explain outcomes and are not blind evaluation tasks.
 
@@ -28,7 +51,7 @@ Record exact dependency versions and commands. Missing dependencies are a not-ru
 
 ## 3. Real host/behavior evaluations — not run
 
-`evals/cases.json` is an **evaluator manifest**, schema version 2: 28 routing prompts and seven behavior tasks. A behavior entry points to an input-only file in `evals/inputs/` and evaluator-only assertions/outcomes in `evals/oracles/behavior.json`. Each oracle is bound to the input's SHA-256 so a changed input requires deliberate re-review. Model inputs contain no grading labels, oracle answers, or evaluator assertions.
+`evals/cases.json` is the evidence pack's **evaluator manifest**, schema version 2: 28 routing prompts and seven behavior tasks. The essentials, RAG and ops skills have no behavior tasks yet. A behavior entry points to an input-only file in `evals/inputs/` and evaluator-only assertions/outcomes in `evals/oracles/behavior.json`. Each oracle is bound to the input's SHA-256 so a changed input requires deliberate re-review. Model inputs contain no grading labels, oracle answers, or evaluator assertions.
 
 The seven `held-out-v1` inputs use different records, quantities, source IDs/text, spans, sessions and coordinates from installed teaching examples. For example, the trace task has a different timeline and the dataset task uses a different source window and a missing locator. These are separate from the teaching checks; the offline checker does not grade model outputs on these tasks. The fixtures are public and cannot establish that the model has never encountered their content elsewhere.
 
