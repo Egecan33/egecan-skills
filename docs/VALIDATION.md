@@ -15,6 +15,8 @@ Checked 2026-12-05 on macOS with Python 3.11.5 and Claude Code 2.1.331. Everythi
 | Workflow self-check | `python3 skills/github-actions-hardening/scripts/workflow_lint.py .github/workflows/validate.yml` | 0 findings |
 | Plugin manifest | `claude plugin validate .` | Passed |
 | Plugin install from a local checkout | `claude plugin marketplace add <checkout>`, then `claude plugin install router@egecan-skills` and `rag@egecan-skills`, in an empty configuration folder | Both installed. `route.py` run from the plugin cache found the catalog and returned `k8s-workload-triage` first for a CrashLoopBackOff query |
+| Plugin install from GitHub | `claude plugin marketplace add Egecan33/egecan-skills`, then `claude plugin install ops@egecan-skills` and `router@egecan-skills`, in an empty configuration folder, against commit 36b4c04 | Both installed; `route.py` from the plugin cache returned `dockerfile-review` first for a Dockerfile query |
+| GitHub Actions | `.github/workflows/validate.yml` on commit 36b4c04 | Passed on Python 3.10 and 3.13 |
 
 ## Routing numbers
 
@@ -35,12 +37,10 @@ Two results that do not flatter the design, kept on purpose:
 | --- | --- |
 | Any evaluation with a model | Whether an agent follows these skills better than it works without them, and whether the working agreement changes behavior. No such claim is made |
 | Host discovery and trigger tests | Whether Claude Code or Codex picks the right skill from its description in a live session. The 28 trigger prompts and 7 behavior tasks in `evals/` are prepared, not executed |
-| Plugin install from GitHub | Only the local-checkout path above was exercised |
 | `npx skills add` and other third-party installers | Documented as untested |
 | The ops scripts against a real cluster, registry or image build | They were run on the sample JSON, Dockerfiles and workflows in `assets/` only |
 | The RAG scripts against a real corpus or retriever | Sample data only. The metric code is unit-tested against hand-computed values |
 | Upstream tools of the evidence pack | No SQL, HTTP fuzzing, trace instrumentation, replay or PDF extraction was executed |
-| GitHub Actions on this commit | See the Actions tab for the run of `.github/workflows/validate.yml` |
 
 ## Reproduce
 
