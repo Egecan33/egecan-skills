@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "name": "egecan-skills",
+  "version": "1.0.0",
+  "packs": {
+    "essentials": {
+      "title": "Essentials",
+      "summary": "Six everyday engineering workflows that back the AGENTS.md working agreement.",
+      "skills": [
+        "scope-change",
+        "map-codebase",
+        "debug-root-cause",
+        "write-regression-test",
+        "review-diff",
+        "verify-done"
+      ]
+    },
+    "rag": {
+      "title": "RAG",
+      "summary": "Design, chunking, hybrid retrieval, evaluation, grounded answers and failure triage for retrieval-augmented generation, each with a dependency-free script.",
+      "skills": [
+        "rag-design-review",
+        "rag-chunking-audit",
+        "rag-hybrid-retrieval",
+        "rag-retrieval-eval",
+        "rag-grounded-answers",
+        "rag-failure-triage"
+      ]
+    },
+    "ops": {
+      "title": "Ops",
+      "summary": "Kubernetes triage and manifest review, Dockerfile review and GitHub Actions hardening, each with a dependency-free linter.",
+      "skills": [
+        "k8s-workload-triage",
+        "k8s-manifest-review",
+        "dockerfile-review",
+        "github-actions-hardening"
+      ]
+    },
+    "evidence": {
+      "title": "Evidence",
+      "summary": "Seven narrow workflows built on pinned open-source tools, where every finding has to point at its evidence.",
+      "skills": [
+        "agent-trajectory-regression",
+        "postgres-tenant-isolation",
+        "openapi-contract-probes",
+        "trace-failure-diagnosis",
+        "masked-session-to-sop",
+        "grounded-synthetic-datasets",
+        "pdf-table-evidence"
+      ]
+    },
+    "router": {
+      "title": "Router",
+      "summary": "One always-on skill that searches the catalog and loads the skill a task needs.",
+      "skills": [
+        "skill-router"
+      ]
+    }
+  },
+  "hints": {
+    "scope-change": [
+      "plan a change",
+      "requirements unclear",
+      "acceptance criteria",
+      "definition of done",
+      "before coding",
+      "implementation plan",
+      "ambiguous request",
+      "değişiklik planı",
+      "kabul kriteri",
+      "kapsam belirle",
+      "gereksinim belirsiz",
+      "nereden başlamalı"
+    ],
+    "map-codebase": [
+      "unfamiliar repo",
+      "where is this handled",
+      "entry point",
+      "data flow",
+      "impact analysis",
+      "call graph",
+      "onboarding to a codebase",
+      "kod tabanını tanı",
+      "nerede tanımlı",
+      "veri akışı",
+      "etki analizi",
+      "hangi dosyalar etkilenir"
+    ],
+    "debug-root-cause": [
+      "bug",
+      "failing test",
+      "flaky",
+      "intermittent",
+      "stack trace",
+      "exception",
+      "worked yesterday",
+      "hata ayıkla",
+      "test patlıyor",
+      "bazen çalışıyor bazen çalışmıyor",
+      "kök neden",
+      "neden bozuldu"
+    ],
+    "write-regression-test": [
+      "add a test for this bug",
+      "regression test",
+      "unit test",
+      "test case design",
+      "edge cases",
+      "prevent it from happening again",
+      "test yaz",
+      "regresyon testi",
+      "birim testi",
+      "hata tekrar olmasın",
+      "sınır durumları"
+    ],
+    "review-diff": [
+      "code review",
+      "pull request review",
+      "PR",
+      "review my changes",
+      "git diff",
+      "merge request",
+      "kod incelemesi",
+      "PR incele",
+      "değişiklikleri gözden geçir",
+      "diff kontrol"
+    ],
+    "verify-done": [
+      "is it done",
+      "ready to ship",
+      "double check",
+      "acceptance check",
+      "did the fix work",
+      "before I commit",
+      "confirm it works",
+      "bitti mi kontrol et",
+      "doğrula",
+      "teslim öncesi kontrol",
+      "çalıştığından emin ol",
+      "tamamlandı mı"
+    ],
+    "agent-trajectory-regression": [
+      "tool call order",
+      "tool arguments changed",
+      "agent trace comparison",
+      "trajectory eval",
+      "agent regression",
+      "function calling",
+      "ajan araç çağrısı sırası",
+      "araç argümanı değişti",
+      "ajan izi karşılaştır",
+      "trajektori"
+    ],
+    "postgres-tenant-isolation": [
+      "row level security",
+      "RLS policy",
+      "multi-tenant",
+      "tenant leak",
+      "pgTAP",
+      "Supabase policies",
+      "cross-tenant access",
+      "satır düzeyi güvenlik",
+      "kiracı izolasyonu",
+      "başka müşterinin verisi görünüyor",
+      "çok kiracılı"
+    ],
+    "openapi-contract-probes": [
+      "OpenAPI",
+      "Swagger",
+      "API fuzzing",
+      "schema validation",
+      "contract test",
+      "Schemathesis",
+      "property-based API test",
+      "API sözleşme testi",
+      "şema uyumsuzluğu",
+      "uç durum istekleri"
+    ],
+    "trace-failure-diagnosis": [
+      "spans",
+      "latency",
+      "OpenTelemetry",
+      "OpenInference",
+      "slow request",
+      "trace export",
+      "p95",
+      "retry storm",
+      "izleme verisi",
+      "gecikme analizi",
+      "span süresi",
+      "yavaş istek"
+    ],
+    "masked-session-to-sop": [
+      "session recording",
+      "rrweb",
+      "screen recording to steps",
+      "standard operating procedure",
+      "SOP",
+      "document a UI workflow",
+      "oturum kaydı",
+      "adım adım prosedür",
+      "süreç dokümanı",
+      "ekran kaydından talimat"
+    ],
+    "grounded-synthetic-datasets": [
+      "synthetic data",
+      "generate QA pairs",
+      "eval dataset",
+      "question generation",
+      "Curator",
+      "data leakage",
+      "provenance",
+      "sentetik veri",
+      "soru cevap seti üret",
+      "değerlendirme veri seti",
+      "veri sızıntısı"
+    ],
+    "pdf-table-evidence": [
+      "PDF table extraction",
+      "pdfplumber",
+      "extract tables",
+      "invoice table",
+      "cell coordinates",
+      "page number citation",
+      "PDF tablo çıkarma",
+      "tablodan veri çek",
+      "hücre koordinatı",
+      "sayfa referansı"
+    ],
+    "rag-design-review": [
+      "RAG architecture review",
+      "retrieval vs long context window",
+      "RAG vs fine-tuning",
+      "agentic search vs pipeline",
+      "GraphRAG global questions",
+      "permission filtering in retrieval",
+      "index freshness re-indexing plan",
+      "RAG mimarisi tasarım incelemesi",
+      "RAG ya da fine-tuning seçimi",
+      "erişim yetkisi retrieval aşamasında",
+      "gecikme ve maliyet bütçesi",
+      "sıfırdan RAG sistemi planı"
+    ],
+    "rag-chunking-audit": [
+      "chunk size too big or small",
+      "chunks cut mid-sentence",
+      "table split across chunks",
+      "broken code block in chunk",
+      "duplicate chunks in index",
+      "chunk overlap setting",
+      "parent-child small-to-big chunking",
+      "chunk boyutu ayarı",
+      "parçalar cümle ortasında bölünüyor",
+      "tablo chunk'larda parçalanmış",
+      "tekrarlayan chunk'lar",
+      "bağlamı olmayan parçalar"
+    ],
+    "rag-hybrid-retrieval": [
+      "hybrid search BM25 plus vectors",
+      "reciprocal rank fusion RRF",
+      "embedding search misses error codes",
+      "exact match product ID not found",
+      "keyword plus semantic search",
+      "combine sparse and dense scores",
+      "cross-encoder reranker after fusion",
+      "hibrit arama BM25 ve vektör",
+      "vektör arama hata kodunu bulamıyor",
+      "anahtar kelime ve anlamsal arama birleştirme",
+      "sıralama birleştirme RRF"
+    ],
+    "rag-retrieval-eval": [
+      "recall@k nDCG MRR",
+      "retrieval metrics with confidence interval",
+      "qrels labeled query set",
+      "compare two retrievers significance",
+      "paired bootstrap retrieval",
+      "new embedding model better or worse",
+      "golden set for search quality",
+      "retrieval başarısını ölçme",
+      "etiketli sorgu seti oluşturma",
+      "iki retriever karşılaştırma anlamlılık",
+      "arama kalitesi metrikleri",
+      "hit rate isabet oranı"
+    ],
+    "rag-grounded-answers": [
+      "hallucinated citations",
+      "answer cites wrong source",
+      "quote not in the document",
+      "model should say I don't know",
+      "claim-level citations verbatim quotes",
+      "groundedness faithfulness check",
+      "abstain when no evidence",
+      "uydurma kaynak gösteriyor",
+      "cevap belgeye dayanmıyor",
+      "bilmiyorum demesi gerekirken uyduruyor",
+      "alıntı doğrulama",
+      "halüsinasyon kontrolü RAG cevabı"
+    ],
+    "rag-failure-triage": [
+      "RAG wrong answers failing stage",
+      "retrieval problem or generation problem",
+      "right chunk retrieved but answer wrong",
+      "failure analysis per pipeline stage",
+      "lost in the middle context position",
+      "document exists but never retrieved",
+      "error bucket breakdown",
+      "RAG yanlış cevap veriyor nedenini bulma",
+      "hata retrieval mı üretim mi ayrımı",
+      "doğru belge geliyor ama cevap yanlış",
+      "hata analizi aşama aşama",
+      "belge indekste var ama gelmiyor"
+    ],
+    "k8s-workload-triage": [
+      "CrashLoopBackOff",
+      "ImagePullBackOff",
+      "pod stuck Pending unschedulable",
+      "OOMKilled exit code 137",
+      "pod not ready",
+      "pod sürekli restart atıyor",
+      "pod ayağa kalkmıyor",
+      "kubectl describe pod events",
+      "pod evicted",
+      "liveness probe failed",
+      "0/3 nodes are available insufficient memory",
+      "pod çöküyor neden"
+    ],
+    "k8s-manifest-review": [
+      "deployment yaml review",
+      "resource requests limits missing",
+      "readinessProbe eksik",
+      "image latest tag",
+      "securityContext privileged",
+      "runAsNonRoot",
+      "PodDisruptionBudget",
+      "hostPath hostNetwork",
+      "manifest incele",
+      "apply öncesi kontrol",
+      "secret in env value",
+      "service selector eşleşmiyor"
+    ],
+    "dockerfile-review": [
+      "Dockerfile review",
+      "image çok büyük",
+      "container runs as root",
+      "apt-get update cache",
+      "multi-stage build",
+      "pip no-cache-dir",
+      "base image latest",
+      "Dockerfile incele",
+      "secret in ENV ARG",
+      "COPY . . layer cache",
+      "curl pipe sh",
+      "docker build yavaş"
+    ],
+    "github-actions-hardening": [
+      "GitHub Actions security",
+      "pin action to commit SHA",
+      "GITHUB_TOKEN permissions",
+      "pull_request_target",
+      "script injection workflow",
+      "workflow güvenliği",
+      "self-hosted runner pull request",
+      "persist-credentials",
+      "timeout-minutes",
+      "workflow yaml sıkılaştır",
+      "permissions write-all",
+      "CI güvenlik denetimi"
+    ]
+  }
+}
