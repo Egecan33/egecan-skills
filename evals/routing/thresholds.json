@@ -1,0 +1,9 @@
+{
+  "note": "Floors on the test half, set a little below the measured values so CI catches a real regression. Do not lower a floor to make a change pass without saying why in docs/VALIDATION.md.",
+  "test": {
+    "top1": 0.72,
+    "top3": 0.88,
+    "mrr": 0.8,
+    "out_of_scope_flagged": 0.8
+  }
+}
