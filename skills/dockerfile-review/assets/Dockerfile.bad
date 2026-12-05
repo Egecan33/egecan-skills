@@ -1,0 +1,13 @@
+# Synthetic sample: every instruction below is here to trip a check.
+FROM python
+ENV API_TOKEN=changeme
+ADD https://downloads.example.test/tool.sh /tmp/tool.sh
+ADD requirements.txt /app/
+RUN apt-get update
+RUN apt-get install -y gcc curl
+WORKDIR /app
+COPY . /app
+RUN pip install -r requirements.txt
+RUN curl -fsSL https://downloads.example.test/install.sh | sh
+RUN sudo chmod +x /tmp/tool.sh
+CMD python app.py

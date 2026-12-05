@@ -1,0 +1,39 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {"name": "cart-84f6d7c9b-m3n2b.unhealthy", "namespace": "shop"},
+      "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "cart-84f6d7c9b-m3n2b"},
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+      "count": 42,
+      "lastTimestamp": "2026-01-10T09:30:00Z"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {"name": "search-59d4b6f7c-t7y6u.unhealthy", "namespace": "shop"},
+      "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "search-59d4b6f7c-t7y6u"},
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "message": "Liveness probe failed: Get \"http://10.0.0.12:8080/healthz\": context deadline exceeded",
+      "count": 12,
+      "lastTimestamp": "2026-01-10T09:19:40Z"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {"name": "search-59d4b6f7c-t7y6u.killing", "namespace": "shop"},
+      "involvedObject": {"kind": "Pod", "namespace": "shop", "name": "search-59d4b6f7c-t7y6u"},
+      "type": "Normal",
+      "reason": "Killing",
+      "message": "Container search failed liveness probe, will be restarted",
+      "count": 4,
+      "lastTimestamp": "2026-01-10T09:19:50Z"
+    }
+  ]
+}

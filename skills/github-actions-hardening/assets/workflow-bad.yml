@@ -1,0 +1,21 @@
+# Synthetic sample: each block below is here to trip a check.
+name: pr-helper
+on:
+  pull_request_target:
+    types: [opened, edited]
+jobs:
+  greet:
+    runs-on: [self-hosted, linux]
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: some-org/pr-tool@main
+      - name: Echo title
+        run: |
+          echo "PR: ${{ github.event.pull_request.title }}"
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo done

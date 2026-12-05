@@ -1,0 +1,65 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {"name": "checkout", "namespace": "shop"},
+      "spec": {
+        "replicas": 3,
+        "selector": {"matchLabels": {"app": "checkout"}},
+        "strategy": {"type": "RollingUpdate", "rollingUpdate": {"maxUnavailable": 0, "maxSurge": 1}},
+        "template": {
+          "metadata": {"labels": {"app": "checkout"}},
+          "spec": {
+            "securityContext": {"runAsNonRoot": true, "runAsUser": 10001},
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "kubernetes.io/hostname",
+                "whenUnsatisfiable": "ScheduleAnyway",
+                "labelSelector": {"matchLabels": {"app": "checkout"}}
+              }
+            ],
+            "containers": [
+              {
+                "name": "checkout",
+                "image": "registry.example.test/shop/checkout:1.8.0@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+                "ports": [{"containerPort": 8080}],
+                "env": [
+                  {"name": "DB_PASSWORD", "valueFrom": {"secretKeyRef": {"name": "checkout-db", "key": "password"}}}
+                ],
+                "resources": {
+                  "requests": {"cpu": "100m", "memory": "128Mi"},
+                  "limits": {"memory": "256Mi"}
+                },
+                "readinessProbe": {"httpGet": {"path": "/ready", "port": 8080}},
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {"drop": ["ALL"]}
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "policy/v1",
+      "kind": "PodDisruptionBudget",
+      "metadata": {"name": "checkout", "namespace": "shop"},
+      "spec": {"maxUnavailable": 1, "selector": {"matchLabels": {"app": "checkout"}}}
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {"name": "checkout", "namespace": "shop"},
+      "spec": {
+        "selector": {"app": "checkout"},
+        "ports": [{"port": 80, "targetPort": 8080}]
+      }
+    }
+  ]
+}
