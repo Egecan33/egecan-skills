@@ -11,7 +11,7 @@ Egecan's Skills, kodlama ajanları (Claude Code, Codex ve `AGENTS.md` ya da Agen
 | RAG paketi | 6 skill: mimari inceleme, chunk denetimi, hibrit arama, retrieval ölçümü, kaynağa dayalı cevap, hata triyajı |
 | Ops paketi | 5 skill: Kubernetes pod teşhisi, manifest incelemesi, Dockerfile incelemesi, GitHub Actions sıkılaştırma, bilgisayarda bellek şişmesi teşhisi |
 | Evidence paketi | Sabitlenmiş açık kaynak araçlar üzerine 7 dar iş akışı |
-| Studio paketi | 1 skill: tek ajanın tasarımcı, art director ve geliştirici rolleriyle, bağımsız bir oyun testçisiyle küçük bir oyunu fikirden, kendi karakterleri ve nihai görselleriyle bitmiş sürüme götürmesi |
+| Studio paketi | 1 skill: tek ajanın tasarımcı, art director ve geliştirici rolleriyle, bağımsız bir oyun testçisiyle küçük bir oyunu fikirden, kendi karakterleri, nihai görselleri ve animasyonlarıyla bitmiş sürüme götürmesi |
 | Router | Kataloğu diskte arayıp göreve uyan tek skill'i yükleyen tek bir skill |
 
 RAG ve ops skill'lerinin çoğu, yalnızca Python standart kütüphanesini kullanan bir script ile gelir. Scriptler ağa çıkmaz, başka süreç başlatmaz ve dosya yazmaz. Girdiyi okur, sonucu JSON olarak basar.

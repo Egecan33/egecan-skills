@@ -14,5 +14,9 @@ The workflow is written in this skill's own words; nothing is copied from the pa
 - [Understanding SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) — W3C, WCAG 2.2, 2023. The 4.5 and 3.0 contrast ratios and the luminance formula the script uses. Checked 2026-12-05.
 - [Game Accessibility Guidelines, basic tier](https://gameaccessibilityguidelines.com/basic/) — Ellis et al., since 2012. The accessibility basics checked at the ship gate. Checked 2026-12-05.
 - [Measure performance with the RAIL model](https://web.dev/articles/rail) — Google web.dev. An explicit frame-time budget. Checked 2026-12-05.
+- [Twelve basic principles of animation](https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation) — Wikipedia, summarising Thomas and Johnston, The Illusion of Life, 1981. The vocabulary in animation.md: squash and stretch, anticipation, follow-through, slow in and out, exaggeration. Checked 2026-12-05.
+- [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) — MDN. Reading the system setting for less motion. Checked 2026-12-05.
+- [Understanding SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) — W3C, WCAG 2.2, 2023. Why non-essential motion needs an off switch. Checked 2026-12-05.
+- [Avoid flickering images and repetitive patterns](https://gameaccessibilityguidelines.com/avoid-flickering-images-and-repetitive-patterns/) — Game Accessibility Guidelines. The limit of three flashes in a second over a large part of the screen. Checked 2026-12-05.
 
-The four-role split and the round limit are this skill's own choices, informed by the papers above; they are not a published result.
+The four-role split, the round limit and the animation timing table are this skill's own choices, informed by the papers above; they are not a published result.

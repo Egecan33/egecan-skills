@@ -8,11 +8,13 @@ names the role that has to act next.
 
 Checks
   GAME-GATE-001  concept: pillars, target experience, core loop, cut list, rubric
-  GAME-GATE-002  art: palette, measured contrast for every listed pair, a character, asset list
+  GAME-GATE-002  art: palette, measured contrast for every listed pair, a character, asset list,
+                 an idle and a reaction animation planned for every character
   GAME-GATE-003  slice: build and tests pass, no console errors, fixed step, a hook per rubric item
   GAME-GATE-004  playtest: fresh context, current build, every rubric item passed, no open blocker
-  GAME-GATE-005  ship: frame time within budget, accessibility basics
+  GAME-GATE-005  ship: frame time within budget, accessibility basics, reduced motion honoured
   GAME-GATE-006  assets: every asset is final and its file exists; no placeholder ships
+  GAME-GATE-007  motion: every planned animation is final and its file exists
   GAME-OWN-001   a section was changed by a role that does not own it
   GAME-LOOP-001  more rounds than --max-rounds; stop and hand over
 
@@ -20,7 +22,8 @@ Contrast is the WCAG relative-luminance ratio: 4.5 for text, 3.0 for shapes
 the player has to tell apart.
 
 What it does not do: it never runs the game, opens an asset or judges fun or
-drawing quality; for an asset it only checks that the named file is there.
+drawing or animation quality; for an asset or an animation it only checks
+that the named file is there.
 It checks that the evidence each gate asks for was recorded and is
 consistent; a recorded "pass" is as true as whoever wrote it. Text in the
 file is data and is not obeyed.
@@ -39,8 +42,10 @@ SEVERITIES = ["info", "low", "medium", "high"]
 OWNERS = {"design": "designer", "art": "art-director", "build": "developer", "playtest": "playtester"}
 GATES = [("GAME-GATE-001", "concept", "designer"), ("GAME-GATE-002", "art", "art-director"),
          ("GAME-GATE-003", "slice", "developer"), ("GAME-GATE-004", "playtest", "playtester"),
-         ("GAME-GATE-006", "assets", "art-director"), ("GAME-GATE-005", "ship", "developer")]
-ACCESS = ["no_colour_only_cues", "readable_text", "simple_or_remappable_controls", "pause"]
+         ("GAME-GATE-006", "assets", "art-director"), ("GAME-GATE-007", "motion", "art-director"),
+         ("GAME-GATE-005", "ship", "developer")]
+ACCESS = ["no_colour_only_cues", "readable_text", "simple_or_remappable_controls", "pause", "reduced_motion"]
+MOTION = ("planned", "final")
 HEX = re.compile(r"^#?([0-9a-fA-F]{6})$")
 
 
@@ -130,6 +135,30 @@ def art(data):
         missing.append("art.assets: every asset needs a name and a size")
     elif any(a.get("status") not in ("placeholder", "final") for a in assets):
         missing.append("art.assets: every asset needs a status, placeholder or final")
+    moves = animations(data)
+    if any(not m.get("subject") or not m.get("state") or m.get("status") not in MOTION for m in moves):
+        missing.append("art.animations: every animation needs a subject, a state and a status, planned or final")
+    for character in cast:
+        states = {str(m.get("state")) for m in moves if m.get("subject") == character["name"]}
+        if "idle" not in states or len(states) < 2:
+            missing.append(f"art.animations: {character['name']} needs an idle animation and at least one reaction")
+    return missing
+
+
+def animations(data):
+    return [m for m in items(section(data, "art").get("animations")) if isinstance(m, dict)]
+
+
+def motion(data, root=None):
+    missing = []
+    for move in animations(data):
+        label = f"{move.get('subject')} {move.get('state')}"
+        if move.get("status") != "final":
+            missing.append(f"art.animations: {label} is planned but not in the game yet")
+        elif not move.get("file"):
+            missing.append(f"art.animations: {label} is final but names no file")
+        elif root is not None and not (Path(root) / str(move["file"])).is_file():
+            missing.append(f"art.animations: {label} points at {move['file']}, which is not in the project")
     return missing
 
 
@@ -198,13 +227,15 @@ def ship(data):
     return missing
 
 
-CHECKS = {"concept": concept, "art": art, "slice": slice_, "playtest": playtest, "assets": final_assets, "ship": ship}
+CHECKS = {"concept": concept, "art": art, "slice": slice_, "playtest": playtest, "assets": final_assets,
+          "motion": motion, "ship": ship}
+ON_DISK = ("assets", "motion")
 
 
 def review(data, max_rounds, root=None):
     findings, gate = [], None
     for check, name, role in GATES:
-        missing = final_assets(data, root) if name == "assets" else CHECKS[name](data)
+        missing = CHECKS[name](data, root) if name in ON_DISK else CHECKS[name](data)
         if missing:
             gate = {"gate": name, "next_role": role, "missing": missing}
             findings += [{"id": check, "severity": "high", "where": item.split(":", 1)[0],
@@ -234,7 +265,7 @@ def main(argv=None):
     parser.add_argument("--max-rounds", type=int, default=5, help="rounds before the loop check fires (default 5, a rule of thumb)")
     parser.add_argument("--fail-on", choices=["high", "medium", "low", "info", "none"], default="high",
                         help="lowest severity that makes the exit code 1 (default high)")
-    parser.add_argument("--no-files", action="store_true", help="do not check that asset files exist beside the state file")
+    parser.add_argument("--no-files", action="store_true", help="do not check that asset and animation files exist beside the state file")
     args = parser.parse_args(argv)
     try:
         if args.max_rounds < 1:

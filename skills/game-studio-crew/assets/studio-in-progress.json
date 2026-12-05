@@ -106,6 +106,20 @@
         "role": "the player's lantern",
         "look": "a round paper lantern with two dot eyes"
       }
+    ],
+    "animations": [
+      {
+        "subject": "Wick",
+        "state": "idle",
+        "frames": 2,
+        "status": "planned"
+      },
+      {
+        "subject": "Wick",
+        "state": "hurt",
+        "frames": 2,
+        "status": "planned"
+      }
     ]
   },
   "build": {

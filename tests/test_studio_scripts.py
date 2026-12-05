@@ -131,6 +131,7 @@ class GateTests(unittest.TestCase):
             (lambda d: d["build"].pop("frame_ms_p95"), "frame_ms_p95"),
             (lambda d: d["build"]["accessibility"].update(pause=False), "accessibility.pause"),
             (lambda d: d["build"].pop("accessibility"), "no_colour_only_cues"),
+            (lambda d: d["build"]["accessibility"].pop("reduced_motion"), "accessibility.reduced_motion"),
         ]:
             with self.subTest(text=text):
                 self.assert_opens(edit, "GAME-GATE-005", "ship", "developer", text)
@@ -144,6 +145,37 @@ class GateTests(unittest.TestCase):
         ]:
             with self.subTest(text=text):
                 self.assert_opens(edit, "GAME-GATE-002", "art", "art-director", text)
+
+    def test_gate_002_needs_an_idle_and_a_reaction_per_character(self):
+        for edit, text in [
+            (lambda d: d["art"].pop("animations"), "Wick needs an idle animation"),
+            (lambda d: d["art"]["animations"].pop(1), "Wick needs an idle animation"),
+            (lambda d: d["art"]["animations"][0].update(state="hurt"), "Wick needs an idle animation"),
+            (lambda d: d["art"]["animations"][0].update(subject="Reed"), "Wick needs an idle animation"),
+            (lambda d: d["art"]["animations"][1].update(status="done"), "planned or final"),
+            (lambda d: d["art"]["animations"].append({"subject": "spark"}), "a subject, a state and a status"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-002", "art", "art-director", text)
+        extra = changed(lambda d: d["art"]["animations"].append({"subject": "spark", "state": "pop", "status": "final", "file": "x"}))
+        self.assertEqual(review(extra)[1], None)
+
+    def test_gate_007_no_planned_animation_ships(self):
+        for edit, text in [
+            (lambda d: d["art"]["animations"][0].update(status="planned"), "Wick idle is planned but not in the game yet"),
+            (lambda d: d["art"]["animations"][1].pop("file"), "Wick hurt is final but names no file"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-007", "motion", "art-director", text)
+
+    def test_gate_007_checks_that_animation_files_exist(self):
+        root = str(SKILL / "assets")
+        missing = changed(lambda d: d["art"]["animations"][1].update(file="art/nowhere.svg"))
+        findings, open_gate, passed = gate.review(missing, 5, root)
+        self.assertEqual((open_gate["gate"], open_gate["next_role"]), ("motion", "art-director"))
+        self.assertIn("not in the project", findings[0]["message"])
+        self.assertEqual(passed, ["concept", "art", "slice", "playtest", "assets"])
+        self.assertEqual(gate.review(missing, 5)[1], None)
 
     def test_gate_006_no_placeholder_ships(self):
         for edit, text in [
@@ -212,7 +244,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(shipped.returncode, 0)
         report = json.loads(shipped.stdout)
         self.assertTrue(report["ready_to_ship"])
-        self.assertEqual(report["passed"], ["concept", "art", "slice", "playtest", "assets", "ship"])
+        self.assertEqual(report["passed"], ["concept", "art", "slice", "playtest", "assets", "motion", "ship"])
         progress = cli(str(SKILL / "assets" / "studio-in-progress.json"))
         self.assertEqual(progress.returncode, 1)
         report = json.loads(progress.stdout)

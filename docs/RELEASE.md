@@ -1,5 +1,11 @@
 # Release scope
 
+**1.3.0 (2026-12-05).** The game studio skill now covers animation.
+
+- `game-studio-crew`: a seventh gate, motion. The art gate asks for an idle animation and a reaction for every character, and the motion gate stays open until every planned animation is final and its file is in the project. The ship gate also asks that the system's reduced-motion setting is honoured.
+- New reference `animation.md`: which states to plan, drawn frames or motion in code, timing, wiring and reduced motion.
+- 308 unit tests.
+
 **1.2.0 (2026-12-05).** Two skills added, and the game studio skill now ends with final art.
 
 - `memory-bloat-triage` (ops pack) with `mem_snapshot.py`: ranks workstation memory from saved `ps` snapshots, compares snapshots for growth, and sorts stoppable processes into auto, ask and never.

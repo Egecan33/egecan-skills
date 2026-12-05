@@ -10,7 +10,7 @@ Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.
 | Evidence-pack fixtures | `python3 scripts/check_fixture.py` | Passed: 7 synthetic teaching cases |
 | Context budget | `python3 scripts/context_budget.py --check` | README table matches the files. Token figures are characters divided by four |
 | Routing eval | `python3 scripts/eval_routing.py --check` | At or above every floor in `evals/routing/thresholds.json` |
-| Unit tests | `python3 -m unittest discover -s tests` | 305 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, memory script 22, studio script 23, behavior graders 29 |
+| Unit tests | `python3 -m unittest discover -s tests` | 308 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, memory script 22, studio script 26, behavior graders 29 |
 | Workflow self-check | `workflow_lint.py .github/workflows/validate.yml` | 0 findings |
 | GitHub Actions | `.github/workflows/validate.yml` | Passes on Python 3.10 and 3.13 |
 
@@ -31,7 +31,7 @@ Test half, 84 in-scope queries: right skill first 79%, in the top three 94%, MRR
 
 Scope notes:
 
-- On the test half the character 4-gram ranker alone (82% first, 96% top three) is ahead of the fusion; on the dev half the fusion is ahead in the top three (85% and 96% against 85% and 94%). The configuration chosen on dev was kept.
+- On the test half the character 4-gram ranker alone (82% first, 96% top three) is ahead of the fusion; on the dev half the fusion is ahead in the top three (85% and 96% against 84% and 94%). The configuration chosen on dev was kept.
 - The 15 queries for `memory-bloat-triage` and `game-studio-crew` were added on 2026-12-05 after the weights were fixed; their writer saw the two skill names and a one-line purpose, nothing else.
 - On 7 near-miss prompts written to resemble a skill, the search still ranks that skill first 5 times. Declining a near miss is the agent's step, measured under "Agent sessions" below.
 
