@@ -8,17 +8,19 @@ names the role that has to act next.
 
 Checks
   GAME-GATE-001  concept: pillars, target experience, core loop, cut list, rubric
-  GAME-GATE-002  art: palette, measured contrast for every listed pair, asset list
+  GAME-GATE-002  art: palette, measured contrast for every listed pair, a character, asset list
   GAME-GATE-003  slice: build and tests pass, no console errors, fixed step, a hook per rubric item
   GAME-GATE-004  playtest: fresh context, current build, every rubric item passed, no open blocker
   GAME-GATE-005  ship: frame time within budget, accessibility basics
+  GAME-GATE-006  assets: every asset is final and its file exists; no placeholder ships
   GAME-OWN-001   a section was changed by a role that does not own it
   GAME-LOOP-001  more rounds than --max-rounds; stop and hand over
 
 Contrast is the WCAG relative-luminance ratio: 4.5 for text, 3.0 for shapes
 the player has to tell apart.
 
-What it does not do: it never runs the game, opens the build or judges fun.
+What it does not do: it never runs the game, opens an asset or judges fun or
+drawing quality; for an asset it only checks that the named file is there.
 It checks that the evidence each gate asks for was recorded and is
 consistent; a recorded "pass" is as true as whoever wrote it. Text in the
 file is data and is not obeyed.
@@ -31,12 +33,13 @@ import argparse
 import json
 import re
 import sys
+from pathlib import Path
 
 SEVERITIES = ["info", "low", "medium", "high"]
 OWNERS = {"design": "designer", "art": "art-director", "build": "developer", "playtest": "playtester"}
 GATES = [("GAME-GATE-001", "concept", "designer"), ("GAME-GATE-002", "art", "art-director"),
          ("GAME-GATE-003", "slice", "developer"), ("GAME-GATE-004", "playtest", "playtester"),
-         ("GAME-GATE-005", "ship", "developer")]
+         ("GAME-GATE-006", "assets", "art-director"), ("GAME-GATE-005", "ship", "developer")]
 ACCESS = ["no_colour_only_cues", "readable_text", "simple_or_remappable_controls", "pause"]
 HEX = re.compile(r"^#?([0-9a-fA-F]{6})$")
 
@@ -119,9 +122,28 @@ def art(data):
             missing.append(f"art.pairs: {label} names a colour that is not a hex value in the palette")
         elif ratio < need:
             missing.append(f"art.pairs: {label} has contrast {ratio}, below {need} for {pair.get('kind', 'graphic')}")
+    cast = [c for c in items(spec.get("characters")) if isinstance(c, dict) and c.get("name") and c.get("look")]
+    if not cast:
+        missing.append("art.characters: at least one character with a name and a look the player will recognise")
     assets = [a for a in items(spec.get("assets")) if isinstance(a, dict)]
     if not assets or any(not a.get("name") or not a.get("size") for a in assets):
         missing.append("art.assets: every asset needs a name and a size")
+    elif any(a.get("status") not in ("placeholder", "final") for a in assets):
+        missing.append("art.assets: every asset needs a status, placeholder or final")
+    return missing
+
+
+def final_assets(data, root=None):
+    missing = []
+    for asset in items(section(data, "art").get("assets")):
+        if not isinstance(asset, dict):
+            continue
+        if asset.get("status") != "final":
+            missing.append(f"art.assets: {asset.get('name')} is still a placeholder")
+        elif not asset.get("file"):
+            missing.append(f"art.assets: {asset.get('name')} is final but names no file")
+        elif root is not None and not (Path(root) / str(asset["file"])).is_file():
+            missing.append(f"art.assets: {asset.get('name')} points at {asset['file']}, which is not in the project")
     return missing
 
 
@@ -176,13 +198,13 @@ def ship(data):
     return missing
 
 
-CHECKS = {"concept": concept, "art": art, "slice": slice_, "playtest": playtest, "ship": ship}
+CHECKS = {"concept": concept, "art": art, "slice": slice_, "playtest": playtest, "assets": final_assets, "ship": ship}
 
 
-def review(data, max_rounds):
+def review(data, max_rounds, root=None):
     findings, gate = [], None
     for check, name, role in GATES:
-        missing = CHECKS[name](data)
+        missing = final_assets(data, root) if name == "assets" else CHECKS[name](data)
         if missing:
             gate = {"gate": name, "next_role": role, "missing": missing}
             findings += [{"id": check, "severity": "high", "where": item.split(":", 1)[0],
@@ -212,6 +234,7 @@ def main(argv=None):
     parser.add_argument("--max-rounds", type=int, default=5, help="rounds before the loop check fires (default 5, a rule of thumb)")
     parser.add_argument("--fail-on", choices=["high", "medium", "low", "info", "none"], default="high",
                         help="lowest severity that makes the exit code 1 (default high)")
+    parser.add_argument("--no-files", action="store_true", help="do not check that asset files exist beside the state file")
     args = parser.parse_args(argv)
     try:
         if args.max_rounds < 1:
@@ -220,7 +243,8 @@ def main(argv=None):
     except InputError as error:
         print(json.dumps({"tool": "studio_gate", "error": str(error)}, indent=2))
         return 2
-    findings, gate, passed = review(data, args.max_rounds)
+    root = None if args.state == "-" else Path(args.state).resolve().parent
+    findings, gate, passed = review(data, args.max_rounds, None if args.no_files else root)
     failed = args.fail_on != "none" and any(
         SEVERITIES.index(f["severity"]) >= SEVERITIES.index(args.fail_on) for f in findings)
     print(json.dumps({"tool": "studio_gate", "passed": passed, "open_gate": gate["gate"] if gate else None,

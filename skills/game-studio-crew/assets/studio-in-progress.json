@@ -86,15 +86,25 @@
     "assets": [
       {
         "name": "lantern",
-        "size": "32x40"
+        "size": "32x40",
+        "status": "placeholder"
       },
       {
         "name": "spark",
-        "size": "12x12"
+        "size": "12x12",
+        "status": "placeholder"
       },
       {
         "name": "reed",
-        "size": "10x64"
+        "size": "10x64",
+        "status": "placeholder"
+      }
+    ],
+    "characters": [
+      {
+        "name": "Wick",
+        "role": "the player's lantern",
+        "look": "a round paper lantern with two dot eyes"
       }
     ]
   },

@@ -12,6 +12,7 @@ import json
 import re
 import shlex
 import subprocess
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -134,6 +135,39 @@ class GateTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assert_opens(edit, "GAME-GATE-005", "ship", "developer", text)
 
+    def test_gate_002_needs_a_character_and_a_status(self):
+        for edit, text in [
+            (lambda d: d["art"].pop("characters"), "characters"),
+            (lambda d: d["art"].update(characters=[{"name": "Wick"}]), "characters"),
+            (lambda d: d["art"]["assets"][0].pop("status"), "status"),
+            (lambda d: d["art"]["assets"][0].update(status="done"), "status"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-002", "art", "art-director", text)
+
+    def test_gate_006_no_placeholder_ships(self):
+        for edit, text in [
+            (lambda d: d["art"]["assets"][1].update(status="placeholder"), "spark is still a placeholder"),
+            (lambda d: d["art"]["assets"][1].pop("file"), "names no file"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-006", "assets", "art-director", text)
+
+    def test_gate_006_checks_that_asset_files_exist(self):
+        root = str(SKILL / "assets")
+        self.assertEqual(gate.review(SHIPPED, 5, root)[1], None)
+        missing = changed(lambda d: d["art"]["assets"][0].update(file="art/nowhere.svg"))
+        findings, open_gate, passed = gate.review(missing, 5, root)
+        self.assertEqual(open_gate["gate"], "assets")
+        self.assertIn("not in the project", findings[0]["message"])
+        self.assertEqual(passed, ["concept", "art", "slice", "playtest"])
+        self.assertEqual(gate.review(missing, 5)[1], None)
+        with tempfile.TemporaryDirectory() as folder:
+            state = Path(folder) / "studio.json"
+            state.write_text(json.dumps(SHIPPED), encoding="utf-8")
+            self.assertEqual(cli(str(state)).returncode, 1)
+            self.assertEqual(cli(str(state), "--no-files").returncode, 0)
+
     def test_only_the_first_open_gate_is_reported(self):
         def break_two(d):
             d["design"]["cut_list"] = []
@@ -178,7 +212,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(shipped.returncode, 0)
         report = json.loads(shipped.stdout)
         self.assertTrue(report["ready_to_ship"])
-        self.assertEqual(report["passed"], ["concept", "art", "slice", "playtest", "ship"])
+        self.assertEqual(report["passed"], ["concept", "art", "slice", "playtest", "assets", "ship"])
         progress = cli(str(SKILL / "assets" / "studio-in-progress.json"))
         self.assertEqual(progress.returncode, 1)
         report = json.loads(progress.stdout)

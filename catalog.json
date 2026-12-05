@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "egecan-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "packs": {
     "essentials": {
       "title": "Essentials",

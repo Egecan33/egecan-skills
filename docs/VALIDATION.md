@@ -10,7 +10,7 @@ Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.
 | Evidence-pack fixtures | `python3 scripts/check_fixture.py` | Passed: 7 synthetic teaching cases |
 | Context budget | `python3 scripts/context_budget.py --check` | README table matches the files. Token figures are characters divided by four |
 | Routing eval | `python3 scripts/eval_routing.py --check` | At or above every floor in `evals/routing/thresholds.json` |
-| Unit tests | `python3 -m unittest discover -s tests` | 302 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, memory script 22, studio script 20, behavior graders 29 |
+| Unit tests | `python3 -m unittest discover -s tests` | 305 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, memory script 22, studio script 23, behavior graders 29 |
 | Workflow self-check | `workflow_lint.py .github/workflows/validate.yml` | 0 findings |
 | GitHub Actions | `.github/workflows/validate.yml` | Passes on Python 3.10 and 3.13 |
 
@@ -121,10 +121,10 @@ Scope notes:
 
 The per-task tables are in `evals/behavior/README.md`.
 
-## Skills added after 1.1.0
+## Skills added in 1.2.0
 
 - `memory-bloat-triage`: `mem_snapshot.py` ran once on a real macOS process list (867 processes) and reported duplicate helper processes, parentless developer processes and heavy swap use; nothing was stopped. Its tiers and thresholds are covered by 22 unit tests on synthetic input. No agent session has used the skill yet.
-- `game-studio-crew`: one trial session (a Claude Sonnet subagent, one run) followed the skill from a one-line request to a single-file browser game. It passed all five gates after one playtest round, with a separate subagent as playtester playing in a real browser. The eight places where it reported having to guess were clarified in the skill afterwards; the edited text has not been rerun.
+- `game-studio-crew`: one trial session (a Claude Sonnet subagent, one run) followed the skill from a one-line request to a single-file browser game. It passed all five gates after one playtest round, with a separate subagent as playtester playing in a real browser. The eight places where it reported having to guess were clarified in the skill afterwards; the edited text has not been rerun. A second, larger game (a browser game with a Node server and a score board) was then built with the skill by the session that wrote it, with separate subagents as playtesters over five rounds. The owner's review of that game asked for real characters and final art, which led to the cast requirement and the assets gate; those two are covered by 3 unit tests.
 
 ## Reproduce
 

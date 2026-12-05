@@ -21,7 +21,10 @@ Owns `art`.
 - `palette`: named colours with hex values. Three is the minimum; six is usually enough.
 - `pairs`: every combination the player has to read, `{"fg", "bg", "kind"}` with kind `text` or `graphic`. The gate needs 4.5 for text and 3.0 for shapes.
 - `rules`: shape language. Hazards, pickups and the player differ in silhouette, so colour is never the only cue.
-- `assets`: name and size of each sprite or tile, and one entry per sound with its length as the size. Simple generated shapes are a fine first pass; note which ones are placeholders.
+- `characters`: the cast, at least one, each `{"name", "role", "look"}`. The look is a silhouette and two or three features a player recognises at game size, plus the expressions the game needs (idle, happy, hurt).
+- `assets`: `{"name", "size", "status", "file"}` for each sprite, tile, icon and screen, and one entry per sound with its length as the size. Status is `placeholder` or `final`. Simple shapes are a fine first pass for the slice.
+
+Before ship, every asset is `final` and `file` names a file in the project, relative to `studio.json`. Final means made for this game in the palette and shape rules above: drawn as SVG or a sprite sheet, or produced with an image tool when one is available. Draw the cast first, then the things the player touches, then scenery, then interface icons, so one hand shows in all of them. A coloured rectangle, a font glyph standing in for an icon, and stock art from another game are placeholders. Sound made in code counts when its `file` names the module that makes it.
 
 ## Developer
 

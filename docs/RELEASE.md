@@ -1,10 +1,10 @@
 # Release scope
 
-**After 1.1.0, on main.** Two skills added.
+**1.2.0 (2026-12-05).** Two skills added, and the game studio skill now ends with final art.
 
 - `memory-bloat-triage` (ops pack) with `mem_snapshot.py`: ranks workstation memory from saved `ps` snapshots, compares snapshots for growth, and sorts stoppable processes into auto, ask and never.
-- `game-studio-crew` (new studio pack) with `studio_gate.py`: one agent as designer, art director and developer with an independent playtester, a shared `studio.json` and five gates.
-- 302 unit tests; 203 routing queries over 25 routable skills.
+- `game-studio-crew` (new studio pack) with `studio_gate.py`: one agent as designer, art director and developer with an independent playtester, a shared `studio.json` and six gates. The art gate asks for a named cast, and the assets gate stays open until every asset is final and its file is in the project.
+- 305 unit tests; 203 routing queries over 25 routable skills.
 
 **1.1.0 (2026-12-05).** The skills and their scripts were run on real systems and corrected from the results. [The validation record](VALIDATION.md) has every number.
 
