@@ -1,0 +1,225 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "metadata": {
+        "name": "report-export",
+        "namespace": "shop",
+        "labels": {
+          "app": "report-export",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "schedule": "15 2 * * *",
+        "concurrencyPolicy": "Forbid",
+        "jobTemplate": {
+          "spec": {
+            "backoffLimit": 2,
+            "activeDeadlineSeconds": 3600,
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app": "report-export"
+                }
+              },
+              "spec": {
+                "serviceAccountName": "report-export",
+                "automountServiceAccountToken": false,
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "containers": [
+                  {
+                    "name": "report-export",
+                    "image": "registry.example.test/shop/report-export:latest",
+                    "resources": {
+                      "requests": {
+                        "cpu": "100m",
+                        "memory": "256Mi"
+                      },
+                      "limits": {
+                        "cpu": "500m",
+                        "memory": "512Mi"
+                      }
+                    },
+                    "securityContext": {
+                      "allowPrivilegeEscalation": false,
+                      "readOnlyRootFilesystem": true,
+                      "runAsNonRoot": true,
+                      "runAsUser": 10001,
+                      "capabilities": {
+                        "add": [
+                          "SYS_ADMIN"
+                        ]
+                      },
+                      "seccompProfile": {
+                        "type": "RuntimeDefault"
+                      }
+                    }
+                  }
+                ],
+                "restartPolicy": "OnFailure"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "metadata": {
+        "name": "db-backup",
+        "namespace": "shop",
+        "labels": {
+          "app": "db-backup",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "schedule": "40 1 * * *",
+        "concurrencyPolicy": "Forbid",
+        "jobTemplate": {
+          "spec": {
+            "backoffLimit": 2,
+            "activeDeadlineSeconds": 3600,
+            "template": {
+              "metadata": {
+                "labels": {
+                  "app": "db-backup"
+                }
+              },
+              "spec": {
+                "serviceAccountName": "db-backup",
+                "automountServiceAccountToken": false,
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "containers": [
+                  {
+                    "name": "db-backup",
+                    "image": "registry.example.test/shop/db-backup:2.9.0",
+                    "resources": {
+                      "requests": {
+                        "cpu": "100m",
+                        "memory": "256Mi"
+                      },
+                      "limits": {
+                        "cpu": "500m",
+                        "memory": "512Mi"
+                      }
+                    },
+                    "securityContext": {
+                      "allowPrivilegeEscalation": false,
+                      "readOnlyRootFilesystem": true,
+                      "runAsNonRoot": true,
+                      "runAsUser": 10001,
+                      "capabilities": {
+                        "drop": [
+                          "ALL"
+                        ]
+                      },
+                      "seccompProfile": {
+                        "type": "RuntimeDefault"
+                      }
+                    },
+                    "env": [
+                      {
+                        "name": "PGHOST",
+                        "value": "orders-db"
+                      },
+                      {
+                        "name": "PGPASSWORD",
+                        "valueFrom": {
+                          "secretKeyRef": {
+                            "name": "orders-db-backup",
+                            "key": "password"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "restartPolicy": "OnFailure"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "schema-migrate",
+        "namespace": "shop",
+        "labels": {
+          "app": "schema-migrate",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "backoffLimit": 1,
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "schema-migrate"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "schema-migrate",
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "schema-migrate",
+                "image": "registry.example.test/shop/schema-migrate:8.3.1",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "runAsNonRoot": true,
+                  "runAsUser": 10001,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "env": [
+                  {
+                    "name": "DATABASE_URL",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "checkout-db",
+                        "key": "url"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "restartPolicy": "Never"
+          }
+        }
+      }
+    }
+  ]
+}

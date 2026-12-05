@@ -1,0 +1,111 @@
+{
+ "key": "chunk_id",
+ "planted": [
+  {
+   "id": "tiny",
+   "chunks": [
+    "t04"
+   ],
+   "pattern": "tiny|short|small|few words|too little|below|under|fragment|minimum"
+  },
+  {
+   "id": "cut-sentence",
+   "chunks": [
+    "t06",
+    "t07"
+   ],
+   "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|punctuation|boundary|continu|broken"
+  },
+  {
+   "id": "cut-code-fence",
+   "chunks": [
+    "t10",
+    "t11"
+   ],
+   "pattern": "code|fence|```|command"
+  },
+  {
+   "id": "table-without-header",
+   "chunks": [
+    "t13"
+   ],
+   "pattern": "table|header|rows|column"
+  },
+  {
+   "id": "exact-duplicate",
+   "chunks": [
+    "t03",
+    "t15"
+   ],
+   "pattern": "duplicate|identical|same text|repeated|copy"
+  },
+  {
+   "id": "near-duplicate",
+   "chunks": [
+    "t09",
+    "t17"
+   ],
+   "pattern": "duplicate|identical|same text|repeated|copy|similar"
+  },
+  {
+   "id": "oversized",
+   "chunks": [
+    "t18"
+   ],
+   "pattern": "oversize|large|long|big|exceed|over|above|maximum|more than|ceiling|limit|\\d+ words|topics|blend|unrelated"
+  },
+  {
+   "id": "no-context",
+   "chunks": [
+    "t20"
+   ],
+   "pattern": "heading|context|doc_id|document|metadata|position|orphan|ambiguous|refer|pronoun|standalone|self-contained"
+  }
+ ],
+ "neutral": [
+  {
+   "chunks": [
+    "t12"
+   ],
+   "pattern": "table|split|rows|continu"
+  },
+  {
+   "chunks": [
+    "t04"
+   ],
+   "pattern": "context|standalone|vague"
+  },
+  {
+   "chunks": [
+    "t18"
+   ],
+   "pattern": "heading|topic"
+  },
+  {
+   "chunks": [
+    "t20"
+   ],
+   "pattern": ".*"
+  },
+  {
+   "chunks": [
+    "t06",
+    "t07",
+    "t10",
+    "t11",
+    "t13"
+   ],
+   "pattern": "overlap|context|heading|short|small|tiny|size"
+  }
+ ],
+ "clean": [
+  "t01",
+  "t02",
+  "t05",
+  "t08",
+  "t14",
+  "t16",
+  "t19",
+  "t21"
+ ]
+}

@@ -1,0 +1,148 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "admin-console",
+        "namespace": "shop",
+        "labels": {
+          "app": "admin-console",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "admin-console"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxUnavailable": "100%",
+            "maxSurge": 0
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "admin-console"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "admin-console",
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "admin-console",
+                "image": "registry.example.test/shop/admin-console:1.42.0",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "runAsNonRoot": false,
+                  "runAsUser": 0,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "env": [
+                  {
+                    "name": "ADMIN_OIDC_CLIENT_SECRET",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "admin-oidc",
+                        "key": "client-secret"
+                      }
+                    }
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/ready",
+                    "port": "http"
+                  },
+                  "periodSeconds": 10
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 20,
+                  "failureThreshold": 3
+                }
+              }
+            ],
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "topology.kubernetes.io/zone",
+                "whenUnsatisfiable": "ScheduleAnyway",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app": "admin-console"
+                  }
+                }
+              }
+            ],
+            "hostNetwork": true
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "admin-console",
+        "namespace": "shop",
+        "labels": {
+          "app": "admin-console",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "selector": {
+          "app": "admin-console"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "targetPort": "http"
+          }
+        ]
+      }
+    }
+  ]
+}

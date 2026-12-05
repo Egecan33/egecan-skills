@@ -8,8 +8,12 @@ cause the recorded status supports and the read-only commands to run next.
 Checks
   OPS-POD-001  Pending and unschedulable, with the scheduler message
   OPS-POD-002  image pull failure (ErrImagePull, ImagePullBackOff, ...)
-  OPS-POD-003  CrashLoopBackOff, with the last termination interpreted
-  OPS-POD-004  CreateContainerConfigError (missing ConfigMap, Secret or key)
+  OPS-POD-003  crash loop, with the last termination interpreted: CrashLoopBackOff,
+               a container caught between restarts (terminated, or running again
+               while the events still show restart back-off), or one the runtime
+               cannot start (RunContainerError, CreateContainerError)
+  OPS-POD-004  missing ConfigMap, Secret or key: CreateContainerConfigError, or a
+               volume that cannot mount because its source is missing (needs --events)
   OPS-POD-005  failing init container
   OPS-POD-006  Running but not Ready
   OPS-POD-007  restarts caused by a failing liveness probe (needs --events)
@@ -35,6 +39,8 @@ import sys
 
 SEVERITIES = ["info", "low", "medium", "high"]
 IMAGE_PULL_REASONS = {"ErrImagePull", "ImagePullBackOff", "InvalidImageName", "ErrImageNeverPull", "ImageInspectError"}
+START_FAILURE_REASONS = {"RunContainerError", "CreateContainerError", "StartError"}
+MESSAGE_LIMIT = 300
 SAFE_NAME = re.compile(r"^[a-z0-9]([-a-z0-9.]{0,251}[a-z0-9])?$")
 
 
@@ -99,6 +105,9 @@ def interpret_exit(reason, code):
     """Explain a container termination in plain words."""
     if not isinstance(code, int) or isinstance(code, bool):
         code = None
+    if reason == "StartError" or code == 128:
+        return (f"exit {code if code is not None else 'unknown'} ({reason or 'no reason recorded'}): the runtime could "
+                "not start the process, typically a command or entrypoint that is missing from the image or not executable")
     if reason == "OOMKilled":
         return "OOMKilled: the kernel killed it for exceeding its memory limit or because the node ran out of memory"
     if code is None:
@@ -174,14 +183,38 @@ def state_of(status, field="state"):
     return None, {}
 
 
+def clip(text):
+    text = " ".join(text.split())
+    return text if len(text) <= MESSAGE_LIMIT else text[:MESSAGE_LIMIT - 3] + "..."
+
+
+def explain_termination(detail):
+    text = interpret_exit(as_text(detail.get("reason")), detail.get("exitCode"))
+    message = clip(as_text(detail.get("message")))
+    return f"{text} ({message})" if message else text
+
+
 def last_termination(status):
-    name, detail = state_of(status, "lastState")
-    if name == "terminated":
-        return interpret_exit(as_text(detail.get("reason")), detail.get("exitCode"))
+    """Explain the most recent termination: the current state if it is terminated, else lastState."""
     name, detail = state_of(status)
     if name == "terminated":
-        return interpret_exit(as_text(detail.get("reason")), detail.get("exitCode"))
+        return explain_termination(detail)
+    name, detail = state_of(status, "lastState")
+    if name == "terminated":
+        return explain_termination(detail)
     return None
+
+
+def event_count(event):
+    """How many times the event fired: `count` in core/v1, `series.count` in events.k8s.io."""
+    return max(1, as_count(event.get("count")), as_count(as_dict(event.get("series")).get("count")))
+
+
+def event_container(event):
+    """Container an event is about, from a fieldPath such as spec.containers{app}."""
+    target = as_dict(event.get("involvedObject")) or as_dict(event.get("regarding"))
+    match = re.search(r"\{([^}]+)\}", as_text(target.get("fieldPath")))
+    return match.group(1) if match else None
 
 
 def waiting_finding(where, status, init):
@@ -215,6 +248,12 @@ def waiting_finding(where, status, init):
         return finding("OPS-POD-005" if init else "OPS-POD-003", "high", where,
                        f"CrashLoopBackOff, {kind} restarted {restarts} times; last termination {last}",
                        "Read the previous log before changing anything; fix the cause the exit points to, not the restart.")
+    if reason in START_FAILURE_REASONS:
+        restarts = as_count(status.get("restartCount"))
+        detail_text = clip(message) or last_termination(status) or "no message recorded"
+        return finding("OPS-POD-005" if init else "OPS-POD-003", "high", where,
+                       f"{reason}, the runtime cannot start the container (restarted {restarts} times): {detail_text}",
+                       "Check command, args and entrypoint against what the image really contains; there is no application log to read because the process never started.")
     return None
 
 
@@ -296,34 +335,71 @@ def triage_pod(pod, events, threshold):
                 if "liveness probe" in event_text(event).lower()
                 and event.get("reason") in ("Unhealthy", "Killing")]
     flagged = set()
+    restart_policy = as_text(spec.get("restartPolicy")) or "Always"
     for container_status in statuses(status, "containerStatuses"):
         container = as_text(container_status.get("name"))
         where = f"{base} container {container}"
+        restarts = as_count(container_status.get("restartCount"))
         found = waiting_finding(where, container_status, init=False)
+        state, detail = state_of(container_status)
+        if (found is None and state == "terminated" and phase == "Running" and restart_policy != "Never"
+                and (restarts > 0 or detail.get("exitCode") not in (0, None) or detail.get("reason") == "OOMKilled")
+                and not (restart_policy == "OnFailure" and detail.get("exitCode") == 0)):
+            # The kubelet reports a crash-looping container as terminated for a
+            # moment before it moves it to waiting/CrashLoopBackOff.
+            found = finding("OPS-POD-003", "high", where,
+                            f"container terminated and is due to be restarted (restarted {restarts} times so far); "
+                            f"last termination {explain_termination(detail)}",
+                            "Read the previous log before changing anything; fix the cause the exit points to, not the restart.")
+        if found is None and state == "waiting" and as_text(detail.get("reason")) in ("ContainerCreating", "PodInitializing"):
+            missing = [event_text(event).strip() for event in events
+                       if event.get("reason") == "FailedMount" and "not found" in event_text(event).lower()
+                       and any(word in event_text(event).lower() for word in ("configmap", "secret"))]
+            if missing:
+                found = finding("OPS-POD-004", "high", where,
+                                f"{as_text(detail.get('reason'))}, a volume cannot be mounted: {clip(missing[-1])}",
+                                "Create the referenced ConfigMap or Secret in this namespace, or fix the volume source in the pod spec.")
         if found is not None:
             findings.append(found)
             flagged.add(container)
-            if found["id"] == "OPS-POD-003":
+            if found["id"] == "OPS-POD-003" and as_text(detail.get("reason")) not in START_FAILURE_REASONS:
                 log_targets.append((container, True))
     if liveness:
         restarted = [as_text(item.get("name")) for item in statuses(status, "containerStatuses")
                      if as_count(item.get("restartCount")) > 0]
         if restarted:
             sample = event_text(liveness[-1]).strip()
+            fired = sum(event_count(event) for event in liveness)
             findings.append(finding(
                 "OPS-POD-007", "medium", base,
-                f"{len(liveness)} liveness probe event(s) and restarts on {', '.join(restarted)}: {sample}",
+                f"{fired} liveness probe event(s) and restarts on {', '.join(restarted)}: {sample}",
                 "Check whether the probe is too strict (timeout, initial delay, startup probe) before blaming the app; the kubelet restarts a container whose liveness probe fails."))
             for container in restarted:
                 flagged.add(container)
                 log_targets.append((container, True))
+    backoff = [event for event in events
+               if event.get("reason") == "BackOff" and "restarting failed container" in event_text(event).lower()]
     for container_status in statuses(status, "containerStatuses"):
         container = as_text(container_status.get("name"))
         restarts = as_count(container_status.get("restartCount"))
         state, _ = state_of(container_status)
-        if container in flagged or state != "running" or restarts < threshold:
+        if container in flagged or state != "running" or restarts < 1:
             continue
         last = last_termination(container_status) or "no previous termination recorded"
+        fired = sum(event_count(event) for event in backoff if event_container(event) in (container, None))
+        if fired:
+            # Between two crashes the container is briefly running, and may even
+            # be Ready. The back-off events show it is still a crash loop.
+            findings.append(finding(
+                "OPS-POD-003", "high", f"{base} container {container}",
+                f"crash loop: running at the moment, but restarted {restarts} times with {fired} restart back-off "
+                f"event(s); last termination {last}",
+                "Read the previous log before changing anything; fix the cause the exit points to, not the restart."))
+            flagged.add(container)
+            log_targets.append((container, True))
+            continue
+        if restarts < threshold:
+            continue
         findings.append(finding(
             "OPS-POD-009", "medium", f"{base} container {container}",
             f"running now but restarted {restarts} times; last termination {last}",
@@ -359,9 +435,12 @@ def triage_pod(pod, events, threshold):
                 log_targets.append((as_text(container_status.get("name")), False))
             states.append(f"{as_text(container_status.get('name'))}: {label}")
         reason = as_text(status.get("reason")) or "no reason recorded"
+        warnings = [event for event in events if event.get("type") == "Warning" and event_text(event).strip()]
+        last_warning = (f"; last warning event ({as_text(warnings[-1].get('reason')) or 'no reason'}): "
+                        f"{clip(event_text(warnings[-1]))}") if warnings else ""
         findings.append(finding(
             "OPS-POD-010", "low", base,
-            f"phase {phase} ({reason}); " + ("; ".join(states) if states else "no container status yet"),
+            f"phase {phase} ({reason}); " + ("; ".join(states) if states else "no container status yet") + last_warning,
             "No listed cause matched. Read the describe output and the events before forming a theory."))
     return findings, log_targets, extra
 

@@ -147,10 +147,6 @@ def table(report: dict) -> str:
     if "out_of_scope" in test:
         flagged = round(test["out_of_scope_flagged"] * test["out_of_scope"])
         extra.append(f"{flagged} of {test['out_of_scope']} out-of-scope queries were marked `confident: false`")
-    if "near_misses" in test:
-        passed = round(test["near_miss_not_first"] * test["near_misses"])
-        extra.append(f"on {test['near_misses']} near-miss prompts written to resemble one skill, that skill was still "
-                     f"ranked first {test['near_misses'] - passed} times, which is why the agent reads the descriptions")
     lines.append("Also on the test half: " + "; ".join(extra) + ".")
     lines.append("")
     lines.append(f"{report['queries']} queries over {report['skills']} skills, split in half by id hash. "

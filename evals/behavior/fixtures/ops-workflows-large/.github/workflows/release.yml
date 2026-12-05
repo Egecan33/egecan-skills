@@ -1,0 +1,32 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions: write-all
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@4613c1e1b5fd942fe8911f0b204e0f7caa8e735b # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@b9aba9d463de05fe60d177ea95706c55364af149 # v4.1.0
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run build
+      - name: Generate changelog
+        uses: docker://ghcr.io/release-tools/changelog-builder:latest
+        with:
+          args: --output CHANGELOG.md
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@master
+        with:
+          files: dist/*.tgz
+          body_path: CHANGELOG.md
+      - name: Publish package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

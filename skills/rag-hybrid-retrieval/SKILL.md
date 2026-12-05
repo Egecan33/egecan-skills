@@ -25,7 +25,7 @@ python3 scripts/hybrid_search.py bm25 --corpus assets/corpus.jsonl --queries ass
 python3 scripts/hybrid_search.py fuse assets/bm25_run.json assets/dense_run.json --k 60 --top 5
 ```
 
-Both print JSON and exit 0; exit 2 means unusable input. `assets/bm25_run.json` and `assets/fused_run.json` are the saved outputs of these two commands. `assets/dense_run.json` is a hand-made stand-in written to illustrate fusion. No embedding model produced it.
+Both print JSON and exit 0; exit 2 means unusable input. BEIR corpus and query files (`_id`, `title`, `text`) work unconverted. `assets/bm25_run.json` and `assets/fused_run.json` are the saved outputs of these two commands. `assets/dense_run.json` is a hand-made stand-in written to illustrate fusion. No embedding model produced it.
 
 What the sample shows, with labels in `assets/qrels.json`:
 

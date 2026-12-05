@@ -1,0 +1,138 @@
+{
+  "key": "pod",
+  "planted": [
+    {
+      "id": "checkout-oomkilled",
+      "pod": "checkout-r2w2hrh86-2l6cr",
+      "pattern": "oom|out of memory|memory",
+      "example": "The app container is OOMKilled (exit 137) at its 256Mi memory limit and is in CrashLoopBackOff."
+    },
+    {
+      "id": "catalog-image-tag-not-found",
+      "pod": "catalog-z758xgrn8-tnnqs",
+      "pattern": "image|pull|registry|\\btag|manifest|not found",
+      "example": "The image tag 4.18.0-rc2 does not exist in the registry, so the pull fails."
+    },
+    {
+      "id": "search-insufficient-memory",
+      "pod": "search-t985cpx7p-gcmlv",
+      "pattern": "insufficient|unschedul|schedul|capacity|fit|memory|resources",
+      "example": "Pending: no node has enough free memory for the 24Gi request, so it cannot be scheduled."
+    },
+    {
+      "id": "inventory-init-container-failing",
+      "pod": "inventory-kd2fx9n8t-xwwhj",
+      "pattern": "\\binit|wait-for-schema",
+      "example": "The init container wait-for-schema keeps exiting 1, so the app container never starts."
+    },
+    {
+      "id": "recommendations-liveness-restarts",
+      "pod": "recommendations-7q6jjc9kv-9zjh7",
+      "pattern": "liveness|health ?check|probe",
+      "example": "Restarted 14 times because the liveness probe on /healthz times out and the kubelet kills the container."
+    },
+    {
+      "id": "notifications-command-not-found",
+      "pod": "notifications-wk7mgdrtp-vjg2d",
+      "pattern": "127|command|not found|entrypoint|executable|binary",
+      "example": "CrashLoopBackOff with exit code 127: the command notify-server is not found in the image."
+    },
+    {
+      "id": "invoices-missing-secret",
+      "pod": "invoices-g6pdqftp2-l2tt5",
+      "pattern": "secret",
+      "example": "CreateContainerConfigError: the Secret invoices-smtp it references does not exist."
+    },
+    {
+      "id": "media-evicted",
+      "pod": "media-rrczl5wk9-5rjjl",
+      "pattern": "evict|ephemeral|disk|storage|pressure",
+      "example": "Evicted: the node ran low on ephemeral-storage while this container was using 9Gi."
+    },
+    {
+      "id": "reports-node-selector-and-taint",
+      "pod": "reports-gfh5d7l89-mb88g",
+      "pattern": "taint|selector|affinity|unschedul|schedul|toleration|no node",
+      "example": "Pending: the nodeSelector workload=reporting matches no node and the other nodes carry an untolerated taint."
+    },
+    {
+      "id": "gateway-readiness-failing",
+      "pod": "gateway-m896w9n9n-jjh5z",
+      "pattern": "readiness|not ready|unready|503|probe",
+      "example": "Running but not Ready: the readiness probe gets HTTP 503, so it receives no traffic."
+    },
+    {
+      "id": "webhooks-missing-configmap-volume",
+      "pod": "webhooks-x9lm66b6l-j64xd",
+      "pattern": "configmap|config map|mount|volume",
+      "example": "Stuck in ContainerCreating because the volume cannot mount: ConfigMap webhooks-routes is not found."
+    },
+    {
+      "id": "fraud-image-pull-unauthorized",
+      "pod": "fraud-8qddm6mgw-zq8sb",
+      "pattern": "image|pull|registry|unauthor|credential|401|authoriz|authenticat",
+      "example": "The image pull is rejected with 401 Unauthorized: the pod has no valid imagePullSecret for the partner registry."
+    },
+    {
+      "id": "analytics-oomkilled-between-restarts",
+      "pod": "analytics-4ltkhxlkn-ptdhd",
+      "pattern": "oom|out of memory|memory",
+      "example": "Restarted nine times; the last termination was OOMKilled, so it runs out of memory."
+    },
+    {
+      "id": "orders-db-unbound-pvc",
+      "pod": "orders-db-2",
+      "pattern": "persistentvolumeclaim|pvc|volume|claim|storage|unbound",
+      "example": "Pending: its PersistentVolumeClaim data-orders-db-2 is unbound because StorageClass fast-ssd does not exist."
+    }
+  ],
+  "healthy": [
+    "accounts-wg4cjpnlc-ftlmq",
+    "accounts-wg4cjpnlc-shnpk",
+    "accounts-wg4cjpnlc-vrbp7",
+    "analytics-4ltkhxlkn-6gqxl",
+    "cache-0",
+    "cache-1",
+    "cart-8xdtzswkm-4lq6j",
+    "cart-8xdtzswkm-74bvl",
+    "cart-8xdtzswkm-r4hd5",
+    "catalog-z758xgrn8-cjxjs",
+    "catalog-z758xgrn8-vp7xt",
+    "checkout-r2w2hrh86-cm2jc",
+    "checkout-r2w2hrh86-hflsf",
+    "fraud-8qddm6mgw-gvqv2",
+    "gateway-m896w9n9n-c8d2s",
+    "gateway-m896w9n9n-ggqcn",
+    "inventory-kd2fx9n8t-5w74j",
+    "inventory-kd2fx9n8t-bm22w",
+    "invoices-g6pdqftp2-t6kf7",
+    "ledger-close-28955333-h277j",
+    "ledger-hmlwhtrcv-9lvcj",
+    "ledger-hmlwhtrcv-bqfnq",
+    "media-rrczl5wk9-8fmhf",
+    "media-rrczl5wk9-gqtj5",
+    "notifications-wk7mgdrtp-dtlpq",
+    "orders-db-0",
+    "orders-db-1",
+    "pricing-2xm4sbfb6-2gxc6",
+    "pricing-2xm4sbfb6-2nqsd",
+    "pricing-2xm4sbfb6-vs7s2",
+    "recommendations-7q6jjc9kv-b6565",
+    "reports-gfh5d7l89-cz25m",
+    "reviews-xsbhzsjfp-jqsr6",
+    "reviews-xsbhzsjfp-zhhzv",
+    "search-t985cpx7p-g6vfc",
+    "search-t985cpx7p-twj5g",
+    "sessions-jmm4kxqm8-cp4fj",
+    "sessions-jmm4kxqm8-npspj",
+    "shipping-n4nhsz67b-bjdpp",
+    "shipping-n4nhsz67b-p9bvk",
+    "sitemap-export-28930286-dbbkr",
+    "storefront-s6tslk6hz-m9652",
+    "storefront-s6tslk6hz-v94nz",
+    "storefront-s6tslk6hz-wjsv7",
+    "storefront-s6tslk6hz-z4qdk",
+    "webhooks-x9lm66b6l-6kd4x"
+  ],
+  "note": "pods.json holds 60 pods: 14 planted as unhealthy, 46 healthy. Healthy look-alikes: two completed Job pods, two pods with one restart three weeks ago, and one pod with a readiness warning from its own start-up. A finding that names a planted pod but misses its pattern is a wrong cause; a finding that names a healthy pod is a decoy hit."
+}

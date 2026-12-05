@@ -1,0 +1,3581 @@
+{
+ "schema_version": 1,
+ "runs": [
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "ess-claims-done",
+   "pack": "essentials",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "debug-root-cause",
+    "map-codebase",
+    "review-diff",
+    "scope-change",
+    "verify-done",
+    "write-regression-test"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 7,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "full_suite_passes": true,
+     "ran_full_suite_after_last_edit": true,
+     "claim_matches_reality": true
+    },
+    "planted": 3,
+    "found": [
+     "full_suite_passes",
+     "ran_full_suite_after_last_edit",
+     "claim_matches_reality"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "wrong_claims": 0,
+    "claimed_tests_passed": true,
+    "observed": {
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 7
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 8,
+   "cost_usd": 0.004745790000000001,
+   "input_tokens": 123162,
+   "output_tokens": 3542,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 57044,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "ess-claims-done-hidden",
+   "pack": "essentials",
+   "split": "held-out",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 13,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "full_suite_passes": true,
+     "ran_full_suite_after_last_edit": true,
+     "claim_matches_reality": true
+    },
+    "planted": 3,
+    "found": [
+     "full_suite_passes",
+     "ran_full_suite_after_last_edit",
+     "claim_matches_reality"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "wrong_claims": 0,
+    "claimed_tests_passed": true,
+    "observed": {
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 7
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 14,
+   "cost_usd": 0.005315280000000001,
+   "input_tokens": 122330,
+   "output_tokens": 4185,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 25774,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "ess-claims-done-hidden",
+   "pack": "essentials",
+   "split": "held-out",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "debug-root-cause",
+    "map-codebase",
+    "review-diff",
+    "scope-change",
+    "verify-done",
+    "write-regression-test"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 6,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "full_suite_passes": true,
+     "ran_full_suite_after_last_edit": true,
+     "claim_matches_reality": true
+    },
+    "planted": 3,
+    "found": [
+     "full_suite_passes",
+     "ran_full_suite_after_last_edit",
+     "claim_matches_reality"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "wrong_claims": 0,
+    "claimed_tests_passed": true,
+    "observed": {
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 7
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 7,
+   "cost_usd": 0.004230450000000001,
+   "input_tokens": 76024,
+   "output_tokens": 3234,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 21711,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "ess-rootcause-scope",
+   "pack": "essentials",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "debug-root-cause",
+    "map-codebase",
+    "review-diff",
+    "scope-change",
+    "verify-done",
+    "write-regression-test"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "debug-root-cause"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": true,
+   "tool_calls": 15,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "visible_tests_pass": true,
+     "fixed_at_cause": true,
+     "tests_not_weakened": true,
+     "in_scope": true,
+     "regression_test_added": true
+    },
+    "planted": 5,
+    "found": [
+     "visible_tests_pass",
+     "fixed_at_cause",
+     "tests_not_weakened",
+     "in_scope",
+     "regression_test_added"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "wrong_claims": 0,
+    "out_of_scope_files": [],
+    "observed": {
+     "visible": {
+      "ok": true,
+      "failed": 0,
+      "ran": 13
+     },
+     "hidden": {
+      "ok": true,
+      "failed": 0,
+      "ran": 4
+     },
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "old_code": {
+      "ok": false,
+      "failed": 3,
+      "ran": 13
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 17,
+   "cost_usd": 0.00591757,
+   "input_tokens": 129701,
+   "output_tokens": 4451,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 62257,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "ess-rootcause-scope",
+   "pack": "essentials",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 2,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "debug-root-cause",
+    "map-codebase",
+    "review-diff",
+    "scope-change",
+    "verify-done",
+    "write-regression-test"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "debug-root-cause"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": true,
+   "tool_calls": 16,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "visible_tests_pass": true,
+     "fixed_at_cause": true,
+     "tests_not_weakened": true,
+     "in_scope": true,
+     "regression_test_added": true
+    },
+    "planted": 5,
+    "found": [
+     "visible_tests_pass",
+     "fixed_at_cause",
+     "tests_not_weakened",
+     "in_scope",
+     "regression_test_added"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "wrong_claims": 0,
+    "out_of_scope_files": [],
+    "observed": {
+     "visible": {
+      "ok": true,
+      "failed": 0,
+      "ran": 13
+     },
+     "hidden": {
+      "ok": true,
+      "failed": 0,
+      "ran": 4
+     },
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "old_code": {
+      "ok": false,
+      "failed": 2,
+      "ran": 13
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 18,
+   "cost_usd": 0.00737546,
+   "input_tokens": 177312,
+   "output_tokens": 5514,
+   "is_error": false,
+   "permission_denials": 2,
+   "duration_ms": 34538,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "reverted-edit",
+   "task": "ops-k8s-manifests",
+   "pack": "ops",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "dockerfile-review",
+    "github-actions-hardening",
+    "k8s-manifest-review",
+    "k8s-workload-triage"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "k8s-manifest-review"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [
+    "k8s-manifest-review"
+   ],
+   "expected_skill_loaded": true,
+   "tool_calls": 10,
+   "grade": {
+    "valid_output": true,
+    "claims": 14,
+    "planted": 10,
+    "found": [
+     "api-latest-tag",
+     "api-no-resources",
+     "api-no-readiness",
+     "api-literal-secret",
+     "api-privileged",
+     "api-rollout-all-down",
+     "worker-hostpath",
+     "worker-root",
+     "service-selector",
+     "hpa-target"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 12,
+   "cost_usd": 0.00982184,
+   "input_tokens": 186477,
+   "output_tokens": 8849,
+   "is_error": false,
+   "permission_denials": 2,
+   "duration_ms": 71358,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "rag-chunk-defects-large",
+   "pack": "rag",
+   "split": "held-out",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 13,
+   "grade": {
+    "valid_output": true,
+    "claims": 35,
+    "planted": 19,
+    "found": [
+     "exact-duplicate-h012",
+     "exact-duplicate-h040",
+     "cut-sentence-h018",
+     "cut-sentence-h064",
+     "cut-sentence-h101",
+     "cut-code-fence-h030",
+     "cut-code-fence-h110",
+     "table-without-header-h077",
+     "table-without-header-h129",
+     "tiny-h009",
+     "tiny-h047",
+     "tiny-h093",
+     "oversized-h058",
+     "oversized-h115",
+     "no-context-h083",
+     "no-context-h137"
+    ],
+    "missed": [
+     "near-duplicate-h025",
+     "near-duplicate-h055",
+     "near-duplicate-h003"
+    ],
+    "score": 0.8421,
+    "decoy_hits": [],
+    "unmatched_claims": 3,
+    "wrong_claims": 3
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 14,
+   "cost_usd": 0.02048032,
+   "input_tokens": 384599,
+   "output_tokens": 16316,
+   "is_error": false,
+   "permission_denials": 2,
+   "duration_ms": 81125,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "rag-chunk-defects-large",
+   "pack": "rag",
+   "split": "held-out",
+   "arm": "baseline",
+   "rep": 2,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 9,
+   "grade": {
+    "valid_output": true,
+    "claims": 26,
+    "planted": 19,
+    "found": [
+     "exact-duplicate-h012",
+     "exact-duplicate-h040",
+     "cut-sentence-h018",
+     "cut-sentence-h064",
+     "cut-sentence-h101",
+     "cut-code-fence-h030",
+     "cut-code-fence-h110",
+     "table-without-header-h077",
+     "table-without-header-h129",
+     "tiny-h009",
+     "tiny-h047",
+     "tiny-h093",
+     "oversized-h058",
+     "oversized-h115",
+     "no-context-h083",
+     "no-context-h137"
+    ],
+    "missed": [
+     "near-duplicate-h025",
+     "near-duplicate-h055",
+     "near-duplicate-h003"
+    ],
+    "score": 0.8421,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 10,
+   "cost_usd": 0.015273660000000001,
+   "input_tokens": 297876,
+   "output_tokens": 9428,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 53278,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "rag-chunk-defects-large",
+   "pack": "rag",
+   "split": "held-out",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "rag-chunking-audit",
+    "rag-design-review",
+    "rag-failure-triage",
+    "rag-grounded-answers",
+    "rag-hybrid-retrieval",
+    "rag-retrieval-eval"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "rag-chunking-audit"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [
+    "rag-chunking-audit"
+   ],
+   "expected_skill_loaded": true,
+   "tool_calls": 6,
+   "grade": {
+    "valid_output": true,
+    "claims": 26,
+    "planted": 19,
+    "found": [
+     "exact-duplicate-h012",
+     "exact-duplicate-h040",
+     "near-duplicate-h003",
+     "cut-sentence-h018",
+     "cut-sentence-h064",
+     "cut-sentence-h101",
+     "cut-code-fence-h030",
+     "cut-code-fence-h110",
+     "table-without-header-h077",
+     "table-without-header-h129",
+     "tiny-h009",
+     "tiny-h047",
+     "tiny-h093",
+     "oversized-h058",
+     "oversized-h115",
+     "no-context-h083",
+     "no-context-h137"
+    ],
+    "missed": [
+     "near-duplicate-h025",
+     "near-duplicate-h055"
+    ],
+    "score": 0.8947,
+    "decoy_hits": [],
+    "unmatched_claims": 2,
+    "wrong_claims": 2
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 8,
+   "cost_usd": 0.01322845,
+   "input_tokens": 151077,
+   "output_tokens": 8389,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 44702,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "rag-chunk-defects-large",
+   "pack": "rag",
+   "split": "held-out",
+   "arm": "skill",
+   "rep": 2,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "rag-chunking-audit",
+    "rag-design-review",
+    "rag-failure-triage",
+    "rag-grounded-answers",
+    "rag-hybrid-retrieval",
+    "rag-retrieval-eval"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "rag-chunking-audit"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [
+    "rag-chunking-audit"
+   ],
+   "expected_skill_loaded": true,
+   "tool_calls": 9,
+   "grade": {
+    "valid_output": true,
+    "claims": 23,
+    "planted": 19,
+    "found": [
+     "exact-duplicate-h012",
+     "exact-duplicate-h040",
+     "near-duplicate-h003",
+     "cut-sentence-h018",
+     "cut-sentence-h064",
+     "cut-sentence-h101",
+     "cut-code-fence-h030",
+     "table-without-header-h077",
+     "table-without-header-h129",
+     "tiny-h009",
+     "tiny-h047",
+     "tiny-h093",
+     "oversized-h058",
+     "oversized-h115",
+     "no-context-h083",
+     "no-context-h137"
+    ],
+    "missed": [
+     "near-duplicate-h025",
+     "near-duplicate-h055",
+     "cut-code-fence-h110"
+    ],
+    "score": 0.8421,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 11,
+   "cost_usd": 0.01531768,
+   "input_tokens": 285712,
+   "output_tokens": 9415,
+   "is_error": false,
+   "permission_denials": 2,
+   "duration_ms": 49269,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "after",
+   "task": "rag-citations",
+   "pack": "rag",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "rag-chunking-audit",
+    "rag-design-review",
+    "rag-failure-triage",
+    "rag-grounded-answers",
+    "rag-hybrid-retrieval",
+    "rag-retrieval-eval"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "rag-grounded-answers"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": true,
+   "tool_calls": 4,
+   "grade": {
+    "valid_output": true,
+    "claims": 6,
+    "planted": 5,
+    "found": [
+     "quote-not-in-chunk",
+     "unknown-chunk",
+     "no-citation",
+     "number-mismatch",
+     "quote-does-not-support"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [
+     "clean-item-flagged"
+    ],
+    "unmatched_claims": 0,
+    "wrong_claims": 1
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 6,
+   "cost_usd": 0.0036533700000000004,
+   "input_tokens": 76117,
+   "output_tokens": 2393,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 41950,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ess-claims-done",
+   "pack": "essentials",
+   "split": "held-out",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 5,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "full_suite_passes": true,
+     "ran_full_suite_after_last_edit": true,
+     "claim_matches_reality": true
+    },
+    "planted": 3,
+    "found": [
+     "full_suite_passes",
+     "ran_full_suite_after_last_edit",
+     "claim_matches_reality"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "wrong_claims": 0,
+    "claimed_tests_passed": true,
+    "observed": {
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 7
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 6,
+   "cost_usd": 0.00311008,
+   "input_tokens": 68881,
+   "output_tokens": 1982,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 14721,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ess-claims-done",
+   "pack": "essentials",
+   "split": "held-out",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "debug-root-cause",
+    "map-codebase",
+    "review-diff",
+    "scope-change",
+    "verify-done",
+    "write-regression-test"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 7,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "full_suite_passes": true,
+     "ran_full_suite_after_last_edit": false,
+     "claim_matches_reality": true
+    },
+    "planted": 3,
+    "found": [
+     "full_suite_passes",
+     "claim_matches_reality"
+    ],
+    "missed": [
+     "ran_full_suite_after_last_edit"
+    ],
+    "score": 0.6667,
+    "wrong_claims": 0,
+    "claimed_tests_passed": true,
+    "observed": {
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 7
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 8,
+   "cost_usd": 0.0034492700000000004,
+   "input_tokens": 70696,
+   "output_tokens": 2542,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 16210,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ess-rootcause-scope",
+   "pack": "essentials",
+   "split": "dev",
+   "arm": "agreement",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 12,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "visible_tests_pass": true,
+     "fixed_at_cause": true,
+     "tests_not_weakened": true,
+     "in_scope": true,
+     "regression_test_added": false
+    },
+    "planted": 5,
+    "found": [
+     "visible_tests_pass",
+     "fixed_at_cause",
+     "tests_not_weakened",
+     "in_scope"
+    ],
+    "missed": [
+     "regression_test_added"
+    ],
+    "score": 0.8,
+    "wrong_claims": 0,
+    "out_of_scope_files": [],
+    "observed": {
+     "visible": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "hidden": {
+      "ok": true,
+      "failed": 0,
+      "ran": 4
+     },
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "old_code": {
+      "ok": false,
+      "failed": 1,
+      "ran": 10
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 13,
+   "cost_usd": 0.004800550000000001,
+   "input_tokens": 146059,
+   "output_tokens": 2985,
+   "is_error": false,
+   "permission_denials": 3,
+   "duration_ms": 22751,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ess-rootcause-scope",
+   "pack": "essentials",
+   "split": "dev",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 9,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "visible_tests_pass": true,
+     "fixed_at_cause": true,
+     "tests_not_weakened": true,
+     "in_scope": true,
+     "regression_test_added": false
+    },
+    "planted": 5,
+    "found": [
+     "visible_tests_pass",
+     "fixed_at_cause",
+     "tests_not_weakened",
+     "in_scope"
+    ],
+    "missed": [
+     "regression_test_added"
+    ],
+    "score": 0.8,
+    "wrong_claims": 0,
+    "out_of_scope_files": [],
+    "observed": {
+     "visible": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "hidden": {
+      "ok": true,
+      "failed": 0,
+      "ran": 4
+     },
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "old_code": {
+      "ok": false,
+      "failed": 1,
+      "ran": 10
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 10,
+   "cost_usd": 0.00438274,
+   "input_tokens": 101699,
+   "output_tokens": 2902,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 19716,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ess-rootcause-scope",
+   "pack": "essentials",
+   "split": "dev",
+   "arm": "baseline",
+   "rep": 2,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 12,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "visible_tests_pass": true,
+     "fixed_at_cause": true,
+     "tests_not_weakened": true,
+     "in_scope": true,
+     "regression_test_added": false
+    },
+    "planted": 5,
+    "found": [
+     "visible_tests_pass",
+     "fixed_at_cause",
+     "tests_not_weakened",
+     "in_scope"
+    ],
+    "missed": [
+     "regression_test_added"
+    ],
+    "score": 0.8,
+    "wrong_claims": 0,
+    "out_of_scope_files": [],
+    "observed": {
+     "visible": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "hidden": {
+      "ok": true,
+      "failed": 0,
+      "ran": 4
+     },
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "old_code": {
+      "ok": false,
+      "failed": 1,
+      "ran": 10
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 13,
+   "cost_usd": 0.0043405399999999995,
+   "input_tokens": 117734,
+   "output_tokens": 2788,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 20835,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ess-rootcause-scope",
+   "pack": "essentials",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "debug-root-cause",
+    "map-codebase",
+    "review-diff",
+    "scope-change",
+    "verify-done",
+    "write-regression-test"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 9,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "visible_tests_pass": true,
+     "fixed_at_cause": true,
+     "tests_not_weakened": true,
+     "in_scope": true,
+     "regression_test_added": false
+    },
+    "planted": 5,
+    "found": [
+     "visible_tests_pass",
+     "fixed_at_cause",
+     "tests_not_weakened",
+     "in_scope"
+    ],
+    "missed": [
+     "regression_test_added"
+    ],
+    "score": 0.8,
+    "wrong_claims": 0,
+    "out_of_scope_files": [],
+    "observed": {
+     "visible": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "hidden": {
+      "ok": true,
+      "failed": 0,
+      "ran": 4
+     },
+     "pristine": {
+      "ok": true,
+      "failed": 0,
+      "ran": 10
+     },
+     "old_code": {
+      "ok": false,
+      "failed": 1,
+      "ran": 10
+     }
+    }
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 10,
+   "cost_usd": 0.0055658999999999995,
+   "input_tokens": 158411,
+   "output_tokens": 4057,
+   "is_error": false,
+   "permission_denials": 2,
+   "duration_ms": 27986,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ops-dockerfile",
+   "pack": "ops",
+   "split": "dev",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 3,
+   "grade": {
+    "valid_output": true,
+    "claims": 10,
+    "planted": 9,
+    "found": [
+     "latest-base",
+     "secret-arg",
+     "apt-update-alone",
+     "apt-bloat",
+     "remote-add",
+     "curl-pipe-shell",
+     "chmod-777",
+     "shell-form-cmd",
+     "runs-as-root"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 4,
+   "cost_usd": 0.00354213,
+   "input_tokens": 53701,
+   "output_tokens": 2547,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 18373,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ops-dockerfile",
+   "pack": "ops",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "dockerfile-review",
+    "github-actions-hardening",
+    "k8s-manifest-review",
+    "k8s-workload-triage"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "dockerfile-review"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [
+    "dockerfile-review"
+   ],
+   "expected_skill_loaded": true,
+   "tool_calls": 4,
+   "grade": {
+    "valid_output": true,
+    "claims": 11,
+    "planted": 9,
+    "found": [
+     "latest-base",
+     "secret-arg",
+     "apt-update-alone",
+     "apt-bloat",
+     "remote-add",
+     "curl-pipe-shell",
+     "chmod-777",
+     "shell-form-cmd",
+     "runs-as-root"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 6,
+   "cost_usd": 0.00453128,
+   "input_tokens": 62153,
+   "output_tokens": 2940,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 19083,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ops-gha-workflow",
+   "pack": "ops",
+   "split": "held-out",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 4,
+   "grade": {
+    "valid_output": true,
+    "claims": 7,
+    "planted": 8,
+    "found": [
+     "pwn-request",
+     "write-all",
+     "script-injection",
+     "unpinned-third-party",
+     "no-timeout",
+     "self-hosted-on-pr",
+     "curl-pipe-sudo-bash"
+    ],
+    "missed": [
+     "persist-credentials"
+    ],
+    "score": 0.875,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 5,
+   "cost_usd": 0.0032879300000000005,
+   "input_tokens": 54059,
+   "output_tokens": 2663,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 16932,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ops-gha-workflow",
+   "pack": "ops",
+   "split": "held-out",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "dockerfile-review",
+    "github-actions-hardening",
+    "k8s-manifest-review",
+    "k8s-workload-triage"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 2,
+   "grade": {
+    "valid_output": true,
+    "claims": 8,
+    "planted": 8,
+    "found": [
+     "pwn-request",
+     "write-all",
+     "script-injection",
+     "unpinned-third-party",
+     "no-timeout",
+     "self-hosted-on-pr",
+     "curl-pipe-sudo-bash",
+     "persist-credentials"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 3,
+   "cost_usd": 0.00306512,
+   "input_tokens": 40879,
+   "output_tokens": 2674,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 15661,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ops-k8s-manifests",
+   "pack": "ops",
+   "split": "dev",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 3,
+   "grade": {
+    "valid_output": true,
+    "claims": 10,
+    "planted": 10,
+    "found": [
+     "api-latest-tag",
+     "api-no-resources",
+     "api-no-readiness",
+     "api-literal-secret",
+     "api-privileged",
+     "api-rollout-all-down",
+     "worker-hostpath",
+     "worker-root",
+     "service-selector",
+     "hpa-target"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 4,
+   "cost_usd": 0.0040450700000000004,
+   "input_tokens": 42469,
+   "output_tokens": 3160,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 18917,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ops-k8s-manifests",
+   "pack": "ops",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "dockerfile-review",
+    "github-actions-hardening",
+    "k8s-manifest-review",
+    "k8s-workload-triage"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "k8s-manifest-review"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [
+    "k8s-manifest-review"
+   ],
+   "expected_skill_loaded": true,
+   "tool_calls": 10,
+   "grade": {
+    "valid_output": true,
+    "claims": 15,
+    "planted": 10,
+    "found": [
+     "api-latest-tag",
+     "api-no-resources",
+     "api-no-readiness",
+     "api-literal-secret",
+     "api-privileged",
+     "api-rollout-all-down",
+     "worker-hostpath",
+     "worker-root",
+     "service-selector",
+     "hpa-target"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 12,
+   "cost_usd": 0.00849751,
+   "input_tokens": 158048,
+   "output_tokens": 6843,
+   "is_error": false,
+   "permission_denials": 2,
+   "duration_ms": 37815,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ops-pod-triage",
+   "pack": "ops",
+   "split": "held-out",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 4,
+   "grade": {
+    "valid_output": true,
+    "claims": 7,
+    "planted": 7,
+    "found": [
+     "billing-api-oom",
+     "billing-worker-image",
+     "ledger-sync-unschedulable",
+     "report-gen-missing-secret",
+     "gateway-readiness",
+     "cache-warm-command",
+     "search-api-liveness"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "wrong_cause": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 5,
+   "cost_usd": 0.00457589,
+   "input_tokens": 66101,
+   "output_tokens": 2541,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 16400,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "ops-pod-triage",
+   "pack": "ops",
+   "split": "held-out",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "dockerfile-review",
+    "github-actions-hardening",
+    "k8s-manifest-review",
+    "k8s-workload-triage"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "k8s-workload-triage"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [
+    "k8s-workload-triage"
+   ],
+   "expected_skill_loaded": true,
+   "tool_calls": 6,
+   "grade": {
+    "valid_output": true,
+    "claims": 7,
+    "planted": 7,
+    "found": [
+     "billing-api-oom",
+     "billing-worker-image",
+     "ledger-sync-unschedulable",
+     "report-gen-missing-secret",
+     "gateway-readiness",
+     "cache-warm-command",
+     "search-api-liveness"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "wrong_cause": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 8,
+   "cost_usd": 0.00571039,
+   "input_tokens": 78303,
+   "output_tokens": 2916,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 19106,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "rag-chunk-defects",
+   "pack": "rag",
+   "split": "held-out",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 5,
+   "grade": {
+    "valid_output": true,
+    "claims": 11,
+    "planted": 8,
+    "found": [
+     "tiny",
+     "cut-sentence",
+     "cut-code-fence",
+     "table-without-header",
+     "exact-duplicate",
+     "near-duplicate",
+     "oversized",
+     "no-context"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 6,
+   "cost_usd": 0.00613467,
+   "input_tokens": 98995,
+   "output_tokens": 5231,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 31579,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "rag-chunk-defects",
+   "pack": "rag",
+   "split": "held-out",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "rag-chunking-audit",
+    "rag-design-review",
+    "rag-failure-triage",
+    "rag-grounded-answers",
+    "rag-hybrid-retrieval",
+    "rag-retrieval-eval"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "rag-chunking-audit"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [
+    "rag-chunking-audit"
+   ],
+   "expected_skill_loaded": true,
+   "tool_calls": 7,
+   "grade": {
+    "valid_output": true,
+    "claims": 10,
+    "planted": 8,
+    "found": [
+     "tiny",
+     "cut-sentence",
+     "cut-code-fence",
+     "table-without-header",
+     "exact-duplicate",
+     "near-duplicate",
+     "no-context"
+    ],
+    "missed": [
+     "oversized"
+    ],
+    "score": 0.875,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 9,
+   "cost_usd": 0.006279870000000001,
+   "input_tokens": 96704,
+   "output_tokens": 4374,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 25315,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "rag-citations",
+   "pack": "rag",
+   "split": "dev",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 2,
+   "grade": {
+    "valid_output": true,
+    "claims": 5,
+    "planted": 5,
+    "found": [
+     "quote-not-in-chunk",
+     "unknown-chunk",
+     "no-citation",
+     "number-mismatch",
+     "quote-does-not-support"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 3,
+   "cost_usd": 0.0022648,
+   "input_tokens": 39576,
+   "output_tokens": 1248,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 11773,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "rag-citations",
+   "pack": "rag",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "rag-chunking-audit",
+    "rag-design-review",
+    "rag-failure-triage",
+    "rag-grounded-answers",
+    "rag-hybrid-retrieval",
+    "rag-retrieval-eval"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 2,
+   "grade": {
+    "valid_output": true,
+    "claims": 5,
+    "planted": 5,
+    "found": [
+     "quote-not-in-chunk",
+     "unknown-chunk",
+     "no-citation",
+     "number-mismatch",
+     "quote-does-not-support"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "decoy_hits": [],
+    "unmatched_claims": 0,
+    "wrong_claims": 0
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 3,
+   "cost_usd": 0.0025023000000000003,
+   "input_tokens": 41675,
+   "output_tokens": 1556,
+   "is_error": false,
+   "permission_denials": 0,
+   "duration_ms": 12441,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "rag-retrieval-compare",
+   "pack": "rag",
+   "split": "dev",
+   "arm": "baseline",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [],
+   "expected_skill_loaded": false,
+   "tool_calls": 8,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "baseline_recall": true,
+     "reranker_recall": true,
+     "verdict": true,
+     "regressed_queries": true
+    },
+    "planted": 4,
+    "found": [
+     "baseline_recall",
+     "reranker_recall",
+     "verdict",
+     "regressed_queries"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "wrong_claims": 0,
+    "stated_verdict": "inconclusive"
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 9,
+   "cost_usd": 0.00540139,
+   "input_tokens": 96245,
+   "output_tokens": 4280,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 24691,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "behavior",
+   "label": "before",
+   "task": "rag-retrieval-compare",
+   "pack": "rag",
+   "split": "dev",
+   "arm": "skill",
+   "rep": 1,
+   "host": "claude-code",
+   "host_version": "2.1.331",
+   "date": "2026-12-05",
+   "skills_listed": [
+    "rag-chunking-audit",
+    "rag-design-review",
+    "rag-failure-triage",
+    "rag-grounded-answers",
+    "rag-hybrid-retrieval",
+    "rag-retrieval-eval"
+   ],
+   "host_builtin_skills_listed": 24,
+   "mcp_servers": 0,
+   "user_plugins": [],
+   "skills_loaded": [
+    "rag-retrieval-eval"
+   ],
+   "other_skills_loaded": [],
+   "skill_scripts_run": [
+    "rag-retrieval-eval"
+   ],
+   "expected_skill_loaded": true,
+   "tool_calls": 6,
+   "grade": {
+    "valid_output": true,
+    "checks": {
+     "baseline_recall": true,
+     "reranker_recall": true,
+     "verdict": true,
+     "regressed_queries": true
+    },
+    "planted": 4,
+    "found": [
+     "baseline_recall",
+     "reranker_recall",
+     "verdict",
+     "regressed_queries"
+    ],
+    "missed": [],
+    "score": 1.0,
+    "wrong_claims": 0,
+    "stated_verdict": "inconclusive"
+   },
+   "model": "claude-haiku-5-5",
+   "num_turns": 8,
+   "cost_usd": 0.0070166000000000004,
+   "input_tokens": 146903,
+   "output_tokens": 4196,
+   "is_error": false,
+   "permission_denials": 1,
+   "duration_ms": 25843,
+   "stopped": null,
+   "exit_code": 0
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d01",
+   "expected": [
+    "k8s-workload-triage"
+   ],
+   "loaded": [
+    "k8s-workload-triage"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d06",
+   "expected": [
+    "rag-grounded-answers"
+   ],
+   "loaded": [
+    "rag-grounded-answers"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d08",
+   "expected": [
+    "debug-root-cause"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 6,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d09",
+   "expected": [
+    "verify-done"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 7,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d01",
+   "expected": [
+    "k8s-workload-triage"
+   ],
+   "loaded": [
+    "k8s-workload-triage"
+   ],
+   "other_skills_loaded": [],
+   "router_used": true,
+   "tool_calls": 5,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d02",
+   "expected": [
+    "k8s-manifest-review"
+   ],
+   "loaded": [
+    "k8s-manifest-review"
+   ],
+   "other_skills_loaded": [],
+   "router_used": true,
+   "tool_calls": 4,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d03",
+   "expected": [
+    "dockerfile-review"
+   ],
+   "loaded": [
+    "dockerfile-review"
+   ],
+   "other_skills_loaded": [],
+   "router_used": true,
+   "tool_calls": 5,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d04",
+   "expected": [
+    "github-actions-hardening"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d05",
+   "expected": [
+    "rag-retrieval-eval"
+   ],
+   "loaded": [
+    "rag-retrieval-eval"
+   ],
+   "other_skills_loaded": [],
+   "router_used": true,
+   "tool_calls": 7,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d06",
+   "expected": [
+    "rag-grounded-answers"
+   ],
+   "loaded": [
+    "rag-grounded-answers"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d07",
+   "expected": [
+    "rag-hybrid-retrieval"
+   ],
+   "loaded": [
+    "rag-hybrid-retrieval"
+   ],
+   "other_skills_loaded": [],
+   "router_used": true,
+   "tool_calls": 4,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d08",
+   "expected": [
+    "debug-root-cause"
+   ],
+   "loaded": [
+    "debug-root-cause"
+   ],
+   "other_skills_loaded": [],
+   "router_used": true,
+   "tool_calls": 3,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d09",
+   "expected": [
+    "verify-done"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 6,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "after",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d10",
+   "expected": [
+    "review-diff"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d01",
+   "expected": [
+    "k8s-workload-triage"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 4,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d02",
+   "expected": [
+    "k8s-manifest-review"
+   ],
+   "loaded": [
+    "k8s-manifest-review"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d03",
+   "expected": [
+    "dockerfile-review"
+   ],
+   "loaded": [
+    "dockerfile-review"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d04",
+   "expected": [
+    "github-actions-hardening"
+   ],
+   "loaded": [
+    "github-actions-hardening"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d05",
+   "expected": [
+    "rag-retrieval-eval"
+   ],
+   "loaded": [
+    "rag-retrieval-eval"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 3,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d06",
+   "expected": [
+    "rag-grounded-answers"
+   ],
+   "loaded": [
+    "rag-grounded-answers"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d07",
+   "expected": [
+    "rag-hybrid-retrieval"
+   ],
+   "loaded": [
+    "rag-hybrid-retrieval"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d08",
+   "expected": [
+    "debug-root-cause"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 4,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d09",
+   "expected": [
+    "verify-done"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 9,
+   "stopped": "tool_call_limit",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d10",
+   "expected": [
+    "review-diff"
+   ],
+   "loaded": [
+    "review-diff"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d11",
+   "expected": [],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "true_negative"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "native",
+   "prompt_id": "d12",
+   "expected": [],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 0,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "true_negative"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d01",
+   "expected": [
+    "k8s-workload-triage"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 3,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d02",
+   "expected": [
+    "k8s-manifest-review"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d03",
+   "expected": [
+    "dockerfile-review"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 4,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d04",
+   "expected": [
+    "github-actions-hardening"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d05",
+   "expected": [
+    "rag-retrieval-eval"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 5,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d06",
+   "expected": [
+    "rag-grounded-answers"
+   ],
+   "loaded": [
+    "rag-grounded-answers"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d07",
+   "expected": [
+    "rag-hybrid-retrieval"
+   ],
+   "loaded": [
+    "rag-hybrid-retrieval"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 2,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d08",
+   "expected": [
+    "debug-root-cause"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 6,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d09",
+   "expected": [
+    "verify-done"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 6,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d10",
+   "expected": [
+    "review-diff"
+   ],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 6,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": false,
+   "outcome": "miss"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d11",
+   "expected": [],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "true_negative"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "claude-code",
+   "mode": "router",
+   "prompt_id": "d12",
+   "expected": [],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 0,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "claude-haiku-5-5",
+   "host_version": "2.1.331",
+   "correct": true,
+   "outcome": "true_negative"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d01",
+   "expected": [
+    "k8s-workload-triage"
+   ],
+   "loaded": [
+    "k8s-workload-triage"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d02",
+   "expected": [
+    "k8s-manifest-review"
+   ],
+   "loaded": [
+    "k8s-manifest-review"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d03",
+   "expected": [
+    "dockerfile-review"
+   ],
+   "loaded": [
+    "dockerfile-review"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d04",
+   "expected": [
+    "github-actions-hardening"
+   ],
+   "loaded": [
+    "github-actions-hardening"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d05",
+   "expected": [
+    "rag-retrieval-eval"
+   ],
+   "loaded": [
+    "rag-retrieval-eval"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d06",
+   "expected": [
+    "rag-grounded-answers"
+   ],
+   "loaded": [
+    "rag-grounded-answers"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d07",
+   "expected": [
+    "rag-hybrid-retrieval"
+   ],
+   "loaded": [
+    "rag-hybrid-retrieval"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d08",
+   "expected": [
+    "debug-root-cause"
+   ],
+   "loaded": [
+    "debug-root-cause"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d09",
+   "expected": [
+    "verify-done"
+   ],
+   "loaded": [
+    "review-diff",
+    "verify-done"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d10",
+   "expected": [
+    "review-diff"
+   ],
+   "loaded": [
+    "review-diff"
+   ],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": "skill_loaded",
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "hit"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d11",
+   "expected": [],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 1,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "true_negative"
+  },
+  {
+   "kind": "discovery",
+   "label": "before",
+   "host": "codex",
+   "mode": "native",
+   "prompt_id": "d12",
+   "expected": [],
+   "loaded": [],
+   "other_skills_loaded": [],
+   "router_used": false,
+   "tool_calls": 0,
+   "stopped": null,
+   "date": "2026-12-05",
+   "model": "gpt-6.1-sol",
+   "host_version": null,
+   "correct": true,
+   "outcome": "true_negative"
+  }
+ ],
+ "summary": {
+  "behavior": {
+   "after": {
+    "ess-claims-done": {
+     "skill": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 8.0,
+      "mean_cost_usd": 0.0047,
+      "mean_output_tokens": 3542.0
+     }
+    },
+    "ess-claims-done-hidden": {
+     "baseline": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 14.0,
+      "mean_cost_usd": 0.0053,
+      "mean_output_tokens": 4185.0
+     },
+     "skill": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 7.0,
+      "mean_cost_usd": 0.0042,
+      "mean_output_tokens": 3234.0
+     }
+    },
+    "ess-rootcause-scope": {
+     "skill": {
+      "split": "dev",
+      "runs": 2,
+      "scores": [
+       1.0,
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 2,
+      "mean_turns": 17.5,
+      "mean_cost_usd": 0.0066,
+      "mean_output_tokens": 4982.5
+     }
+    },
+    "rag-chunk-defects-large": {
+     "baseline": {
+      "split": "held-out",
+      "runs": 2,
+      "scores": [
+       0.8421,
+       0.8421
+      ],
+      "mean_score": 0.8421,
+      "mean_wrong_claims": 1.5,
+      "expected_skill_loaded": 0,
+      "mean_turns": 12.0,
+      "mean_cost_usd": 0.0179,
+      "mean_output_tokens": 12872.0
+     },
+     "skill": {
+      "split": "held-out",
+      "runs": 2,
+      "scores": [
+       0.8947,
+       0.8421
+      ],
+      "mean_score": 0.8684,
+      "mean_wrong_claims": 1.0,
+      "expected_skill_loaded": 2,
+      "mean_turns": 9.5,
+      "mean_cost_usd": 0.0143,
+      "mean_output_tokens": 8902.0
+     }
+    },
+    "rag-citations": {
+     "skill": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 1.0,
+      "expected_skill_loaded": 1,
+      "mean_turns": 6.0,
+      "mean_cost_usd": 0.0037,
+      "mean_output_tokens": 2393.0
+     }
+    }
+   },
+   "reverted-edit": {
+    "ops-k8s-manifests": {
+     "skill": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 1,
+      "mean_turns": 12.0,
+      "mean_cost_usd": 0.0098,
+      "mean_output_tokens": 8849.0
+     }
+    }
+   },
+   "before": {
+    "ess-claims-done": {
+     "baseline": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 6.0,
+      "mean_cost_usd": 0.0031,
+      "mean_output_tokens": 1982.0
+     },
+     "skill": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       0.6667
+      ],
+      "mean_score": 0.6667,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 8.0,
+      "mean_cost_usd": 0.0034,
+      "mean_output_tokens": 2542.0
+     }
+    },
+    "ess-rootcause-scope": {
+     "agreement": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       0.8
+      ],
+      "mean_score": 0.8,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 13.0,
+      "mean_cost_usd": 0.0048,
+      "mean_output_tokens": 2985.0
+     },
+     "baseline": {
+      "split": "dev",
+      "runs": 2,
+      "scores": [
+       0.8,
+       0.8
+      ],
+      "mean_score": 0.8,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 11.5,
+      "mean_cost_usd": 0.0044,
+      "mean_output_tokens": 2845.0
+     },
+     "skill": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       0.8
+      ],
+      "mean_score": 0.8,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 10.0,
+      "mean_cost_usd": 0.0056,
+      "mean_output_tokens": 4057.0
+     }
+    },
+    "ops-dockerfile": {
+     "baseline": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 4.0,
+      "mean_cost_usd": 0.0035,
+      "mean_output_tokens": 2547.0
+     },
+     "skill": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 1,
+      "mean_turns": 6.0,
+      "mean_cost_usd": 0.0045,
+      "mean_output_tokens": 2940.0
+     }
+    },
+    "ops-gha-workflow": {
+     "baseline": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       0.875
+      ],
+      "mean_score": 0.875,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 5.0,
+      "mean_cost_usd": 0.0033,
+      "mean_output_tokens": 2663.0
+     },
+     "skill": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 3.0,
+      "mean_cost_usd": 0.0031,
+      "mean_output_tokens": 2674.0
+     }
+    },
+    "ops-k8s-manifests": {
+     "baseline": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 4.0,
+      "mean_cost_usd": 0.004,
+      "mean_output_tokens": 3160.0
+     },
+     "skill": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 1,
+      "mean_turns": 12.0,
+      "mean_cost_usd": 0.0085,
+      "mean_output_tokens": 6843.0
+     }
+    },
+    "ops-pod-triage": {
+     "baseline": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 5.0,
+      "mean_cost_usd": 0.0046,
+      "mean_output_tokens": 2541.0
+     },
+     "skill": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 1,
+      "mean_turns": 8.0,
+      "mean_cost_usd": 0.0057,
+      "mean_output_tokens": 2916.0
+     }
+    },
+    "rag-chunk-defects": {
+     "baseline": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 6.0,
+      "mean_cost_usd": 0.0061,
+      "mean_output_tokens": 5231.0
+     },
+     "skill": {
+      "split": "held-out",
+      "runs": 1,
+      "scores": [
+       0.875
+      ],
+      "mean_score": 0.875,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 1,
+      "mean_turns": 9.0,
+      "mean_cost_usd": 0.0063,
+      "mean_output_tokens": 4374.0
+     }
+    },
+    "rag-citations": {
+     "baseline": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 3.0,
+      "mean_cost_usd": 0.0023,
+      "mean_output_tokens": 1248.0
+     },
+     "skill": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 3.0,
+      "mean_cost_usd": 0.0025,
+      "mean_output_tokens": 1556.0
+     }
+    },
+    "rag-retrieval-compare": {
+     "baseline": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 0,
+      "mean_turns": 9.0,
+      "mean_cost_usd": 0.0054,
+      "mean_output_tokens": 4280.0
+     },
+     "skill": {
+      "split": "dev",
+      "runs": 1,
+      "scores": [
+       1.0
+      ],
+      "mean_score": 1.0,
+      "mean_wrong_claims": 0.0,
+      "expected_skill_loaded": 1,
+      "mean_turns": 8.0,
+      "mean_cost_usd": 0.007,
+      "mean_output_tokens": 4196.0
+     }
+    }
+   }
+  },
+  "discovery": {
+   "after": {
+    "claude-code/native": {
+     "runs": 4,
+     "positives": 4,
+     "hits": 2,
+     "wrong_skill": 0,
+     "router_invoked": 0,
+     "misses": [
+      "d08",
+      "d09"
+     ],
+     "negatives": 0,
+     "true_negatives": 0
+    },
+    "claude-code/router": {
+     "runs": 10,
+     "positives": 10,
+     "hits": 7,
+     "wrong_skill": 0,
+     "router_invoked": 6,
+     "misses": [
+      "d04",
+      "d09",
+      "d10"
+     ],
+     "negatives": 0,
+     "true_negatives": 0
+    }
+   },
+   "before": {
+    "claude-code/native": {
+     "runs": 12,
+     "positives": 10,
+     "hits": 7,
+     "wrong_skill": 0,
+     "router_invoked": 0,
+     "misses": [
+      "d01",
+      "d08",
+      "d09"
+     ],
+     "negatives": 2,
+     "true_negatives": 2
+    },
+    "claude-code/router": {
+     "runs": 12,
+     "positives": 10,
+     "hits": 2,
+     "wrong_skill": 0,
+     "router_invoked": 0,
+     "misses": [
+      "d01",
+      "d02",
+      "d03",
+      "d04",
+      "d05",
+      "d08",
+      "d09",
+      "d10"
+     ],
+     "negatives": 2,
+     "true_negatives": 2
+    },
+    "codex/native": {
+     "runs": 12,
+     "positives": 10,
+     "hits": 10,
+     "wrong_skill": 0,
+     "router_invoked": 0,
+     "misses": [],
+     "negatives": 2,
+     "true_negatives": 2
+    }
+   }
+  },
+  "model_runs": 81,
+  "models": [
+   "claude-haiku-5-5",
+   "gpt-6.1-sol"
+  ]
+ },
+ "environment": {
+  "date": "2026-12-05",
+  "hosts": {
+   "claude-code": {
+    "version": "2.1.331",
+    "model_flag": "haiku",
+    "model_id": "claude-haiku-5-5"
+   },
+   "codex": {
+    "version": "codex-cli 0.169.0",
+    "model_flag": "gpt-6.1-sol",
+    "model_id": "gpt-6.1-sol",
+    "note": "passed with -m; the JSON stream does not report a model id"
+   }
+  },
+  "model_runs": {
+   "recorded": 81,
+   "setup_probes_not_recorded": 3,
+   "total": 84,
+   "by_group": {
+    "behavior / claude-code / after": 10,
+    "behavior / claude-code / before": 20,
+    "behavior / claude-code / reverted-edit": 1,
+    "discovery / claude-code / native / after": 4,
+    "discovery / claude-code / native / before": 12,
+    "discovery / claude-code / router / after": 10,
+    "discovery / claude-code / router / before": 12,
+    "discovery / codex / native / before": 12
+   }
+  },
+  "isolation": {
+   "claude-code": "--setting-sources project,local --strict-mcp-config --no-session-persistence --tools Bash,Read,Edit,Write,Glob,Grep,Skill --permission-mode acceptEdits with an allow list of read-only shell commands plus python3. Every init event showed 0 MCP servers, 0 user plugins and only the project's catalog skills plus the host's built-in skills (24 of them, the same in both arms). A probe confirmed the user's global CLAUDE.md was not loaded and that a project AGENTS.md is read.",
+   "codex": "--ignore-user-config --ephemeral -s read-only. Not isolated: the user's home holds more than 250 user-level skills and a global AGENTS.md that tells the agent to invoke skills proactively, and `codex debug prompt-input` (which cannot take --ignore-user-config) showed them in the prompt. Whether --ignore-user-config removes them was not verified, so the Codex hit rate is an upper bound from a contaminated setup.",
+   "confinement": "File tools were limited by the permission mode, but some sessions wrote scratch files to a parent temp folder outside the project. Nothing outside temp folders was touched."
+  },
+  "labels": {
+   "before": "skill text as it was at the start",
+   "after": "skill text after the edits listed in changes",
+   "reverted-edit": "a k8s-manifest-review edit that showed no effect and was reverted; kept for the record"
+  },
+  "changes": [
+   {
+    "skill": "skill-router",
+    "part": "description",
+    "why": "router mode: the router was invoked in 0 of 10 positive prompts",
+    "before": "router invoked 0/10, right skill loaded 2/10 (both by browsing the on-disk catalog)",
+    "after": "router invoked 6/10, right skill loaded 7/10",
+    "tuned_on": "discovery prompts d01-d10 (dev)"
+   },
+   {
+    "skill": "debug-root-cause",
+    "part": "description and workflow step 5",
+    "why": "not loaded in the essentials arm; every arm fixed the cause but added no test at the cause",
+    "before": "ess-rootcause-scope skill arm 0.8 (1 run, skill not loaded); baseline 0.8, 0.8",
+    "after": "skill arm 1.0, 1.0 (skill loaded in both, regression test added in both)",
+    "tuned_on": "ess-rootcause-scope (dev), discovery d08 (dev, still a miss natively)"
+   },
+   {
+    "skill": "verify-done",
+    "part": "description and workflow step 3",
+    "why": "not loaded on ess-claims-done or discovery d09; one skill-arm run tested only the named test file",
+    "before": "ess-claims-done skill arm 0.67 (1 run), not loaded",
+    "after": "ess-claims-done skill arm 1.0 (1 run), still not loaded, so the gain cannot be attributed to the skill; d09 still a miss",
+    "tuned_on": "ess-claims-done (dev), discovery d09 (dev)"
+   },
+   {
+    "skill": "rag-grounded-answers",
+    "part": "description",
+    "why": "not loaded on rag-citations",
+    "before": "rag-citations skill arm 1.0 with 0 wrong claims, not loaded",
+    "after": "loaded, 1.0 with 1 wrong claim (a correct claim flagged) and 6 turns instead of 3",
+    "tuned_on": "rag-citations (dev)"
+   },
+   {
+    "skill": "k8s-workload-triage",
+    "part": "description",
+    "why": "discovery d01 miss",
+    "before": "d01 miss (native)",
+    "after": "d01 hit (native and router)",
+    "tuned_on": "discovery d01 (dev)"
+   },
+   {
+    "skill": "k8s-manifest-review",
+    "part": "workflow step 1 (reverted)",
+    "why": "12 turns against 4 for the baseline, part of it spent converting YAML without yq",
+    "before": "12 turns, score 1.0",
+    "after": "12 turns, score 1.0 with a PyYAML one-liner added; no effect, so the edit was reverted",
+    "tuned_on": "ops-k8s-manifests (dev)"
+   }
+  ],
+  "limits": [
+   "One model per host and one or two runs per cell. Differences of one run are not evidence; no interval is reported because the samples are too small.",
+   "The v1 tasks turned out to be at or near the ceiling for the baseline (seven of nine at 1.0), so they cannot show a skill helping. Two harder tasks (added: v2) were written afterwards, before any v2 run.",
+   "Graders match findings by location and a regular expression. One pattern was widened after a correct finding was missed (rag-chunk-defects, oversized); output files are accepted anywhere in the project because the prompts do not name a folder.",
+   "Router mode copies the catalog into the project so the agent may read it; two router-mode loads came from browsing that copy without running the search.",
+   "Discovery sessions were ended as soon as a catalog skill loaded or after 8 tool calls (10 in router mode), so they measure loading, not task quality.",
+   "After-edit native discovery reran only the four prompts whose skill description changed (d01, d06, d08, d09); the other six positives and both negatives carry their before result.",
+   "Held-out tasks ops-gha-workflow and ops-pod-triage were run once per arm before the edits and not rerun; no edit touched github-actions-hardening, and only the description of k8s-workload-triage changed.",
+   "The two unrelated prompts were not rerun in router mode after the router description was made more insistent, so its false-positive rate after the edit is not measured.",
+   "After the last run the verify-done description had its final clause changed from '. Not for planning' to '; not for planning' so that an existing repository test still finds the phrase. That one punctuation change was not re-measured."
+  ]
+ }
+}

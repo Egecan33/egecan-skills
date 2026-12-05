@@ -28,6 +28,8 @@ select is(
 );
 ```
 
+Observed with pgTAP 1.3.5 (pinned commit) on PostgreSQL 16 by the repository's `evals/upstream/pgtap/run.sh`: assertions run under `set local role`; `results_eq` and `is_empty` accept `INSERT/UPDATE/DELETE ... RETURNING`; a forged insert and a missing table grant both raise SQLSTATE `42501`, so pass the expected message to `throws_ok` as well. A planted `WITH CHECK (true)` on UPDATE alone left all 17 assertions passing, because the SELECT policy still rejected the reassigned row; it failed once the SELECT policy was widened too.
+
 Check write post-state after restoring the appropriate observing role. Do not infer a write was rejected just because the caller saw no returned row. The bundled JSON audits a proposed matrix; it does not execute SQL or verify RLS.
 
 Official context: [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Supabase changelog](https://supabase.com/changelog), [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html). Grants, RLS, and Data API exposure are distinct checks. Verify all three in the target project.

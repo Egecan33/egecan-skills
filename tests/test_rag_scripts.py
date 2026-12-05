@@ -8,10 +8,12 @@ rag SKILL.md is run and its exit code compared with the documented one.
 import importlib.util
 import json
 import math
+import random
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,6 +137,55 @@ class ChunkAuditTests(unittest.TestCase):
         self.assertIn("RAG-CHUNK-006", ids(audit([chunk(text=rows)])))
         self.assertNotIn("RAG-CHUNK-006", ids(audit([chunk(text=table)])))
 
+    # Regression tests for false positives and misses found on real Markdown documentation.
+
+    def test_markup_at_the_start_is_not_a_mid_sentence_start(self):
+        for start in ("`rate(v range-vector)` returns the per-second average. ", "<code>flag</code> turns it on. ",
+                      "    indented_code(example) / 7\n\n"):
+            with self.subTest(start=start):
+                self.assertNotIn("RAG-CHUNK-003", ids(audit([chunk(text=start + SENTENCE)])))
+        self.assertIn("RAG-CHUNK-003", ids(audit([chunk(text="*and* so on. " + SENTENCE)])))
+
+    def test_labels_list_items_and_code_at_the_end_are_not_unterminated(self):
+        for tail in ("\n\n*New in version 3*", "\n\n* the last item of a list", "\n\n    indented --code",
+                     "\n\n`--enable-feature=example`", "\n\nThis sentence ends inside emphasis **here.**"):
+            with self.subTest(tail=tail):
+                self.assertNotIn("RAG-CHUNK-004", ids(audit([chunk(text=SENTENCE + tail)])))
+        self.assertIn("RAG-CHUNK-004", ids(audit([chunk(text=SENTENCE + "\n\nThis one stops in the `middle`")])))
+
+    def test_table_row_without_a_closing_pipe_does_not_split_the_table(self):
+        table = ("| Name | Returns |\n|------|---------|\n| first | a row that forgot its closing pipe\n"
+                 "| second | text |\n| third | text |\n\n" + SENTENCE)
+        self.assertNotIn("RAG-CHUNK-006", ids(audit([chunk(text=table)])))
+
+    def test_chunk_inside_a_code_block_opened_earlier_is_reported(self):
+        # The middle chunk has no fence line at all, so on its own it looks fine.
+        parts = [SENTENCE + "\n\n```yaml\nfirst: 1", "second: 2\nthird: 3\nfourth: 4", "fifth: 5\n```\n\n" + SENTENCE,
+                 SENTENCE]
+        report = audit([chunk(f"p{n}", text=text, position=n) for n, text in enumerate(parts)], min_words=1)
+        flagged = {item["where"] for item in report["findings"] if item["id"] == "RAG-CHUNK-005"}
+        self.assertEqual(flagged, {"p0", "p1", "p2"})
+        middle = [item for item in report["findings"] if item["where"] == "p1"]
+        self.assertIn("earlier chunk", middle[0]["message"])
+        # Without document order there is nothing to carry over.
+        loose = audit([chunk(f"p{n}", text=text, position=None) for n, text in enumerate(parts)], min_words=1)
+        self.assertEqual({item["where"] for item in loose["findings"] if item["id"] == "RAG-CHUNK-005"}, {"p0", "p2"})
+
+    def test_code_block_carryover_is_skipped_when_it_cannot_be_trusted(self):
+        # Fences that do not pair up in the document: do not guess for later chunks.
+        odd = [SENTENCE + "\n\n```yaml\nfirst: 1", "second: 2\nthird: 3", SENTENCE]
+        report = audit([chunk(f"p{n}", text=text, position=n) for n, text in enumerate(odd)], min_words=1)
+        self.assertEqual({item["where"] for item in report["findings"] if item["id"] == "RAG-CHUNK-005"}, {"p0"})
+        # A sliding window that repeats the fence line: the plain per-chunk rule still applies.
+        block = "```yaml\nkey: value\n```"
+        sliding = [SENTENCE + "\n\n" + block, block + "\n\n" + SENTENCE]
+        report = audit([chunk(f"p{n}", text=text, position=n) for n, text in enumerate(sliding)], max_overlap_ratio=1.0)
+        self.assertNotIn("RAG-CHUNK-005", ids(report))
+        # A block that ends one chunk and another that starts the next is not an overlap.
+        touching = [SENTENCE + "\n\n```\none\n```", "```\ntwo", "three\n```\n\n" + SENTENCE]
+        report = audit([chunk(f"p{n}", text=text, position=n) for n, text in enumerate(touching)], min_words=1)
+        self.assertEqual({item["where"] for item in report["findings"] if item["id"] == "RAG-CHUNK-005"}, {"p1", "p2"})
+
     def test_exact_duplicates_use_normalized_text(self):
         shouted = SENTENCE.upper().replace(" ", "  ")
         report = audit([chunk("a"), chunk("b", text=shouted, position=None)])
@@ -238,6 +289,35 @@ class HybridSearchTests(unittest.TestCase):
         self.assertAlmostEqual(flat.score("kiwi", 0), flat.score("kiwi", 1))
         normalized = hybrid.BM25Index(docs, b=0.75)
         self.assertGreater(normalized.score("kiwi", 0), normalized.score("kiwi", 1))
+
+    def test_bm25_search_walks_postings_and_matches_exhaustive_scoring(self):
+        # search() uses an inverted index (needed for corpora of thousands of
+        # documents); score() is the plain formula. They must agree exactly.
+        rng = random.Random(7)
+        vocabulary = [f"w{number}" for number in range(40)] + ["e-4012", "config.yaml"]
+        docs = [(f"d{number:03d}", " ".join(rng.choice(vocabulary) for _ in range(rng.randint(1, 30))))
+                for number in range(200)]
+        index = hybrid.BM25Index(docs)
+        for query in ("w1 w2 w3", "w7 w7 config.yaml", "e-4012 4012 yaml", "absent"):
+            expected = sorted(((doc_id, index.score(query, position)) for position, (doc_id, _) in enumerate(docs)),
+                              key=lambda item: (-round(item[1], 12), item[0]))
+            expected = [{"id": doc_id, "score": round(value, 6)} for doc_id, value in expected if value > 0.0]
+            self.assertEqual(index.search(query, k=200), expected)
+            self.assertEqual(index.search(query, k=5), expected[:5])
+
+    def test_bm25_reads_beir_layout_unconverted(self):
+        # A public benchmark ships {"_id", "title", "text"} documents and {"_id", "text"} queries.
+        with tempfile.TemporaryDirectory() as folder:
+            corpus, queries = Path(folder) / "corpus.jsonl", Path(folder) / "queries.jsonl"
+            corpus.write_text("\n".join(json.dumps(row) for row in [
+                {"_id": "7", "title": "Pump maintenance", "text": "Grease the bearing twice a year.", "metadata": {}},
+                {"_id": "8", "title": "", "text": "The warranty covers the motor."},
+                {"id": "plain", "title": "pump pump pump", "text": "This record uses the native layout."}]))
+            queries.write_text(json.dumps({"_id": "q1", "text": "pump bearing", "metadata": {}}) + "\n")
+            code, out, _ = run_cli("hybrid_search", ["bm25", "--corpus", str(corpus), "--queries", str(queries)])
+            self.assertEqual(code, 0, out)
+            # The BEIR title is searchable; a "title" next to a native "id" is still ignored.
+            self.assertEqual([hit["id"] for hit in json.loads(out)["run"]["q1"]], ["7"])
 
     def test_tokenizer_keeps_identifiers_and_their_parts(self):
         self.assertEqual(hybrid.tokenize("Error E-4012 in config.yaml"), ["error", "e-4012", "e", "4012", "in", "config.yaml", "config", "yaml"])
@@ -422,6 +502,27 @@ class RetrievalMetricsTests(unittest.TestCase):
         for name in ("qrels.json", "bm25_run.json", "fused_run.json"):
             self.assertEqual((skill / "assets" / name).read_bytes(), (hybrid_assets / name).read_bytes(), name)
 
+    def test_qrels_text_files_from_public_benchmarks(self):
+        run = json.dumps({"run": {"q1": [{"id": "d2"}, {"id": "d1"}], "q2": [{"id": "d9"}]}})
+        expected = {"q1": {"d1": 2}, "q2": {"d3": 1}}
+        beir = "query-id\tcorpus-id\tscore\nq1\td1\t2\nq1\td2\t0\nq2\td3\t1\n"
+        trec = "q1 0 d1 2\nq1 0 d2 -1\nq2 Q0 d3 1\n"
+        self.assertEqual(metrics.load_qrels(metrics.parse_qrels_table(beir, "qrels")), expected)
+        self.assertEqual(metrics.load_qrels(metrics.parse_qrels_table(trec, "qrels")), expected)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "test.tsv"
+            path.write_text(beir)
+            code, out, _ = run_cli("retrieval_metrics", ["--qrels", str(path), "--run", "-", "--k", "1,2"], stdin=run)
+            self.assertEqual(code, 0, out)
+            report = json.loads(out)
+            self.assertEqual(report["queries"]["scored"], 2)
+            self.assertEqual(report["metrics"]["recall@2"]["mean"], 0.5)
+            for broken in ("q1\td1\n", "query-id\tcorpus-id\tscore\nq1\td1\thigh\n"):
+                path.write_text(broken)
+                code, out, _ = run_cli("retrieval_metrics", ["--qrels", str(path), "--run", "-"], stdin=run)
+                self.assertEqual(code, 2, broken)
+                self.assertIn("error", json.loads(out))
+
     def test_cli_unusable_input(self):
         assets = SKILLS / "rag-retrieval-eval" / "assets"
         qrels, run = str(assets / "qrels.json"), str(assets / "bm25_run.json")
@@ -488,6 +589,19 @@ class CitationCheckTests(unittest.TestCase):
         self.assertNotIn("RAG-CITE-002", ids(loose))
         punctuation = check([claim("Frost is excluded.", cite("c2", "The warranty, does not cover damage"))])
         self.assertIn("RAG-CITE-002", ids(punctuation))
+
+    def test_quote_matching_folds_typographic_characters(self):
+        # Regression from real abstracts: a faithful copy typed with plain
+        # quotes, hyphens and spaces must still match text that uses curly
+        # quotes, an en dash, a minus sign or a non-breaking space.
+        context = {"c1": "During cold\u2010induced \u2018browning\u2019 the risk fell (ARD, \u22125.7%; range 3\u20134)"
+                         " in 1\u00a0200 \ufb01rst cases."}
+        plain = "cold-induced 'browning' the risk fell (ARD, -5.7%; range 3-4) in 1 200 first cases"
+        self.assertNotIn("RAG-CITE-002", ids(check([claim("Risk fell.", cite("c1", plain))], context=context)))
+        verbatim = context["c1"][7:60]
+        self.assertNotIn("RAG-CITE-002", ids(check([claim("Risk fell.", cite("c1", verbatim))], context=context)))
+        changed = plain.replace("fell", "rose")
+        self.assertIn("RAG-CITE-002", ids(check([claim("Risk fell.", cite("c1", changed))], context=context)))
 
     def test_claim_without_citation(self):
         report = check([self.GOOD, claim("Everyone likes this pump.")])

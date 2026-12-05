@@ -1,0 +1,5749 @@
+{
+  "schema": 1,
+  "python": "3.11.5",
+  "rag": {
+    "retrieval": {
+      "scifact": {
+        "dataset": "BEIR scifact (test split)",
+        "files": {
+          "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+          "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+          "bytes": 2816079
+        },
+        "corpus_documents": 5183,
+        "test_queries": 300,
+        "relevance_judgments": 339,
+        "depth": 100,
+        "runs": {
+          "bm25": {
+            "what": "Okapi BM25 (k1=1.2, b=0.75) over title + text, plain tokenizer; the script read the BEIR corpus, queries and qrels files unconverted",
+            "seconds": 2.495,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.666482,
+                "ci95": [
+                  0.621123,
+                  0.710998
+                ]
+              },
+              "recall@10": {
+                "mean": 0.789,
+                "ci95": [
+                  0.741778,
+                  0.833
+                ]
+              },
+              "recall@100": {
+                "mean": 0.889222,
+                "ci95": [
+                  0.853222,
+                  0.924
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.635224,
+                "ci95": [
+                  0.587299,
+                  0.684151
+                ]
+              },
+              "hit@1": {
+                "mean": 0.543333,
+                "ci95": [
+                  0.49,
+                  0.6
+                ]
+              },
+              "precision@10": {
+                "mean": 0.086667,
+                "ci95": [
+                  0.080667,
+                  0.092667
+                ]
+              }
+            },
+            "metrics_seconds": 0.35,
+            "queries_scored": 300
+          },
+          "bm25_title": {
+            "what": "the same BM25 over titles only",
+            "seconds": 0.806,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.408233,
+                "ci95": [
+                  0.360758,
+                  0.455217
+                ]
+              },
+              "recall@10": {
+                "mean": 0.5225,
+                "ci95": [
+                  0.465556,
+                  0.578056
+                ]
+              },
+              "recall@100": {
+                "mean": 0.690944,
+                "ci95": [
+                  0.638056,
+                  0.741611
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.379724,
+                "ci95": [
+                  0.333085,
+                  0.42884
+                ]
+              },
+              "hit@1": {
+                "mean": 0.31,
+                "ci95": [
+                  0.26,
+                  0.36
+                ]
+              },
+              "precision@10": {
+                "mean": 0.056667,
+                "ci95": [
+                  0.050667,
+                  0.063
+                ]
+              }
+            },
+            "metrics_seconds": 0.349,
+            "queries_scored": 300
+          },
+          "bm25_stem": {
+            "what": "the same BM25 after a stop-word list and a crude suffix stripper applied by the runner",
+            "seconds": 1.357,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.666874,
+                "ci95": [
+                  0.623102,
+                  0.709826
+                ]
+              },
+              "recall@10": {
+                "mean": 0.801333,
+                "ci95": [
+                  0.756222,
+                  0.844111
+                ]
+              },
+              "recall@100": {
+                "mean": 0.897556,
+                "ci95": [
+                  0.862333,
+                  0.929667
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.631439,
+                "ci95": [
+                  0.585571,
+                  0.679093
+                ]
+              },
+              "hit@1": {
+                "mean": 0.536667,
+                "ci95": [
+                  0.48,
+                  0.593333
+                ]
+              },
+              "precision@10": {
+                "mean": 0.088333,
+                "ci95": [
+                  0.082667,
+                  0.094333
+                ]
+              }
+            },
+            "metrics_seconds": 0.352,
+            "queries_scored": 300
+          },
+          "rrf_bm25+title": {
+            "what": "reciprocal rank fusion (k=60) of bm25 + bm25_title",
+            "seconds": 0.326,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.529221,
+                "ci95": [
+                  0.479868,
+                  0.575485
+                ]
+              },
+              "recall@10": {
+                "mean": 0.634167,
+                "ci95": [
+                  0.578889,
+                  0.685
+                ]
+              },
+              "recall@100": {
+                "mean": 0.884222,
+                "ci95": [
+                  0.845333,
+                  0.919333
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.504827,
+                "ci95": [
+                  0.453414,
+                  0.554976
+                ]
+              },
+              "hit@1": {
+                "mean": 0.43,
+                "ci95": [
+                  0.373333,
+                  0.486667
+                ]
+              },
+              "precision@10": {
+                "mean": 0.07,
+                "ci95": [
+                  0.063667,
+                  0.076333
+                ]
+              }
+            },
+            "metrics_seconds": 0.376,
+            "queries_scored": 300
+          },
+          "rrf_bm25+stem": {
+            "what": "reciprocal rank fusion (k=60) of bm25 + bm25_stem",
+            "seconds": 0.365,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.676387,
+                "ci95": [
+                  0.632194,
+                  0.720005
+                ]
+              },
+              "recall@10": {
+                "mean": 0.797333,
+                "ci95": [
+                  0.750667,
+                  0.841222
+                ]
+              },
+              "recall@100": {
+                "mean": 0.892556,
+                "ci95": [
+                  0.858,
+                  0.926111
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.644733,
+                "ci95": [
+                  0.597854,
+                  0.693534
+                ]
+              },
+              "hit@1": {
+                "mean": 0.556667,
+                "ci95": [
+                  0.5,
+                  0.613333
+                ]
+              },
+              "precision@10": {
+                "mean": 0.087667,
+                "ci95": [
+                  0.082,
+                  0.093667
+                ]
+              }
+            },
+            "metrics_seconds": 0.38,
+            "queries_scored": 300
+          },
+          "rrf_all_three": {
+            "what": "reciprocal rank fusion (k=60) of bm25 + bm25_title + bm25_stem",
+            "seconds": 0.453,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.575788,
+                "ci95": [
+                  0.527227,
+                  0.621313
+                ]
+              },
+              "recall@10": {
+                "mean": 0.707167,
+                "ci95": [
+                  0.656889,
+                  0.754111
+                ]
+              },
+              "recall@100": {
+                "mean": 0.892556,
+                "ci95": [
+                  0.858,
+                  0.926111
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.544041,
+                "ci95": [
+                  0.493819,
+                  0.59268
+                ]
+              },
+              "hit@1": {
+                "mean": 0.46,
+                "ci95": [
+                  0.403333,
+                  0.513333
+                ]
+              },
+              "precision@10": {
+                "mean": 0.078333,
+                "ci95": [
+                  0.072,
+                  0.084667
+                ]
+              }
+            },
+            "metrics_seconds": 0.384,
+            "queries_scored": 300
+          }
+        },
+        "paired_bootstrap_ndcg@10": {
+          "rrf_bm25+title minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 300,
+            "mean_run": 0.666482,
+            "mean_other": 0.529221,
+            "mean_difference": -0.137261,
+            "ci95": [
+              -0.17835,
+              -0.098913
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 37,
+            "other_worse": 93,
+            "ties": 170
+          },
+          "rrf_bm25+stem minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 300,
+            "mean_run": 0.666482,
+            "mean_other": 0.676387,
+            "mean_difference": 0.009905,
+            "ci95": [
+              7.3e-05,
+              0.019465
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 30,
+            "other_worse": 15,
+            "ties": 255
+          },
+          "rrf_all_three minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 300,
+            "mean_run": 0.666482,
+            "mean_other": 0.575788,
+            "mean_difference": -0.090694,
+            "ci95": [
+              -0.125699,
+              -0.057836
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 40,
+            "other_worse": 79,
+            "ties": 181
+          },
+          "bm25_title minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 300,
+            "mean_run": 0.666482,
+            "mean_other": 0.408233,
+            "mean_difference": -0.258249,
+            "ci95": [
+              -0.304058,
+              -0.215707
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 25,
+            "other_worse": 143,
+            "ties": 132
+          },
+          "bm25_stem minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 300,
+            "mean_run": 0.666482,
+            "mean_other": 0.666874,
+            "mean_difference": 0.000391,
+            "ci95": [
+              -0.015014,
+              0.014871
+            ],
+            "interval_excludes_zero": false,
+            "other_better": 38,
+            "other_worse": 31,
+            "ties": 231
+          }
+        },
+        "published_bm25": {
+          "ndcg@10": 0.665,
+          "recall@100": 0.908
+        },
+        "ndcg@10_minus_published": 0.0015,
+        "bm25_before_inverted_index": {
+          "seconds": 13.454,
+          "exit_code": 0,
+          "same_ranking_and_scores_as_current": true
+        }
+      },
+      "nfcorpus": {
+        "dataset": "BEIR nfcorpus (test split)",
+        "files": {
+          "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip",
+          "sha256": "efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b",
+          "bytes": 2448432
+        },
+        "corpus_documents": 3633,
+        "test_queries": 323,
+        "relevance_judgments": 12334,
+        "depth": 100,
+        "runs": {
+          "bm25": {
+            "what": "Okapi BM25 (k1=1.2, b=0.75) over title + text, plain tokenizer; the script read the BEIR corpus, queries and qrels files unconverted",
+            "seconds": 0.977,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.305009,
+                "ci95": [
+                  0.27091,
+                  0.33835
+                ]
+              },
+              "recall@10": {
+                "mean": 0.151991,
+                "ci95": [
+                  0.127594,
+                  0.178698
+                ]
+              },
+              "recall@100": {
+                "mean": 0.237152,
+                "ci95": [
+                  0.208743,
+                  0.266945
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.509854,
+                "ci95": [
+                  0.460931,
+                  0.56009
+                ]
+              },
+              "hit@1": {
+                "mean": 0.424149,
+                "ci95": [
+                  0.368421,
+                  0.479876
+                ]
+              },
+              "precision@10": {
+                "mean": 0.214861,
+                "ci95": [
+                  0.188235,
+                  0.242724
+                ]
+              }
+            },
+            "metrics_seconds": 0.347,
+            "queries_scored": 323
+          },
+          "bm25_title": {
+            "what": "the same BM25 over titles only",
+            "seconds": 0.21,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.215428,
+                "ci95": [
+                  0.186074,
+                  0.24625
+                ]
+              },
+              "recall@10": {
+                "mean": 0.095261,
+                "ci95": [
+                  0.074527,
+                  0.116603
+                ]
+              },
+              "recall@100": {
+                "mean": 0.173344,
+                "ci95": [
+                  0.148432,
+                  0.201367
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.407755,
+                "ci95": [
+                  0.357894,
+                  0.459929
+                ]
+              },
+              "hit@1": {
+                "mean": 0.337461,
+                "ci95": [
+                  0.28483,
+                  0.390093
+                ]
+              },
+              "precision@10": {
+                "mean": 0.148297,
+                "ci95": [
+                  0.125697,
+                  0.172136
+                ]
+              }
+            },
+            "metrics_seconds": 0.35,
+            "queries_scored": 323
+          },
+          "bm25_stem": {
+            "what": "the same BM25 after a stop-word list and a crude suffix stripper applied by the runner",
+            "seconds": 0.629,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.317854,
+                "ci95": [
+                  0.284021,
+                  0.351592
+                ]
+              },
+              "recall@10": {
+                "mean": 0.152744,
+                "ci95": [
+                  0.127735,
+                  0.179323
+                ]
+              },
+              "recall@100": {
+                "mean": 0.243621,
+                "ci95": [
+                  0.215095,
+                  0.273699
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.521463,
+                "ci95": [
+                  0.471965,
+                  0.568955
+                ]
+              },
+              "hit@1": {
+                "mean": 0.436533,
+                "ci95": [
+                  0.380805,
+                  0.49226
+                ]
+              },
+              "precision@10": {
+                "mean": 0.226316,
+                "ci95": [
+                  0.198762,
+                  0.255728
+                ]
+              }
+            },
+            "metrics_seconds": 0.351,
+            "queries_scored": 323
+          },
+          "rrf_bm25+title": {
+            "what": "reciprocal rank fusion (k=60) of bm25 + bm25_title",
+            "seconds": 0.236,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.284542,
+                "ci95": [
+                  0.251233,
+                  0.317038
+                ]
+              },
+              "recall@10": {
+                "mean": 0.140125,
+                "ci95": [
+                  0.115999,
+                  0.166845
+                ]
+              },
+              "recall@100": {
+                "mean": 0.241687,
+                "ci95": [
+                  0.212843,
+                  0.272792
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.479556,
+                "ci95": [
+                  0.429728,
+                  0.529487
+                ]
+              },
+              "hit@1": {
+                "mean": 0.405573,
+                "ci95": [
+                  0.349845,
+                  0.4613
+                ]
+              },
+              "precision@10": {
+                "mean": 0.202167,
+                "ci95": [
+                  0.175851,
+                  0.23065
+                ]
+              }
+            },
+            "metrics_seconds": 0.358,
+            "queries_scored": 323
+          },
+          "rrf_bm25+stem": {
+            "what": "reciprocal rank fusion (k=60) of bm25 + bm25_stem",
+            "seconds": 0.269,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.312536,
+                "ci95": [
+                  0.279558,
+                  0.346061
+                ]
+              },
+              "recall@10": {
+                "mean": 0.155159,
+                "ci95": [
+                  0.130068,
+                  0.182193
+                ]
+              },
+              "recall@100": {
+                "mean": 0.244265,
+                "ci95": [
+                  0.215794,
+                  0.274749
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.518883,
+                "ci95": [
+                  0.471459,
+                  0.56829
+                ]
+              },
+              "hit@1": {
+                "mean": 0.433437,
+                "ci95": [
+                  0.377709,
+                  0.489164
+                ]
+              },
+              "precision@10": {
+                "mean": 0.221981,
+                "ci95": [
+                  0.194427,
+                  0.251393
+                ]
+              }
+            },
+            "metrics_seconds": 0.364,
+            "queries_scored": 323
+          },
+          "rrf_all_three": {
+            "what": "reciprocal rank fusion (k=60) of bm25 + bm25_title + bm25_stem",
+            "seconds": 0.306,
+            "exit_code": 0,
+            "metrics": {
+              "ndcg@10": {
+                "mean": 0.294818,
+                "ci95": [
+                  0.260678,
+                  0.327334
+                ]
+              },
+              "recall@10": {
+                "mean": 0.145057,
+                "ci95": [
+                  0.120316,
+                  0.171882
+                ]
+              },
+              "recall@100": {
+                "mean": 0.246383,
+                "ci95": [
+                  0.217109,
+                  0.277462
+                ]
+              },
+              "mrr@10": {
+                "mean": 0.494193,
+                "ci95": [
+                  0.442954,
+                  0.543385
+                ]
+              },
+              "hit@1": {
+                "mean": 0.417957,
+                "ci95": [
+                  0.362229,
+                  0.473684
+                ]
+              },
+              "precision@10": {
+                "mean": 0.211146,
+                "ci95": [
+                  0.18452,
+                  0.239628
+                ]
+              }
+            },
+            "metrics_seconds": 0.375,
+            "queries_scored": 323
+          }
+        },
+        "paired_bootstrap_ndcg@10": {
+          "rrf_bm25+title minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 323,
+            "mean_run": 0.305009,
+            "mean_other": 0.284542,
+            "mean_difference": -0.020467,
+            "ci95": [
+              -0.031206,
+              -0.009885
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 69,
+            "other_worse": 98,
+            "ties": 156
+          },
+          "rrf_bm25+stem minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 323,
+            "mean_run": 0.305009,
+            "mean_other": 0.312536,
+            "mean_difference": 0.007527,
+            "ci95": [
+              0.003639,
+              0.011753
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 62,
+            "other_worse": 36,
+            "ties": 225
+          },
+          "rrf_all_three minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 323,
+            "mean_run": 0.305009,
+            "mean_other": 0.294818,
+            "mean_difference": -0.010191,
+            "ci95": [
+              -0.020194,
+              -0.000284
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 78,
+            "other_worse": 91,
+            "ties": 154
+          },
+          "bm25_title minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 323,
+            "mean_run": 0.305009,
+            "mean_other": 0.215428,
+            "mean_difference": -0.089582,
+            "ci95": [
+              -0.108507,
+              -0.072113
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 44,
+            "other_worse": 157,
+            "ties": 122
+          },
+          "bm25_stem minus bm25": {
+            "metric": "ndcg@10",
+            "direction": "other minus run",
+            "queries": 323,
+            "mean_run": 0.305009,
+            "mean_other": 0.317854,
+            "mean_difference": 0.012845,
+            "ci95": [
+              0.004721,
+              0.021403
+            ],
+            "interval_excludes_zero": true,
+            "other_better": 73,
+            "other_worse": 57,
+            "ties": 193
+          }
+        },
+        "published_bm25": {
+          "ndcg@10": 0.325,
+          "recall@100": 0.25
+        },
+        "ndcg@10_minus_published": -0.02,
+        "bm25_before_inverted_index": {
+          "seconds": 3.446,
+          "exit_code": 0,
+          "same_ranking_and_scores_as_current": true
+        }
+      }
+    },
+    "published_bm25_baseline": {
+      "source": "Thakur et al., BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models, NeurIPS 2021 Datasets and Benchmarks, https://arxiv.org/abs/2104.08663 (read from https://ar5iv.labs.arxiv.org/html/2104.08663)",
+      "system": "Anserini BM25 over title and text, with the Lucene English analyzer (stemming and stop words)",
+      "values": {
+        "scifact": {
+          "ndcg@10": 0.665,
+          "recall@100": 0.908
+        },
+        "nfcorpus": {
+          "ndcg@10": 0.325,
+          "recall@100": 0.25
+        }
+      }
+    },
+    "baseline_commit": "e7d7429",
+    "failure_triage": {
+      "source": "BEIR scifact test queries; retrieved = BM25 top 100, context = top 5; for every 10th query the judged documents were really removed from the corpus before retrieval",
+      "reader": "oracle (correct if a gold document is in the context, abstains otherwise); no generator was run",
+      "records": 300,
+      "seconds": 0.037,
+      "exit_code": 0,
+      "stage_counts_from_script": {
+        "missing-content": 40,
+        "not-retrieved": 26,
+        "dropped-before-context": 37,
+        "not-used": 0,
+        "wrong-abstain": 0,
+        "answered-without-evidence": 0,
+        "ok": 197
+      },
+      "stage_counts_computed_independently": {
+        "missing-content": 40,
+        "not-retrieved": 26,
+        "dropped-before-context": 37,
+        "ok": 197
+      },
+      "agree": true
+    },
+    "citation_check": {
+      "source": "BEIR scifact test claims, each cited against its first judged-relevant abstract; context = that abstract plus the BM25 top 5",
+      "seed": 0,
+      "crashes": 0,
+      "script_seconds_total": 51.8,
+      "variants": {
+        "faithful": {
+          "cases": 300,
+          "flagged_high_or_medium": 31,
+          "false_alarm_rate": 0.1033,
+          "other_high_or_medium_ids": {
+            "RAG-CITE-004": 31
+          }
+        },
+        "faithful_retyped": {
+          "cases": 13,
+          "flagged_high_or_medium": 2,
+          "false_alarm_rate": 0.1538,
+          "other_high_or_medium_ids": {
+            "RAG-CITE-004": 2
+          }
+        },
+        "quote_from_other_document": {
+          "cases": 300,
+          "expected_id": "RAG-CITE-002",
+          "detected": 300,
+          "detection_rate": 1.0,
+          "other_high_or_medium_ids": {
+            "RAG-CITE-004": 31
+          }
+        },
+        "quote_one_word_changed": {
+          "cases": 300,
+          "expected_id": "RAG-CITE-002",
+          "detected": 300,
+          "detection_rate": 1.0,
+          "other_high_or_medium_ids": {
+            "RAG-CITE-004": 31
+          }
+        },
+        "cites_chunk_outside_context": {
+          "cases": 300,
+          "expected_id": "RAG-CITE-001",
+          "detected": 300,
+          "detection_rate": 1.0,
+          "other_high_or_medium_ids": {}
+        },
+        "claim_without_citation": {
+          "cases": 300,
+          "expected_id": "RAG-CITE-003",
+          "detected": 300,
+          "detection_rate": 1.0,
+          "other_high_or_medium_ids": {}
+        },
+        "number_changed_in_claim": {
+          "cases": 266,
+          "expected_id": "RAG-CITE-004",
+          "detected": 266,
+          "detection_rate": 1.0,
+          "other_high_or_medium_ids": {}
+        }
+      },
+      "baseline": {
+        "faithful": {
+          "cases": 300,
+          "flagged_high_or_medium": 31,
+          "false_alarm_rate": 0.1033
+        },
+        "faithful_retyped": {
+          "cases": 13,
+          "flagged_high_or_medium": 13,
+          "false_alarm_rate": 1.0
+        },
+        "quote_from_other_document": {
+          "cases": 300,
+          "expected_id": "RAG-CITE-002",
+          "detected": 300,
+          "detection_rate": 1.0
+        },
+        "quote_one_word_changed": {
+          "cases": 300,
+          "expected_id": "RAG-CITE-002",
+          "detected": 300,
+          "detection_rate": 1.0
+        },
+        "cites_chunk_outside_context": {
+          "cases": 300,
+          "expected_id": "RAG-CITE-001",
+          "detected": 300,
+          "detection_rate": 1.0
+        },
+        "claim_without_citation": {
+          "cases": 300,
+          "expected_id": "RAG-CITE-003",
+          "detected": 300,
+          "detection_rate": 1.0
+        },
+        "number_changed_in_claim": {
+          "cases": 266,
+          "expected_id": "RAG-CITE-004",
+          "detected": 266,
+          "detection_rate": 1.0
+        }
+      }
+    },
+    "chunk_audit": {
+      "source": "prometheus/prometheus@683552c05eb17c9838b1bdd7b2cd9adfe31ee9d3 docs/**/*.md",
+      "documents": 30,
+      "document_words": 80658,
+      "chunkers": {
+        "fixed_12_lines": {
+          "chunks": 1110,
+          "seconds": 2.424,
+          "exit_code": 1,
+          "words": {
+            "min": 2,
+            "median": 69.0,
+            "p90": 116,
+            "max": 388
+          },
+          "findings_per_rule": {
+            "RAG-CHUNK-001": 51,
+            "RAG-CHUNK-003": 212,
+            "RAG-CHUNK-004": 141,
+            "RAG-CHUNK-005": 484,
+            "RAG-CHUNK-006": 31,
+            "RAG-CHUNK-007": 3,
+            "RAG-CHUNK-008": 8,
+            "RAG-CHUNK-009": 851
+          },
+          "RAG-CHUNK-005_vs_known_cuts": {
+            "truth": "chunks where the chunker recorded cut_in_code",
+            "known": 484,
+            "flagged": 484,
+            "true_positives": 484,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "RAG-CHUNK-006_vs_known_cuts": {
+            "truth": "chunks where the chunker recorded cut_in_table",
+            "known": 31,
+            "flagged": 31,
+            "true_positives": 31,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        "structure_aware": {
+          "chunks": 629,
+          "seconds": 1.2,
+          "exit_code": 0,
+          "words": {
+            "min": 2,
+            "median": 82,
+            "p90": 235,
+            "max": 2376
+          },
+          "findings_per_rule": {
+            "RAG-CHUNK-001": 77,
+            "RAG-CHUNK-002": 15,
+            "RAG-CHUNK-004": 3,
+            "RAG-CHUNK-007": 5,
+            "RAG-CHUNK-008": 5
+          }
+        }
+      },
+      "baseline": {
+        "fixed_12_lines": {
+          "findings_per_rule": {
+            "RAG-CHUNK-001": 51,
+            "RAG-CHUNK-003": 332,
+            "RAG-CHUNK-004": 271,
+            "RAG-CHUNK-005": 236,
+            "RAG-CHUNK-006": 31,
+            "RAG-CHUNK-007": 3,
+            "RAG-CHUNK-008": 8,
+            "RAG-CHUNK-009": 851
+          },
+          "RAG-CHUNK-005_vs_known_cuts": {
+            "truth": "chunks where the chunker recorded cut_in_code",
+            "known": 484,
+            "flagged": 236,
+            "true_positives": 236,
+            "recall": 0.4876,
+            "precision": 1.0
+          },
+          "RAG-CHUNK-006_vs_known_cuts": {
+            "truth": "chunks where the chunker recorded cut_in_table",
+            "known": 31,
+            "flagged": 31,
+            "true_positives": 31,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        "structure_aware": {
+          "findings_per_rule": {
+            "RAG-CHUNK-001": 77,
+            "RAG-CHUNK-002": 15,
+            "RAG-CHUNK-003": 89,
+            "RAG-CHUNK-004": 56,
+            "RAG-CHUNK-006": 1,
+            "RAG-CHUNK-007": 5,
+            "RAG-CHUNK-008": 5
+          }
+        }
+      }
+    },
+    "ran_at": "2026-12-05T12:56:38Z"
+  },
+  "collection": {
+    "method": "git tree at the pinned commit, shallowest paths first, at most 4 dockerfiles, 4 workflows, 5 manifests per repository",
+    "repositories": [
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "sha": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 5
+      },
+      {
+        "repo": "kubernetes/examples",
+        "sha": "22934a040acbb0c0aa103023ccbd871507bf17f6",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 0,
+        "manifest": 5
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "sha": "17ca37effd2224241db27b8d3763513ccac7a925",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 5
+      },
+      {
+        "repo": "prometheus/prometheus",
+        "sha": "683552c05eb17c9838b1bdd7b2cd9adfe31ee9d3",
+        "truncated_tree": false,
+        "dockerfile": 2,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "grafana/grafana",
+        "sha": "d28dadec16db3223ea21912dd65f43d297653d5d",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "docker/awesome-compose",
+        "sha": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 1,
+        "manifest": 0
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "sha": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 3,
+        "manifest": 5
+      },
+      {
+        "repo": "traefik/traefik",
+        "sha": "43b27758c5ffc5fd92f50652fa1bcb7a4d97cf2b",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 3
+      },
+      {
+        "repo": "fastapi/fastapi",
+        "sha": "be67752261ea2150a5fde140a649ef3d6591f403",
+        "truncated_tree": false,
+        "dockerfile": 0,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "pallets/flask",
+        "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+        "truncated_tree": false,
+        "dockerfile": 0,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "django/django",
+        "sha": "6627fe5101667a292bc47f62f37edc49eb593207",
+        "truncated_tree": false,
+        "dockerfile": 0,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "sha": "805b69a35b265509ab9ce22d404282825c0d1a50",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "docker-library/python",
+        "sha": "fe8f639a49fc86ff2976eabe836322d4c6ccc360",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 2,
+        "manifest": 0
+      },
+      {
+        "repo": "nginxinc/docker-nginx",
+        "sha": "d6e8ee84e5fa87b7279a3a25b0b6de7d55c24f3e",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 3,
+        "manifest": 0
+      },
+      {
+        "repo": "cert-manager/cert-manager",
+        "sha": "772ec0f49d06f14aa4d2a7d6a6222713bedaa757",
+        "truncated_tree": false,
+        "dockerfile": 0,
+        "workflow": 2,
+        "manifest": 1
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "sha": "dbb11b92ddb77bee9c35e462479129354c84f939",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 5
+      },
+      {
+        "repo": "istio/istio",
+        "sha": "2e4e488045e95e409bc86d6117a3060b78aa1c7e",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 0,
+        "manifest": 2
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "sha": "9dff06fae4981921caec6a62393a6ebfce4b3e3f",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 1,
+        "manifest": 5
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "sha": "2f1422df0fc348e9302fc3a196af4df9244e60e7",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "vercel/next.js",
+        "sha": "51b0760161feed544c10b83d4b4400088b159745",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "redis/redis",
+        "sha": "ff28c55fcc15a84016b2e5571713406d09b8fc01",
+        "truncated_tree": false,
+        "dockerfile": 1,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "home-assistant/core",
+        "sha": "17d50a7613d8f4b874e153dc2f3ffaae06da1085",
+        "truncated_tree": false,
+        "dockerfile": 3,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "mastodon/mastodon",
+        "sha": "230877f62396a1fdc0b0f71fa6fd56a0f56e1ef8",
+        "truncated_tree": false,
+        "dockerfile": 3,
+        "workflow": 4,
+        "manifest": 0
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "sha": "994ddfe21e14a17944dbe8ec1ca315798eee836d",
+        "truncated_tree": false,
+        "dockerfile": 1,
+        "workflow": 4,
+        "manifest": 3
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "sha": "0ba796d9b85f7070dbd4a5c88354fc79f88763bb",
+        "truncated_tree": false,
+        "dockerfile": 4,
+        "workflow": 4,
+        "manifest": 5
+      },
+      {
+        "repo": "metallb/metallb",
+        "sha": "44aa48a1628289a7715f7bfe7a4d13b4a2bf4c13",
+        "truncated_tree": false,
+        "dockerfile": 3,
+        "workflow": 4,
+        "manifest": 5
+      }
+    ],
+    "totals": {
+      "dockerfile": 77,
+      "workflow": 84,
+      "manifest": 49,
+      "workflow_targeted": 95
+    },
+    "targeted_workflows": {
+      "method": "first GitHub code search results (one file per repository, forks skipped) for expressions the security rules look for; pinned afterwards",
+      "queries": {
+        "untrusted-title": "\"github.event.pull_request.title\" path:.github/workflows",
+        "untrusted-issue": "\"github.event.issue.title\" path:.github/workflows",
+        "untrusted-comment": "\"github.event.comment.body\" path:.github/workflows",
+        "head-ref": "\"github.head_ref\" path:.github/workflows",
+        "pr-head-ref": "\"github.event.pull_request.head.ref\" path:.github/workflows",
+        "pr-target-head": "pull_request_target \"github.event.pull_request.head.sha\" path:.github/workflows",
+        "write-all": "\"write-all\" permissions path:.github/workflows",
+        "self-hosted": "\"self-hosted\" \"pull_request\" path:.github/workflows",
+        "run-untrusted-title": "\"echo\" \"${{ github.event.pull_request.title }}\" path:.github/workflows",
+        "run-untrusted-issue": "\"echo\" \"${{ github.event.issue.title }}\" path:.github/workflows",
+        "run-untrusted-comment": "\"echo\" \"${{ github.event.comment.body }}\" path:.github/workflows",
+        "run-head-ref": "\"git\" \"${{ github.head_ref }}\" path:.github/workflows",
+        "run-commit-message": "\"echo\" \"${{ github.event.head_commit.message }}\" path:.github/workflows"
+      },
+      "files": [
+        {
+          "repo": "chartist-js/chartist",
+          "sha": "7a48dab3f6914ada6fb76d6d91e5a0008a216237",
+          "path": ".github/workflows/ci.yml",
+          "why": "untrusted-title"
+        },
+        {
+          "repo": "dotansimha/graphql-code-generator",
+          "sha": "22771481d441f66e2875d007a882772988d6e5e4",
+          "path": ".github/workflows/pr.yml",
+          "why": "untrusted-title"
+        },
+        {
+          "repo": "mongodb/mongo-csharp-driver",
+          "sha": "4a31f94672589e7835f54c3db57169baa0db8629",
+          "path": ".github/workflows/pr.yml",
+          "why": "untrusted-title"
+        },
+        {
+          "repo": "minitest/minitest",
+          "sha": "80ec90bbd9ccf1485da8959f743bf0b55eb2b19d",
+          "path": ".github/workflows/ci.yml",
+          "why": "untrusted-title"
+        },
+        {
+          "repo": "the-guild-org/apollo-angular",
+          "sha": "88efac69db90e01eb8f70a42380560f35a1f50e5",
+          "path": ".github/workflows/pr.yml",
+          "why": "untrusted-title"
+        },
+        {
+          "repo": "microsoft/fluentui-system-icons",
+          "sha": "a3de63245b4fa49c30e20d9838593a105affe774",
+          "path": ".github/workflows/pr.yml",
+          "why": "untrusted-title"
+        },
+        {
+          "repo": "OneSignal/react-native-onesignal",
+          "sha": "489ad4f290b7ec15f4e363e7fc954243aba0ddc4",
+          "path": ".github/workflows/cd.yml",
+          "why": "untrusted-title"
+        },
+        {
+          "repo": "accounts-js/accounts",
+          "sha": "67c77b06d2f2ee88c08174084ba17b1819656bc0",
+          "path": ".github/workflows/pr.yml",
+          "why": "untrusted-title"
+        },
+        {
+          "repo": "shenweichen/DeepCTR",
+          "sha": "1b5fe40e158d1ee6af8b1d9df217a5ed5aea9136",
+          "path": ".github/workflows/ci.yml",
+          "why": "head-ref"
+        },
+        {
+          "repo": "eggjs/examples",
+          "sha": "9191a92e5ec0712a2e4864e999b7db1874fe8ca3",
+          "path": ".github/workflows/ci.yml",
+          "why": "head-ref"
+        },
+        {
+          "repo": "inducer/pudb",
+          "sha": "7aae06f5cad749131913c43425b27626a8def5cc",
+          "path": ".github/workflows/ci.yml",
+          "why": "head-ref"
+        },
+        {
+          "repo": "timonweb/django-tailwind",
+          "sha": "89f4aa3eac73fb0c26b20bcbbf4c33af5342d2fd",
+          "path": ".github/workflows/ci.yml",
+          "why": "head-ref"
+        },
+        {
+          "repo": "InflationX/ViewPump",
+          "sha": "bc406fb2d2ae061d68fe071f6159be5fce7e8ab8",
+          "path": ".github/workflows/ci.yml",
+          "why": "head-ref"
+        },
+        {
+          "repo": "osandov/drgn",
+          "sha": "96e94db87072966fb0d8c4e57108ecf70a1835b6",
+          "path": ".github/workflows/ci.yml",
+          "why": "head-ref"
+        },
+        {
+          "repo": "tailscale/tailscale-rs",
+          "sha": "ba4cd06dcc021b256899a4336096d4241b92804b",
+          "path": ".github/workflows/c.yml",
+          "why": "head-ref"
+        },
+        {
+          "repo": "ember-engines/ember-engines",
+          "sha": "8941b552340a80cf8cee5a8d72942ee91518bd03",
+          "path": ".github/workflows/ci.yml",
+          "why": "head-ref"
+        },
+        {
+          "repo": "alovajs/alova",
+          "sha": "eb412d055b74cc875ee9d2c0a3c336b6c8016cef",
+          "path": ".github/workflows/pr.yml",
+          "why": "pr-head-ref"
+        },
+        {
+          "repo": "IvanGlinkin/CCTV",
+          "sha": "ef5bb29d6b08e60f02add8e70da9a32ba27874ec",
+          "path": ".github/workflows/lint.yml",
+          "why": "pr-head-ref"
+        },
+        {
+          "repo": "MobileNativeFoundation/Store",
+          "sha": "74a5988ff1c998055455b42509763e933a66da79",
+          "path": ".github/workflows/ci.yml",
+          "why": "pr-head-ref"
+        },
+        {
+          "repo": "probberechts/soccerdata",
+          "sha": "b507432742119ba3897533895c92ac3a4f2b9259",
+          "path": ".github/workflows/ci.yml",
+          "why": "pr-head-ref"
+        },
+        {
+          "repo": "47degrees/sbt-microsites",
+          "sha": "851c71d06b131f18d425905d955a0983956c834b",
+          "path": ".github/workflows/ci.yml",
+          "why": "pr-head-ref"
+        },
+        {
+          "repo": "vuestorefront/storefront-ui",
+          "sha": "97bb026a5b47f9b2a830443cab4d8ac53ed06f30",
+          "path": ".github/workflows/ci.yml",
+          "why": "pr-head-ref"
+        },
+        {
+          "repo": "Uniswap/v3-subgraph",
+          "sha": "734f0e21992141596d9d090a3af724164b2524f3",
+          "path": ".github/workflows/CI.yml",
+          "why": "pr-head-ref"
+        },
+        {
+          "repo": "micro-ROS/micro_ros_setup",
+          "sha": "565d3f162bc89aca4c816b1a12d7a1bd8c6c4ca2",
+          "path": ".github/workflows/pr.yml",
+          "why": "pr-head-ref"
+        },
+        {
+          "repo": "aurelio-labs/semantic-router",
+          "sha": "0b08fd70af338f9981223c1046c4819c6d1d67b0",
+          "path": ".github/workflows/live.yml",
+          "why": "pr-target-head"
+        },
+        {
+          "repo": "elringus/sprite-dicing",
+          "sha": "fd5a865525ae257bf35fc05bd5f16b0a78ee0e5d",
+          "path": ".github/workflows/unity.yml",
+          "why": "pr-target-head"
+        },
+        {
+          "repo": "hugsy/gef",
+          "sha": "37adbd6f6ac6e7d5c46dbd7e1c00e42a9c63d95f",
+          "path": ".github/workflows/coverage.yml",
+          "why": "pr-target-head"
+        },
+        {
+          "repo": "thomasnordquist/MQTT-Explorer",
+          "sha": "35f31973c456a024a37450f5961e4610dc9a9ce0",
+          "path": ".github/workflows/lint.yml",
+          "why": "pr-target-head"
+        },
+        {
+          "repo": "LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+          "sha": "86a3719ee4a7e2e9fb27c7c152e29a741d3e930a",
+          "path": ".github/workflows/visual.yml",
+          "why": "pr-target-head"
+        },
+        {
+          "repo": "ipld/ipld",
+          "sha": "74e124966de8706b459d6ceb3044655dccb0f6a3",
+          "path": ".github/workflows/build.yml",
+          "why": "pr-target-head"
+        },
+        {
+          "repo": "Jpisnice/shadcn-ui-mcp-server",
+          "sha": "30efb8a0bf8d968e4c6635e4491c20da96e49d20",
+          "path": ".github/workflows/label.yml",
+          "why": "pr-target-head"
+        },
+        {
+          "repo": "puppetlabs/puppetlabs-lvm",
+          "sha": "1dc33cdceb72f7ecf3c71af4c18e7717451fef23",
+          "path": ".github/workflows/ci.yml",
+          "why": "pr-target-head"
+        },
+        {
+          "repo": "ruflin/Elastica",
+          "sha": "8104d44987a1fdfdef3a3c8eb16fa6a398d22496",
+          "path": ".github/workflows/claude.yml",
+          "why": "untrusted-issue"
+        },
+        {
+          "repo": "MCPJam/inspector",
+          "sha": "25ac5f255ca6611c1d420fa731ac816c1838add7",
+          "path": ".github/workflows/claude.yml",
+          "why": "untrusted-issue"
+        },
+        {
+          "repo": "nsidc/vagrant-vsphere",
+          "sha": "afa71819e11ee18ae4c9d28570fd0a5377f7a620",
+          "path": ".github/workflows/main.yml",
+          "why": "untrusted-issue"
+        },
+        {
+          "repo": "nodejs-tw/jobs",
+          "sha": "f1bebfc3260c8a5e5cd4e8a14b2002664dc2dbd0",
+          "path": ".github/workflows/line.yml",
+          "why": "untrusted-issue"
+        },
+        {
+          "repo": "etal/cnvkit",
+          "sha": "0f39bc27e9236067da442c5b3e6343b0cde522e7",
+          "path": ".github/workflows/claude.yml",
+          "why": "untrusted-issue"
+        },
+        {
+          "repo": "multipath-tcp/mptcp_net-next",
+          "sha": "2fd608c00c5e0493f82e160280bdb1fd199f207c",
+          "path": ".github/workflows/notif.yml",
+          "why": "untrusted-issue"
+        },
+        {
+          "repo": "amontlabs/lcu",
+          "sha": "cfe4c6dc19bef5b0af9dcefffc7ae90e9b3b408d",
+          "path": ".github/workflows/claude.yml",
+          "why": "untrusted-issue"
+        },
+        {
+          "repo": "cloudwego/goref",
+          "sha": "3a10bfecc6ba0a382b615a90959052e3ec14576a",
+          "path": ".github/workflows/claude.yml",
+          "why": "untrusted-issue"
+        },
+        {
+          "repo": "Shopify/toxiproxy",
+          "sha": "49299d8838525126e09c85ebe0ba89940a3261e5",
+          "path": ".github/workflows/cla.yml",
+          "why": "untrusted-comment"
+        },
+        {
+          "repo": "Shopify/remote-dom",
+          "sha": "8d6504993e60433e1366624852cd5b62d20d8bfd",
+          "path": ".github/workflows/cla.yml",
+          "why": "untrusted-comment"
+        },
+        {
+          "repo": "rnwood/smtp4dev",
+          "sha": "efbf4b2950529ed7405a132c0dbb5d8198c892fa",
+          "path": ".github/workflows/cla.yml",
+          "why": "untrusted-comment"
+        },
+        {
+          "repo": "fim-ai/fim-one",
+          "sha": "2d2d20d2161387809ac2ff1e412bee66ed8c1522",
+          "path": ".github/workflows/cla.yml",
+          "why": "untrusted-comment"
+        },
+        {
+          "repo": "polyaxon/polyaxon",
+          "sha": "457ce700814ec4c8e93ce82ab3a6e4681bee4c76",
+          "path": ".github/workflows/cli.yml",
+          "why": "untrusted-comment"
+        },
+        {
+          "repo": "Permify/permify",
+          "sha": "27b5f7928f199b0a5a9d41dca593848d566b3f21",
+          "path": ".github/workflows/cla.yml",
+          "why": "untrusted-comment"
+        },
+        {
+          "repo": "FrameworkComputer/Framework-Laptop-13",
+          "sha": "9680262347b80efe2314673bf1f26eb955165fca",
+          "path": ".github/workflows/cla.yml",
+          "why": "untrusted-comment"
+        },
+        {
+          "repo": "Arcenox-co/TickerQ",
+          "sha": "b8e11f5571e70b35ec15ca58a49937992309ad04",
+          "path": ".github/workflows/cla.yml",
+          "why": "untrusted-comment"
+        },
+        {
+          "repo": "BurntSushi/fst",
+          "sha": "5907b4739793b3d5d7061eaa3f85274e09769d6a",
+          "path": ".github/workflows/ci.yml",
+          "why": "write-all"
+        },
+        {
+          "repo": "BurntSushi/quickcheck",
+          "sha": "eb00091c62db13b350253a5e8109b8667364117a",
+          "path": ".github/workflows/ci.yml",
+          "why": "write-all"
+        },
+        {
+          "repo": "BurntSushi/memchr",
+          "sha": "bd6068c30e9074a90c285e47912fa0b047d07597",
+          "path": ".github/workflows/ci.yml",
+          "why": "write-all"
+        },
+        {
+          "repo": "BurntSushi/walkdir",
+          "sha": "c00aa730c3e58ebe9677052c5f123f80d53fc9ff",
+          "path": ".github/workflows/ci.yml",
+          "why": "write-all"
+        },
+        {
+          "repo": "BurntSushi/byteorder",
+          "sha": "26fab7072f690578170fec7dc1563d8a7b0e15a6",
+          "path": ".github/workflows/ci.yml",
+          "why": "write-all"
+        },
+        {
+          "repo": "BurntSushi/rust-snappy",
+          "sha": "29fcab53647bcd8cd1550c06bde0cd42777e5565",
+          "path": ".github/workflows/ci.yml",
+          "why": "write-all"
+        },
+        {
+          "repo": "BurntSushi/imdb-rename",
+          "sha": "f4180e5d89b5dd6f83142f7c8a7c8b439ab80ab1",
+          "path": ".github/workflows/ci.yml",
+          "why": "write-all"
+        },
+        {
+          "repo": "garden-rs/garden",
+          "sha": "d2e4bf388ccb66746664d36daae024e09ab8fc28",
+          "path": ".github/workflows/ci.yml",
+          "why": "write-all"
+        },
+        {
+          "repo": "freshframework/fresh",
+          "sha": "86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-untrusted-title"
+        },
+        {
+          "repo": "skim-rs/skim",
+          "sha": "10b5b2cb4642a0f58e258730b5b75079cf9566b2",
+          "path": ".github/workflows/pr.yml",
+          "why": "run-untrusted-title"
+        },
+        {
+          "repo": "br3ndonland/gitless-vscode",
+          "sha": "f7d8447bc84f932f4bdf24344a9fd9235978331a",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-untrusted-title"
+        },
+        {
+          "repo": "amondnet/vercel-action",
+          "sha": "9471a567336164bdfd4c8f070039943d597f6f5c",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-untrusted-title"
+        },
+        {
+          "repo": "flxapps/DetoxDroid",
+          "sha": "f14d2352c1b66a05508253be40dfa478b794d0d4",
+          "path": ".github/workflows/pr.yaml",
+          "why": "run-untrusted-title"
+        },
+        {
+          "repo": "codingjoe/django-health-check",
+          "sha": "420dd8d5eff244e049608f160c486c2bcba42a7c",
+          "path": ".github/workflows/pr.yml",
+          "why": "run-untrusted-title"
+        },
+        {
+          "repo": "segmentio/analytics-react-native",
+          "sha": "50be64a819685ac885a75bd14b681b21c8d6291d",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-untrusted-title"
+        },
+        {
+          "repo": "dyndynjyxa/aio-coding-hub",
+          "sha": "d28a2374058ed1e7a19e645cdea071bf192d19ab",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-untrusted-title"
+        },
+        {
+          "repo": "wjz304/OpenCore_NO_ACPI_Build",
+          "sha": "8cbc30ffb064db6ae70b800be99ab1d059c0febd",
+          "path": ".github/workflows/Custom.yml",
+          "why": "run-untrusted-issue"
+        },
+        {
+          "repo": "h2oai/h2o-3",
+          "sha": "41c9f34af4825c940643733c59bc6344fabf1a84",
+          "path": ".github/workflows/slack-alerts.yml",
+          "why": "run-untrusted-issue"
+        },
+        {
+          "repo": "Loukky/gfwlist-by-loukky",
+          "sha": "4ca8268c3d9599b61a46557c73f80f6bee3c1911",
+          "path": ".github/workflows/summary.yml",
+          "why": "run-untrusted-issue"
+        },
+        {
+          "repo": "itpp-labs/pos-addons",
+          "sha": "5925e71888da9e8e3a40194f677f80adfd9dfc79",
+          "path": ".github/workflows/DINAR-PORT.yml",
+          "why": "run-untrusted-issue"
+        },
+        {
+          "repo": "rancher/fleet",
+          "sha": "40fd63416273554ed77b2451ed6969394d684d40",
+          "path": ".github/workflows/port-issue.yml",
+          "why": "run-untrusted-issue"
+        },
+        {
+          "repo": "snowflakedb/gosnowflake",
+          "sha": "491bce1b613063e2f9253436443ae0959330e540",
+          "path": ".github/workflows/jira_issue.yml",
+          "why": "run-untrusted-issue"
+        },
+        {
+          "repo": "Boehringer-Ingelheim/dv.clinlines",
+          "sha": "e7bb3cdf4f0b7cd9fc3430fe5fbb6e60f5ad0d15",
+          "path": ".github/workflows/hotfix_pr.yml",
+          "why": "run-untrusted-issue"
+        },
+        {
+          "repo": "gorakhargosh/watchdog",
+          "sha": "0867957e1b3883f19cd8f93df8b8fa7e5d4ebe30",
+          "path": ".github/workflows/all-contributors.yml",
+          "why": "run-untrusted-comment"
+        },
+        {
+          "repo": "acresources/serverslist",
+          "sha": "ddbf32ae2a7397effcd72434a1a770f658ee375c",
+          "path": ".github/workflows/comment_bot.yml",
+          "why": "run-untrusted-comment"
+        },
+        {
+          "repo": "agentcoinorg/evo.ninja",
+          "sha": "0fce6d4cef630976daf1a161cdb4881c280087ff",
+          "path": ".github/workflows/benchmarks.yaml",
+          "why": "run-untrusted-comment"
+        },
+        {
+          "repo": "Tencent/tdesign-miniprogram",
+          "sha": "604ca7d92fc938b3ecdb0263de90664c4def3d65",
+          "path": ".github/workflows/preview.yml",
+          "why": "run-untrusted-comment"
+        },
+        {
+          "repo": "rancher/ui",
+          "sha": "cea7d335e7c9c83932c2d8a9de80466b115272d3",
+          "path": ".github/workflows/port-pr.yaml",
+          "why": "run-untrusted-comment"
+        },
+        {
+          "repo": "ovg-project/kvcached",
+          "sha": "341f11bac1cefb82a2bd8cfdfde178f220a26dcf",
+          "path": ".github/workflows/gpu-pr.yml",
+          "why": "run-untrusted-comment"
+        },
+        {
+          "repo": "drewmullen/actions-playground",
+          "sha": "9f73bf5e8bf574811c51d6687289de4396cae177",
+          "path": ".github/workflows/comment.yml",
+          "why": "run-untrusted-comment"
+        },
+        {
+          "repo": "allthatjazzleo/actions-pull-request-add-comment",
+          "sha": "99010c52ea61e21f5aa0be74e12df402979883c4",
+          "path": ".github/workflows/pr.yml",
+          "why": "run-untrusted-comment"
+        },
+        {
+          "repo": "BuilderIO/skills",
+          "sha": "d5f5b84927772e670ec500ed0f3210c25b422243",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-head-ref"
+        },
+        {
+          "repo": "brendanzab/codespan",
+          "sha": "b56329354ce0ecbe4afe7c85f7b76417678a5ef8",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-head-ref"
+        },
+        {
+          "repo": "torrentpier/torrentpier",
+          "sha": "eda5f6a9ed1dbac8cf3dd166094e42a3567e34c4",
+          "path": ".github/workflows/cs.yml",
+          "why": "run-head-ref"
+        },
+        {
+          "repo": "radixdlt/radixdlt-scrypto",
+          "sha": "a62393f716153ea2e4a4342210a47b8214941592",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-head-ref"
+        },
+        {
+          "repo": "vltpkg/vltpkg",
+          "sha": "4bb406ee9a5c8279072e556824c6c147334506e3",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-head-ref"
+        },
+        {
+          "repo": "georust/geos",
+          "sha": "6994ef29e4931d7c72635202e06723a42cd417d4",
+          "path": ".github/workflows/CI.yml",
+          "why": "run-head-ref"
+        },
+        {
+          "repo": "golevelup/nestjs",
+          "sha": "7df179f7f2cc9d88b8e9281e97021e8c97d16390",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-head-ref"
+        },
+        {
+          "repo": "authts/oidc-client-ts",
+          "sha": "d8e58f78d0137698607182e19f8efce8dde90cf0",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-head-ref"
+        },
+        {
+          "repo": "softwaremill/elasticmq",
+          "sha": "e336068fa898b6f87a5c86788dc6a318fb1ae423",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-commit-message"
+        },
+        {
+          "repo": "inotify-tools/inotify-tools",
+          "sha": "747dfc0ebd6b508b16c82ae0793757ed641c029b",
+          "path": ".github/workflows/build.yml",
+          "why": "run-commit-message"
+        },
+        {
+          "repo": "fanvinga/dockerfiles",
+          "sha": "274816fbc3895d52b1fdfe6c641ce233bc9ccbbc",
+          "path": ".github/workflows/build.yml",
+          "why": "run-commit-message"
+        },
+        {
+          "repo": "jaywcjlove/hotkeys-js",
+          "sha": "42c13fea1653140266e080034ac2df63e9959d7a",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-commit-message"
+        },
+        {
+          "repo": "softwaremill/sttp",
+          "sha": "c86c08dd02aa168072866fe0f68ec3a29708a14b",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-commit-message"
+        },
+        {
+          "repo": "softwaremill/quicklens",
+          "sha": "9c83da030963e9a95b97a99a93f83af8e03ea62a",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-commit-message"
+        },
+        {
+          "repo": "reversenseorg/dexcalibur",
+          "sha": "2408f791ba869e7dba8f901332e44a5fee96a973",
+          "path": ".github/workflows/CI.yml",
+          "why": "run-commit-message"
+        },
+        {
+          "repo": "softwaremill/magnolia",
+          "sha": "361a4b08c5b844ac74922c1b984600b228caf8cc",
+          "path": ".github/workflows/ci.yml",
+          "why": "run-commit-message"
+        }
+      ]
+    },
+    "files": [
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "kubernetes-manifests/adservice.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "kubernetes-manifests/cartservice.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "kubernetes-manifests/checkoutservice.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "kubernetes-manifests/currencyservice.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "kubernetes-manifests/emailservice.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": ".github/workflows/ci-main.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": ".github/workflows/ci-pr.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": ".github/workflows/cleanup.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": ".github/workflows/deploy-pr.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "src/adservice/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "src/checkoutservice/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "src/currencyservice/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "path": "src/emailservice/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "nginx-platform-app/deployment.yml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "AI/model-serving-tensorflow/deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "AI/vllm-deployment/vllm-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "_archived/cluster-dns/dns-frontend-pod.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "_archived/cockroachdb/cockroachdb-statefulset.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "_archived/explorer/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "_archived/https-nginx/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "web/guestbook-go/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/examples",
+        "path": "_archived/meteor/dockerbase/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "Dockerfile.dev",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "Dockerfile.tilt",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "Dockerfile.ui.tilt",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "manifests/namespace-install-with-hydrator.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "manifests/namespace-install.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": ".github/workflows/auto-assign-pr-author.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": ".github/workflows/bump-major-version.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": ".github/workflows/cherry-pick-single.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": ".github/workflows/cherry-pick.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "examples/known-hosts/argocd-known-hosts-mounts.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "manifests/dev-tilt/ui-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "argoproj/argo-cd",
+        "path": "manifests/ha/namespace-install-with-hydrator.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "prometheus/prometheus",
+        "path": "Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "prometheus/prometheus",
+        "path": "Dockerfile.distroless",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "prometheus/prometheus",
+        "path": ".github/workflows/approve-workflows.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "prometheus/prometheus",
+        "path": ".github/workflows/automerge-dependabot.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "prometheus/prometheus",
+        "path": ".github/workflows/buf-lint.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "prometheus/prometheus",
+        "path": ".github/workflows/buf.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "grafana/grafana",
+        "path": "Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "grafana/grafana",
+        "path": ".github/workflows/actionlint.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "grafana/grafana",
+        "path": ".github/workflows/add-to-whats-new.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "grafana/grafana",
+        "path": ".github/workflows/alerting-swagger-gen.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "grafana/grafana",
+        "path": ".github/workflows/alerting-update-module.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "grafana/grafana",
+        "path": "devenv/frontend-service/grafana-fs-dev.dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "grafana/grafana",
+        "path": "devenv/frontend-service/proxy.dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "grafana/grafana",
+        "path": "scripts/verify-repo-update/Dockerfile.deb",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "docker/awesome-compose",
+        "path": "fastapi/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "docker/awesome-compose",
+        "path": "flask-redis/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "docker/awesome-compose",
+        "path": "react-nginx/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "docker/awesome-compose",
+        "path": ".github/workflows/codeql-analysis.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "docker/awesome-compose",
+        "path": "angular/angular/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "k8s-specifications/db-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "k8s-specifications/redis-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "k8s-specifications/result-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "k8s-specifications/vote-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "k8s-specifications/worker-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "result/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "seed-data/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "vote/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": "worker/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": ".github/workflows/call-docker-build-result.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": ".github/workflows/call-docker-build-vote.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "dockersamples/example-voting-app",
+        "path": ".github/workflows/call-docker-build-worker.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": "Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": "docs/check.Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": "docs/docs.Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": "webui/buildx.Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": ".github/workflows/build.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": ".github/workflows/check_doc.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": ".github/workflows/check_go_toolchain.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": ".github/workflows/close-org-fork-pr.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": "integration/fixtures/k8s-gateway/01-services.yml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": "integration/fixtures/k8s/02-services.yml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "traefik/traefik",
+        "path": "integration/fixtures/knative/02-traefik.yml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "fastapi/fastapi",
+        "path": ".github/workflows/add-to-project.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "fastapi/fastapi",
+        "path": ".github/workflows/build-docs.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "fastapi/fastapi",
+        "path": ".github/workflows/bump-pre-commit-hooks.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "fastapi/fastapi",
+        "path": ".github/workflows/coverage-status.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "pallets/flask",
+        "path": ".github/workflows/lock.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "pallets/flask",
+        "path": ".github/workflows/pre-commit.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "pallets/flask",
+        "path": ".github/workflows/publish.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "pallets/flask",
+        "path": ".github/workflows/tests.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "django/django",
+        "path": ".github/workflows/benchmark.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "django/django",
+        "path": ".github/workflows/check-migrations.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "django/django",
+        "path": ".github/workflows/check_commit_messages.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "django/django",
+        "path": ".github/workflows/check_pr_limit.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "path": ".github/workflows/automatic-release-keys.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "path": ".github/workflows/automatic-updates.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "path": ".github/workflows/build-test.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "path": ".github/workflows/doctoc.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "path": "22/alpine3.24/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "path": "22/alpine3.25/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "path": "22/bookworm-slim/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "nodejs/docker-node",
+        "path": "22/bookworm/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "docker-library/python",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "docker-library/python",
+        "path": ".github/workflows/verify-templating.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "docker-library/python",
+        "path": "3.11/alpine3.24/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "docker-library/python",
+        "path": "3.11/alpine3.25/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "docker-library/python",
+        "path": "3.11/bookworm/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "docker-library/python",
+        "path": "3.11/slim-bookworm/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "nginxinc/docker-nginx",
+        "path": "modules/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "nginxinc/docker-nginx",
+        "path": "modules/Dockerfile.alpine",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "nginxinc/docker-nginx",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "nginxinc/docker-nginx",
+        "path": ".github/workflows/f5_cla.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "nginxinc/docker-nginx",
+        "path": ".github/workflows/sync.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "nginxinc/docker-nginx",
+        "path": "mainline/alpine-otel/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "nginxinc/docker-nginx",
+        "path": "mainline/alpine-perl/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "cert-manager/cert-manager",
+        "path": ".github/workflows/govulncheck.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "cert-manager/cert-manager",
+        "path": ".github/workflows/scorecards.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "cert-manager/cert-manager",
+        "path": "make/config/bind/deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": "rootfs/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": ".github/workflows/chart.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": ".github/workflows/ci.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": ".github/workflows/depreview.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": ".github/workflows/docs.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": "deploy/grafana/deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": "deploy/prometheus/deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": "docs/examples/http-svc.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": "test/e2e-image/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": ".github/actions/mkdocs/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": "docs/examples/chashsubset/deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": "docs/examples/docker-registry/deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/ingress-nginx",
+        "path": "images/cfssl/rootfs/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "istio/istio",
+        "path": "docker/Dockerfile.base",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "istio/istio",
+        "path": "docker/Dockerfile.distroless",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "istio/istio",
+        "path": "common/scripts/metallb-native.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "istio/istio",
+        "path": "istioctl/docker/Dockerfile.istioctl",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "istio/istio",
+        "path": "pilot/docker/Dockerfile.agentgateway",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "istio/istio",
+        "path": "prow/config/calico.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "graphs/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "healthcheck/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "openapi/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": ".github/workflows/main.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "deploy/kubernetes/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "deploy/kubernetes/complete-demo.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "deploy/kubernetes/autoscaling/grafana-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "deploy/kubernetes/autoscaling/heapster-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "deploy/kubernetes/autoscaling/influxdb-deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "microservices-demo/microservices-demo",
+        "path": "deploy/kubernetes/manifests-alerting/alertmanager-dep.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "path": ".github/workflows/assign-reviewers.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "path": ".github/workflows/build-images.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "path": ".github/workflows/changelog.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "path": ".github/workflows/checks.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "path": "src/accounting/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "path": "src/ad/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "path": "src/agent/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "path": "src/chatbot/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "vercel/next.js",
+        "path": "scripts/native-builder.Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "vercel/next.js",
+        "path": "scripts/wasi-builder.Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "vercel/next.js",
+        "path": ".github/workflows/build_and_deploy.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "vercel/next.js",
+        "path": ".github/workflows/build_and_test.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "vercel/next.js",
+        "path": ".github/workflows/build_reusable.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "vercel/next.js",
+        "path": ".github/workflows/create_release_branch.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "vercel/next.js",
+        "path": "examples/with-docker-export-output/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "vercel/next.js",
+        "path": "examples/with-docker-export-output/Dockerfile.serve",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "redis/redis",
+        "path": "docker/Dockerfile.noble",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "redis/redis",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "redis/redis",
+        "path": ".github/workflows/codecov.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "redis/redis",
+        "path": ".github/workflows/codeql-analysis.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "redis/redis",
+        "path": ".github/workflows/coverity.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "home-assistant/core",
+        "path": "Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "home-assistant/core",
+        "path": "Dockerfile.dev",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "home-assistant/core",
+        "path": ".github/workflows/actions-lock.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "home-assistant/core",
+        "path": ".github/workflows/agentic-workflows-lock.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "home-assistant/core",
+        "path": ".github/workflows/builder.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "home-assistant/core",
+        "path": ".github/workflows/check-requirements-deterministic.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "home-assistant/core",
+        "path": "script/hassfest/docker/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "mastodon/mastodon",
+        "path": "Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "mastodon/mastodon",
+        "path": ".devcontainer/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "mastodon/mastodon",
+        "path": "streaming/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "mastodon/mastodon",
+        "path": ".github/workflows/build-container-image.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "mastodon/mastodon",
+        "path": ".github/workflows/build-nightly.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "mastodon/mastodon",
+        "path": ".github/workflows/build-push-pr.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "mastodon/mastodon",
+        "path": ".github/workflows/build-releases.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "path": "Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "path": ".github/workflows/gh-workflow-approve.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "path": ".github/workflows/lint-test-chart.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "path": ".github/workflows/release-chart.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "path": ".github/workflows/release.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "path": "manifests/base/deployment.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "path": "manifests/components/autoscale/patch.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes-sigs/metrics-server",
+        "path": "manifests/components/high-availability/patch.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": ".github/workflows/cd-api.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": ".github/workflows/cd-auth.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": ".github/workflows/cd-helm.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": ".github/workflows/cd-metrics-scraper.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "hack/develop/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "hack/test-resources/100mb-of-logs-pod.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "hack/test-resources/10mb-of-logs-pod.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "hack/test-resources/1gb-of-logs-pod.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "hack/test-resources/500mb-of-logs-pod.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "hack/test-resources/50mb-of-logs-pod.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "modules/api/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "modules/api/dev.Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "kubernetes/dashboard",
+        "path": "modules/auth/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": "configmaptocrs/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": "configsamples/deployment_bgp.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": "configsamples/deployment_l2.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": "controller/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": "dev-env/testsvc.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": "dev-env/testsvc_ipv6.yaml",
+        "kind": "manifest"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": "speaker/Dockerfile",
+        "kind": "dockerfile"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": ".github/workflows/ci.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": ".github/workflows/cifuzz.yml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": ".github/workflows/classify.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": ".github/workflows/docs-reminder.yaml",
+        "kind": "workflow"
+      },
+      {
+        "repo": "metallb/metallb",
+        "path": "config/controllers/controller.yaml",
+        "kind": "manifest"
+      }
+    ],
+    "ran_at": "2026-12-05T12:49:37Z"
+  },
+  "cluster": {
+    "cluster": "kind cluster egecan-skills-test, context kind-egecan-skills-test, own kubeconfig in the workdir",
+    "workloads": "evals/realworld/cluster/broken-workloads.json",
+    "versions": {
+      "kind": "kind v0.33.0 go1.27.0 darwin/arm64",
+      "kubernetes": "v1.37.0"
+    },
+    "settle_seconds": 150,
+    "pod_triage": {
+      "snapshots": [
+        {
+          "snapshot": 1,
+          "container_states": {
+            "bad-command": "Running/waiting/RunContainerError",
+            "bad-image": "Pending/waiting/ImagePullBackOff",
+            "crash-loop": "Running/terminated/Error",
+            "finished-job": "Succeeded/terminated/Completed",
+            "healthy": "Running/running",
+            "init-fails": "Pending/waiting/PodInitializing",
+            "liveness-fails": "Running/waiting/CrashLoopBackOff",
+            "missing-configmap-env": "Pending/waiting/CreateContainerConfigError",
+            "missing-configmap-volume": "Pending/waiting/ContainerCreating",
+            "missing-secret-env": "Pending/waiting/CreateContainerConfigError",
+            "not-ready": "Running/running",
+            "oom-killed": "Running/terminated/OOMKilled"
+          },
+          "current": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 12,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003",
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "current_without_events": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 10,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": false
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "baseline": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 8,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003",
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          }
+        },
+        {
+          "snapshot": 2,
+          "container_states": {
+            "bad-command": "Running/waiting/CrashLoopBackOff",
+            "bad-image": "Pending/waiting/ImagePullBackOff",
+            "crash-loop": "Running/terminated/Error",
+            "finished-job": "Succeeded/terminated/Completed",
+            "healthy": "Running/running",
+            "init-fails": "Pending/waiting/PodInitializing",
+            "liveness-fails": "Running/waiting/CrashLoopBackOff",
+            "missing-configmap-env": "Pending/waiting/CreateContainerConfigError",
+            "missing-configmap-volume": "Pending/waiting/ContainerCreating",
+            "missing-secret-env": "Pending/waiting/CreateContainerConfigError",
+            "not-ready": "Running/running",
+            "oom-killed": "Running/waiting/CrashLoopBackOff"
+          },
+          "current": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 12,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003",
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "current_without_events": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 10,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": false
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "baseline": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 10,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003",
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          }
+        },
+        {
+          "snapshot": 3,
+          "container_states": {
+            "bad-command": "Running/waiting/RunContainerError",
+            "bad-image": "Pending/waiting/ImagePullBackOff",
+            "crash-loop": "Running/terminated/Error",
+            "finished-job": "Succeeded/terminated/Completed",
+            "healthy": "Running/running",
+            "init-fails": "Pending/waiting/PodInitializing",
+            "liveness-fails": "Running/waiting/CrashLoopBackOff",
+            "missing-configmap-env": "Pending/waiting/CreateContainerConfigError",
+            "missing-configmap-volume": "Pending/waiting/ContainerCreating",
+            "missing-secret-env": "Pending/waiting/CreateContainerConfigError",
+            "not-ready": "Running/running",
+            "oom-killed": "Running/terminated/OOMKilled"
+          },
+          "current": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 12,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003",
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "current_without_events": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 10,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": false
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "baseline": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 8,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003",
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          }
+        },
+        {
+          "snapshot": 4,
+          "container_states": {
+            "bad-command": "Running/waiting/RunContainerError",
+            "bad-image": "Pending/waiting/ImagePullBackOff",
+            "crash-loop": "Running/terminated/Error",
+            "finished-job": "Succeeded/terminated/Completed",
+            "healthy": "Running/running",
+            "init-fails": "Pending/waiting/PodInitializing",
+            "liveness-fails": "Running/waiting/CrashLoopBackOff",
+            "missing-configmap-env": "Pending/waiting/CreateContainerConfigError",
+            "missing-configmap-volume": "Pending/waiting/ContainerCreating",
+            "missing-secret-env": "Pending/waiting/CreateContainerConfigError",
+            "not-ready": "Running/running",
+            "oom-killed": "Running/terminated/OOMKilled"
+          },
+          "current": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 12,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003",
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "current_without_events": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 10,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": false
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "baseline": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 8,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-003",
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          }
+        },
+        {
+          "snapshot": 5,
+          "container_states": {
+            "bad-command": "Running/waiting/RunContainerError",
+            "bad-image": "Pending/waiting/ImagePullBackOff",
+            "crash-loop": "Running/terminated/Error",
+            "finished-job": "Succeeded/terminated/Completed",
+            "healthy": "Running/running",
+            "init-fails": "Pending/waiting/PodInitializing",
+            "liveness-fails": "Running/running",
+            "missing-configmap-env": "Pending/waiting/CreateContainerConfigError",
+            "missing-configmap-volume": "Pending/waiting/ContainerCreating",
+            "missing-secret-env": "Pending/waiting/CreateContainerConfigError",
+            "not-ready": "Running/running",
+            "oom-killed": "Running/terminated/OOMKilled"
+          },
+          "current": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 12,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "current_without_events": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 10,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-009"
+                ],
+                "ok": false
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-003"
+                ],
+                "ok": true
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          },
+          "baseline": {
+            "crashed": false,
+            "exit_code": 1,
+            "planted": 12,
+            "identified": 8,
+            "controls": 2,
+            "controls_without_findings": 2,
+            "pods": {
+              "bad-command": {
+                "expected": "OPS-POD-003",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "bad-image": {
+                "expected": "OPS-POD-002",
+                "got": [
+                  "OPS-POD-002"
+                ],
+                "ok": true
+              },
+              "crash-loop": {
+                "expected": "OPS-POD-003:exit 3",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "finished-job": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "healthy": {
+                "expected": "none",
+                "got": [],
+                "ok": true
+              },
+              "init-fails": {
+                "expected": "OPS-POD-005",
+                "got": [
+                  "OPS-POD-005"
+                ],
+                "ok": true
+              },
+              "liveness-fails": {
+                "expected": "OPS-POD-007",
+                "got": [
+                  "OPS-POD-007"
+                ],
+                "ok": true
+              },
+              "missing-configmap-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "missing-configmap-volume": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-010"
+                ],
+                "ok": false
+              },
+              "missing-secret-env": {
+                "expected": "OPS-POD-004",
+                "got": [
+                  "OPS-POD-004"
+                ],
+                "ok": true
+              },
+              "not-ready": {
+                "expected": "OPS-POD-006",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": true
+              },
+              "oom-killed": {
+                "expected": "OPS-POD-003:OOMKilled",
+                "got": [
+                  "OPS-POD-006"
+                ],
+                "ok": false
+              },
+              "unschedulable-request": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              },
+              "unschedulable-selector": {
+                "expected": "OPS-POD-001",
+                "got": [
+                  "OPS-POD-001"
+                ],
+                "ok": true
+              }
+            }
+          }
+        }
+      ],
+      "identified_per_snapshot": [
+        "12/12",
+        "12/12",
+        "12/12",
+        "12/12",
+        "12/12"
+      ],
+      "identified_per_snapshot_without_events": [
+        "10/12",
+        "10/12",
+        "10/12",
+        "10/12",
+        "10/12"
+      ],
+      "identified_per_snapshot_baseline": [
+        "8/12",
+        "10/12",
+        "8/12",
+        "8/12",
+        "8/12"
+      ],
+      "baseline_commit": "e7d7429",
+      "crashes": 0
+    },
+    "manifest_lint_on_live_objects": {
+      "input": "kubectl get deploy,svc -A -o json",
+      "exit_code": 0,
+      "crashed": false,
+      "objects": {
+        "Deployment": 15,
+        "Service": 4
+      },
+      "findings_per_rule": {
+        "OPS-K8S-001": 2,
+        "OPS-K8S-002": 2,
+        "OPS-K8S-003": 2,
+        "OPS-K8S-004": 12,
+        "OPS-K8S-006": 16,
+        "OPS-K8S-008": 15,
+        "OPS-K8S-009": 16,
+        "OPS-K8S-010": 15,
+        "OPS-K8S-011": 15,
+        "OPS-K8S-015": 14,
+        "OPS-K8S-016": 1,
+        "OPS-K8S-019": 1
+      },
+      "seconds": 0.025,
+      "orphan_service_found": true
+    },
+    "cluster_deleted": true,
+    "ran_at": "2026-12-05T13:01:14Z"
+  },
+  "lint": {
+    "baseline_commit": "e7d7429",
+    "dockerfile": {
+      "current": {
+        "files": 77,
+        "crashes": 0,
+        "rejected_as_unusable_exit_2": [],
+        "findings": 259,
+        "findings_per_rule": {
+          "OPS-DKR-001": 11,
+          "OPS-DKR-002": 73,
+          "OPS-DKR-003": 62,
+          "OPS-DKR-004": 1,
+          "OPS-DKR-005": 4,
+          "OPS-DKR-007": 3,
+          "OPS-DKR-008": 8,
+          "OPS-DKR-009": 2,
+          "OPS-DKR-010": 2,
+          "OPS-DKR-012": 4,
+          "OPS-DKR-013": 2,
+          "OPS-DKR-014": 10,
+          "OPS-DKR-015": 77
+        },
+        "files_with_rule": {
+          "OPS-DKR-001": 10,
+          "OPS-DKR-002": 57,
+          "OPS-DKR-003": 62,
+          "OPS-DKR-004": 1,
+          "OPS-DKR-005": 3,
+          "OPS-DKR-007": 2,
+          "OPS-DKR-008": 7,
+          "OPS-DKR-009": 2,
+          "OPS-DKR-010": 2,
+          "OPS-DKR-012": 4,
+          "OPS-DKR-013": 2,
+          "OPS-DKR-014": 10,
+          "OPS-DKR-015": 77
+        },
+        "seconds_total": 2.12
+      },
+      "baseline": {
+        "files": 77,
+        "crashes": 0,
+        "rejected_as_unusable_exit_2": [],
+        "findings": 273,
+        "findings_per_rule": {
+          "OPS-DKR-001": 11,
+          "OPS-DKR-002": 73,
+          "OPS-DKR-003": 62,
+          "OPS-DKR-004": 1,
+          "OPS-DKR-005": 4,
+          "OPS-DKR-007": 3,
+          "OPS-DKR-008": 8,
+          "OPS-DKR-009": 9,
+          "OPS-DKR-010": 2,
+          "OPS-DKR-012": 4,
+          "OPS-DKR-013": 2,
+          "OPS-DKR-014": 17,
+          "OPS-DKR-015": 77
+        },
+        "files_with_rule": {
+          "OPS-DKR-001": 10,
+          "OPS-DKR-002": 57,
+          "OPS-DKR-003": 62,
+          "OPS-DKR-004": 1,
+          "OPS-DKR-005": 3,
+          "OPS-DKR-007": 2,
+          "OPS-DKR-008": 7,
+          "OPS-DKR-009": 5,
+          "OPS-DKR-010": 2,
+          "OPS-DKR-012": 4,
+          "OPS-DKR-013": 2,
+          "OPS-DKR-014": 17,
+          "OPS-DKR-015": 77
+        },
+        "seconds_total": 2.1
+      },
+      "vs_hadolint": {
+        "version": "Haskell Dockerfile Linter 2.15.1",
+        "unparsed_by_hadolint": 4,
+        "pairs": {
+          "OPS-DKR-001": {
+            "hadolint_rules": [
+              "DL3006",
+              "DL3007"
+            ],
+            "files": 73,
+            "both": 8,
+            "only_ours": 2,
+            "only_reference": 0,
+            "neither": 63,
+            "agreement": 0.9726
+          },
+          "OPS-DKR-005": {
+            "hadolint_rules": [
+              "DL3020"
+            ],
+            "files": 73,
+            "both": 3,
+            "only_ours": 0,
+            "only_reference": 0,
+            "neither": 70,
+            "agreement": 1.0
+          },
+          "OPS-DKR-007": {
+            "hadolint_rules": [
+              "DL3015"
+            ],
+            "files": 73,
+            "both": 1,
+            "only_ours": 1,
+            "only_reference": 1,
+            "neither": 70,
+            "agreement": 0.9726
+          },
+          "OPS-DKR-008": {
+            "hadolint_rules": [
+              "DL3009"
+            ],
+            "files": 73,
+            "both": 5,
+            "only_ours": 0,
+            "only_reference": 0,
+            "neither": 68,
+            "agreement": 1.0
+          },
+          "OPS-DKR-009": {
+            "hadolint_rules": [
+              "DL3042"
+            ],
+            "files": 73,
+            "both": 2,
+            "only_ours": 0,
+            "only_reference": 2,
+            "neither": 69,
+            "agreement": 0.9726
+          },
+          "OPS-DKR-013": {
+            "hadolint_rules": [
+              "DL3025"
+            ],
+            "files": 73,
+            "both": 2,
+            "only_ours": 0,
+            "only_reference": 0,
+            "neither": 71,
+            "agreement": 1.0
+          },
+          "OPS-DKR-016": {
+            "hadolint_rules": [
+              "DL3004"
+            ],
+            "files": 73,
+            "both": 0,
+            "only_ours": 0,
+            "only_reference": 0,
+            "neither": 73,
+            "agreement": 1.0
+          }
+        },
+        "hadolint_files_per_rule": {
+          "DL3003": 9,
+          "DL3006": 4,
+          "DL3007": 4,
+          "DL3008": 20,
+          "DL3009": 5,
+          "DL3013": 1,
+          "DL3015": 2,
+          "DL3016": 2,
+          "DL3018": 23,
+          "DL3019": 5,
+          "DL3020": 3,
+          "DL3025": 2,
+          "DL3027": 1,
+          "DL3028": 1,
+          "DL3029": 1,
+          "DL3042": 4,
+          "DL3045": 3,
+          "DL3046": 1,
+          "DL3047": 6,
+          "DL3059": 11,
+          "DL3062": 3,
+          "DL3066": 11,
+          "DL4000": 1,
+          "DL4001": 1,
+          "DL4006": 16,
+          "SC2043": 3,
+          "SC2046": 6,
+          "SC2086": 6,
+          "SC2155": 2,
+          "SC2196": 1,
+          "SC3046": 1
+        }
+      }
+    },
+    "workflow": {
+      "current": {
+        "files": 84,
+        "crashes": 0,
+        "rejected_as_unusable_exit_2": [],
+        "findings": 404,
+        "findings_per_rule": {
+          "OPS-GHA-001": 92,
+          "OPS-GHA-002": 92,
+          "OPS-GHA-003": 17,
+          "OPS-GHA-006": 9,
+          "OPS-GHA-008": 128,
+          "OPS-GHA-009": 66
+        },
+        "files_with_rule": {
+          "OPS-GHA-001": 23,
+          "OPS-GHA-002": 31,
+          "OPS-GHA-003": 17,
+          "OPS-GHA-006": 9,
+          "OPS-GHA-008": 69,
+          "OPS-GHA-009": 35
+        },
+        "seconds_total": 2.17
+      },
+      "baseline": {
+        "files": 84,
+        "crashes": 0,
+        "rejected_as_unusable_exit_2": [],
+        "findings": 404,
+        "findings_per_rule": {
+          "OPS-GHA-001": 92,
+          "OPS-GHA-002": 92,
+          "OPS-GHA-003": 17,
+          "OPS-GHA-006": 9,
+          "OPS-GHA-008": 128,
+          "OPS-GHA-009": 66
+        },
+        "files_with_rule": {
+          "OPS-GHA-001": 23,
+          "OPS-GHA-002": 31,
+          "OPS-GHA-003": 17,
+          "OPS-GHA-006": 9,
+          "OPS-GHA-008": 69,
+          "OPS-GHA-009": 35
+        },
+        "seconds_total": 2.17
+      },
+      "vs_yaml_parser_reference": {
+        "what": "the same structural rules recomputed from a real YAML parse (PyYAML), compared per file by count",
+        "reference_could_not_parse": [],
+        "rules": {
+          "OPS-GHA-001": {
+            "reference": 92,
+            "ours": 92,
+            "matched": 92,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "OPS-GHA-002": {
+            "reference": 92,
+            "ours": 92,
+            "matched": 92,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "OPS-GHA-003": {
+            "reference": 17,
+            "ours": 17,
+            "matched": 17,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "OPS-GHA-004": {
+            "reference": 0,
+            "ours": 0,
+            "matched": 0,
+            "recall": null,
+            "precision": null
+          },
+          "OPS-GHA-008": {
+            "reference": 128,
+            "ours": 128,
+            "matched": 128,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "OPS-GHA-009": {
+            "reference": 66,
+            "ours": 66,
+            "matched": 66,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "pull_request_target": {
+            "reference": 9,
+            "ours": 9,
+            "matched": 9,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        "files_disagreeing": []
+      },
+      "vs_actionlint": {
+        "version": "1.7.12",
+        "rule": "OPS-GHA-007 against actionlint's 'potentially untrusted' expression check, per file",
+        "files": 84,
+        "both": 0,
+        "only_ours": 0,
+        "only_reference": 0,
+        "neither": 84,
+        "agreement": 1.0,
+        "files_where_lines_differ": [],
+        "actionlint_syntax_errors": 9
+      }
+    },
+    "workflow_targeted": {
+      "current": {
+        "files": 95,
+        "crashes": 0,
+        "rejected_as_unusable_exit_2": [],
+        "findings": 860,
+        "findings_per_rule": {
+          "OPS-GHA-001": 176,
+          "OPS-GHA-002": 248,
+          "OPS-GHA-003": 39,
+          "OPS-GHA-005": 13,
+          "OPS-GHA-006": 8,
+          "OPS-GHA-007": 22,
+          "OPS-GHA-008": 207,
+          "OPS-GHA-009": 147
+        },
+        "files_with_rule": {
+          "OPS-GHA-001": 59,
+          "OPS-GHA-002": 64,
+          "OPS-GHA-003": 39,
+          "OPS-GHA-005": 7,
+          "OPS-GHA-006": 8,
+          "OPS-GHA-007": 14,
+          "OPS-GHA-008": 86,
+          "OPS-GHA-009": 66
+        },
+        "seconds_total": 2.43
+      },
+      "baseline": {
+        "files": 95,
+        "crashes": 0,
+        "rejected_as_unusable_exit_2": [],
+        "findings": 860,
+        "findings_per_rule": {
+          "OPS-GHA-001": 176,
+          "OPS-GHA-002": 248,
+          "OPS-GHA-003": 39,
+          "OPS-GHA-005": 13,
+          "OPS-GHA-006": 8,
+          "OPS-GHA-007": 22,
+          "OPS-GHA-008": 207,
+          "OPS-GHA-009": 147
+        },
+        "files_with_rule": {
+          "OPS-GHA-001": 59,
+          "OPS-GHA-002": 64,
+          "OPS-GHA-003": 39,
+          "OPS-GHA-005": 7,
+          "OPS-GHA-006": 8,
+          "OPS-GHA-007": 14,
+          "OPS-GHA-008": 86,
+          "OPS-GHA-009": 66
+        },
+        "seconds_total": 2.45
+      },
+      "vs_yaml_parser_reference": {
+        "what": "the same structural rules recomputed from a real YAML parse (PyYAML), compared per file by count",
+        "reference_could_not_parse": [],
+        "rules": {
+          "OPS-GHA-001": {
+            "reference": 176,
+            "ours": 176,
+            "matched": 176,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "OPS-GHA-002": {
+            "reference": 248,
+            "ours": 248,
+            "matched": 248,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "OPS-GHA-003": {
+            "reference": 39,
+            "ours": 39,
+            "matched": 39,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "OPS-GHA-004": {
+            "reference": 0,
+            "ours": 0,
+            "matched": 0,
+            "recall": null,
+            "precision": null
+          },
+          "OPS-GHA-008": {
+            "reference": 207,
+            "ours": 207,
+            "matched": 207,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "OPS-GHA-009": {
+            "reference": 147,
+            "ours": 147,
+            "matched": 147,
+            "recall": 1.0,
+            "precision": 1.0
+          },
+          "pull_request_target": {
+            "reference": 15,
+            "ours": 15,
+            "matched": 15,
+            "recall": 1.0,
+            "precision": 1.0
+          }
+        },
+        "files_disagreeing": []
+      },
+      "vs_actionlint": {
+        "version": "1.7.12",
+        "rule": "OPS-GHA-007 against actionlint's 'potentially untrusted' expression check, per file",
+        "files": 95,
+        "both": 14,
+        "only_ours": 0,
+        "only_reference": 0,
+        "neither": 81,
+        "agreement": 1.0,
+        "files_where_lines_differ": [
+          {
+            "file": "probberechts/soccerdata:.github/workflows/ci.yml",
+            "ours_lines": [
+              43
+            ],
+            "actionlint_lines": [
+              37
+            ]
+          },
+          {
+            "file": "br3ndonland/gitless-vscode:.github/workflows/ci.yml",
+            "ours_lines": [
+              34,
+              61,
+              62
+            ],
+            "actionlint_lines": [
+              31,
+              57
+            ]
+          },
+          {
+            "file": "amondnet/vercel-action:.github/workflows/ci.yml",
+            "ours_lines": [
+              34
+            ],
+            "actionlint_lines": [
+              33
+            ]
+          },
+          {
+            "file": "flxapps/DetoxDroid:.github/workflows/pr.yaml",
+            "ours_lines": [
+              57
+            ],
+            "actionlint_lines": [
+              56
+            ]
+          },
+          {
+            "file": "dyndynjyxa/aio-coding-hub:.github/workflows/ci.yml",
+            "ours_lines": [
+              27
+            ],
+            "actionlint_lines": [
+              26
+            ]
+          },
+          {
+            "file": "wjz304/OpenCore_NO_ACPI_Build:.github/workflows/Custom.yml",
+            "ours_lines": [
+              54,
+              57,
+              58
+            ],
+            "actionlint_lines": [
+              49
+            ]
+          },
+          {
+            "file": "Loukky/gfwlist-by-loukky:.github/workflows/summary.yml",
+            "ours_lines": [
+              22,
+              23
+            ],
+            "actionlint_lines": [
+              21
+            ]
+          },
+          {
+            "file": "Boehringer-Ingelheim/dv.clinlines:.github/workflows/hotfix_pr.yml",
+            "ours_lines": [
+              23,
+              36
+            ],
+            "actionlint_lines": [
+              22
+            ]
+          },
+          {
+            "file": "gorakhargosh/watchdog:.github/workflows/all-contributors.yml",
+            "ours_lines": [
+              33
+            ],
+            "actionlint_lines": [
+              32
+            ]
+          },
+          {
+            "file": "acresources/serverslist:.github/workflows/comment_bot.yml",
+            "ours_lines": [
+              21
+            ],
+            "actionlint_lines": [
+              20
+            ]
+          },
+          {
+            "file": "drewmullen/actions-playground:.github/workflows/comment.yml",
+            "ours_lines": [
+              17,
+              22,
+              23
+            ],
+            "actionlint_lines": [
+              17,
+              20
+            ]
+          },
+          {
+            "file": "brendanzab/codespan:.github/workflows/ci.yml",
+            "ours_lines": [
+              143
+            ],
+            "actionlint_lines": [
+              142
+            ]
+          }
+        ],
+        "actionlint_syntax_errors": 0
+      }
+    },
+    "manifest": {
+      "current": {
+        "files": 49,
+        "crashes": 0,
+        "rejected_as_unusable_exit_2": [],
+        "findings": 700,
+        "findings_per_rule": {
+          "OPS-K8S-001": 84,
+          "OPS-K8S-002": 83,
+          "OPS-K8S-003": 85,
+          "OPS-K8S-004": 52,
+          "OPS-K8S-005": 46,
+          "OPS-K8S-006": 59,
+          "OPS-K8S-007": 4,
+          "OPS-K8S-008": 57,
+          "OPS-K8S-009": 50,
+          "OPS-K8S-010": 45,
+          "OPS-K8S-011": 45,
+          "OPS-K8S-012": 2,
+          "OPS-K8S-013": 1,
+          "OPS-K8S-014": 2,
+          "OPS-K8S-015": 66,
+          "OPS-K8S-016": 11,
+          "OPS-K8S-017": 7,
+          "OPS-K8S-018": 1
+        },
+        "files_with_rule": {
+          "OPS-K8S-001": 35,
+          "OPS-K8S-002": 35,
+          "OPS-K8S-003": 36,
+          "OPS-K8S-004": 31,
+          "OPS-K8S-005": 20,
+          "OPS-K8S-006": 34,
+          "OPS-K8S-007": 1,
+          "OPS-K8S-008": 35,
+          "OPS-K8S-009": 35,
+          "OPS-K8S-010": 35,
+          "OPS-K8S-011": 35,
+          "OPS-K8S-012": 2,
+          "OPS-K8S-013": 1,
+          "OPS-K8S-014": 2,
+          "OPS-K8S-015": 35,
+          "OPS-K8S-016": 5,
+          "OPS-K8S-017": 4,
+          "OPS-K8S-018": 1
+        },
+        "seconds_total": 1.25
+      },
+      "baseline": {
+        "files": 49,
+        "crashes": 0,
+        "rejected_as_unusable_exit_2": [],
+        "findings": 740,
+        "findings_per_rule": {
+          "OPS-K8S-001": 88,
+          "OPS-K8S-002": 87,
+          "OPS-K8S-003": 89,
+          "OPS-K8S-004": 56,
+          "OPS-K8S-005": 46,
+          "OPS-K8S-006": 59,
+          "OPS-K8S-007": 4,
+          "OPS-K8S-008": 61,
+          "OPS-K8S-009": 54,
+          "OPS-K8S-010": 49,
+          "OPS-K8S-011": 49,
+          "OPS-K8S-012": 2,
+          "OPS-K8S-013": 1,
+          "OPS-K8S-014": 2,
+          "OPS-K8S-015": 70,
+          "OPS-K8S-016": 12,
+          "OPS-K8S-017": 7,
+          "OPS-K8S-018": 1,
+          "OPS-K8S-019": 3
+        },
+        "files_with_rule": {
+          "OPS-K8S-001": 37,
+          "OPS-K8S-002": 37,
+          "OPS-K8S-003": 38,
+          "OPS-K8S-004": 32,
+          "OPS-K8S-005": 20,
+          "OPS-K8S-006": 34,
+          "OPS-K8S-007": 1,
+          "OPS-K8S-008": 37,
+          "OPS-K8S-009": 37,
+          "OPS-K8S-010": 37,
+          "OPS-K8S-011": 37,
+          "OPS-K8S-012": 2,
+          "OPS-K8S-013": 1,
+          "OPS-K8S-014": 2,
+          "OPS-K8S-015": 37,
+          "OPS-K8S-016": 6,
+          "OPS-K8S-017": 4,
+          "OPS-K8S-018": 1,
+          "OPS-K8S-019": 1
+        },
+        "seconds_total": 1.24
+      },
+      "yaml_to_json_failures": []
+    },
+    "manual_review": {
+      "method": "seeded sample (seed 0) per linter: up to 3 findings per rule, then random up to 40; each sampled finding was checked by reading the source; verdicts are in review-labels.json",
+      "baseline": {
+        "dockerfile": {
+          "sampled": 40,
+          "reviewed": 40,
+          "correct": 34,
+          "precision": 0.85,
+          "per_rule": {
+            "OPS-DKR-001": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-002": {
+              "correct": 5,
+              "wrong": 0
+            },
+            "OPS-DKR-003": {
+              "correct": 5,
+              "wrong": 0
+            },
+            "OPS-DKR-004": {
+              "correct": 1,
+              "wrong": 0
+            },
+            "OPS-DKR-005": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-007": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-008": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-009": {
+              "correct": 0,
+              "wrong": 3
+            },
+            "OPS-DKR-010": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-DKR-012": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-013": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-DKR-014": {
+              "correct": 0,
+              "wrong": 3
+            },
+            "OPS-DKR-015": {
+              "correct": 4,
+              "wrong": 0
+            }
+          }
+        },
+        "workflow": {
+          "sampled": 40,
+          "reviewed": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "per_rule": {
+            "OPS-GHA-001": {
+              "correct": 7,
+              "wrong": 0
+            },
+            "OPS-GHA-002": {
+              "correct": 8,
+              "wrong": 0
+            },
+            "OPS-GHA-003": {
+              "correct": 4,
+              "wrong": 0
+            },
+            "OPS-GHA-006": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-GHA-008": {
+              "correct": 13,
+              "wrong": 0
+            },
+            "OPS-GHA-009": {
+              "correct": 5,
+              "wrong": 0
+            }
+          }
+        },
+        "workflow_targeted": {
+          "sampled": 40,
+          "reviewed": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "per_rule": {
+            "OPS-GHA-001": {
+              "correct": 7,
+              "wrong": 0
+            },
+            "OPS-GHA-002": {
+              "correct": 5,
+              "wrong": 0
+            },
+            "OPS-GHA-003": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-GHA-005": {
+              "correct": 4,
+              "wrong": 0
+            },
+            "OPS-GHA-006": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-GHA-007": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-GHA-008": {
+              "correct": 9,
+              "wrong": 0
+            },
+            "OPS-GHA-009": {
+              "correct": 6,
+              "wrong": 0
+            }
+          }
+        },
+        "manifest": {
+          "sampled": 51,
+          "reviewed": 51,
+          "correct": 46,
+          "precision": 0.902,
+          "per_rule": {
+            "OPS-K8S-001": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-002": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-003": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-004": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-005": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-006": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-007": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-008": {
+              "correct": 2,
+              "wrong": 1
+            },
+            "OPS-K8S-009": {
+              "correct": 2,
+              "wrong": 1
+            },
+            "OPS-K8S-010": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-011": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-012": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-K8S-013": {
+              "correct": 1,
+              "wrong": 0
+            },
+            "OPS-K8S-014": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-K8S-015": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-016": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-017": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-018": {
+              "correct": 1,
+              "wrong": 0
+            },
+            "OPS-K8S-019": {
+              "correct": 0,
+              "wrong": 3
+            }
+          }
+        }
+      },
+      "current": {
+        "dockerfile": {
+          "sampled": 40,
+          "reviewed": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "per_rule": {
+            "OPS-DKR-001": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-002": {
+              "correct": 4,
+              "wrong": 0
+            },
+            "OPS-DKR-003": {
+              "correct": 7,
+              "wrong": 0
+            },
+            "OPS-DKR-004": {
+              "correct": 1,
+              "wrong": 0
+            },
+            "OPS-DKR-005": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-007": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-008": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-009": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-DKR-010": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-DKR-012": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-013": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-DKR-014": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-DKR-015": {
+              "correct": 4,
+              "wrong": 0
+            }
+          }
+        },
+        "workflow": {
+          "sampled": 40,
+          "reviewed": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "per_rule": {
+            "OPS-GHA-001": {
+              "correct": 8,
+              "wrong": 0
+            },
+            "OPS-GHA-002": {
+              "correct": 9,
+              "wrong": 0
+            },
+            "OPS-GHA-003": {
+              "correct": 4,
+              "wrong": 0
+            },
+            "OPS-GHA-006": {
+              "correct": 4,
+              "wrong": 0
+            },
+            "OPS-GHA-008": {
+              "correct": 11,
+              "wrong": 0
+            },
+            "OPS-GHA-009": {
+              "correct": 4,
+              "wrong": 0
+            }
+          }
+        },
+        "workflow_targeted": {
+          "sampled": 40,
+          "reviewed": 40,
+          "correct": 40,
+          "precision": 1.0,
+          "per_rule": {
+            "OPS-GHA-001": {
+              "correct": 7,
+              "wrong": 0
+            },
+            "OPS-GHA-002": {
+              "correct": 5,
+              "wrong": 0
+            },
+            "OPS-GHA-003": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-GHA-005": {
+              "correct": 4,
+              "wrong": 0
+            },
+            "OPS-GHA-006": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-GHA-007": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-GHA-008": {
+              "correct": 9,
+              "wrong": 0
+            },
+            "OPS-GHA-009": {
+              "correct": 6,
+              "wrong": 0
+            }
+          }
+        },
+        "manifest": {
+          "sampled": 48,
+          "reviewed": 48,
+          "correct": 48,
+          "precision": 1.0,
+          "per_rule": {
+            "OPS-K8S-001": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-002": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-003": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-004": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-005": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-006": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-007": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-008": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-009": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-010": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-011": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-012": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-K8S-013": {
+              "correct": 1,
+              "wrong": 0
+            },
+            "OPS-K8S-014": {
+              "correct": 2,
+              "wrong": 0
+            },
+            "OPS-K8S-015": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-016": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-017": {
+              "correct": 3,
+              "wrong": 0
+            },
+            "OPS-K8S-018": {
+              "correct": 1,
+              "wrong": 0
+            }
+          }
+        }
+      }
+    },
+    "ran_at": "2026-12-05T13:01:47Z"
+  },
+  "generated_by": "scripts/eval_realworld.py",
+  "platform": "Darwin arm64"
+}

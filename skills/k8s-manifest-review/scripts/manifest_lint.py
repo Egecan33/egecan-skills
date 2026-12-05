@@ -30,13 +30,21 @@ Checks
   OPS-K8S-018  rolling update may take every replica down at once
   OPS-K8S-019  Service selector matches no pod template in the input
 
+Patch fragments: a workload whose pod template has no container, or a
+container without an image, is a Kustomize patch or overlay rather than a
+complete object. It is listed under "partial_objects"; its image-less
+containers and its replica, spread and rollout settings are not checked,
+because those fields live in the object it patches.
+
 What it does not do: it sees only the files it is given, so anything set
 elsewhere is invisible (LimitRange defaults, admission policy, a
 PodDisruptionBudget in another file, an autoscaler that owns the replica
 count). It does not validate against the API schema, does not render Helm
 or Kustomize, and does not check Windows pods differently. cpu limits are
 deliberately not flagged. OPS-K8S-019 only runs when the input contains at
-least one pod template. Secret values are never echoed.
+least one pod template, and it ignores selector keys that a controller sets
+on its pods at run time (such as statefulset.kubernetes.io/pod-name). Secret
+values are never echoed.
 
 Exit codes: 0 nothing at or above --fail-on, 1 findings at or above it,
 2 unusable input.
@@ -159,6 +167,12 @@ def split_image(image):
     tag = last.split(":", 1)[1] if ":" in last else None
     return tag, digest.startswith("sha256:")
 
+CONTROLLER_LABELS = {
+    "statefulset.kubernetes.io/pod-name", "apps.kubernetes.io/pod-index", "controller-revision-hash",
+    "pod-template-hash", "pod-template-generation", "batch.kubernetes.io/job-name", "job-name",
+    "batch.kubernetes.io/controller-uid", "controller-uid", "batch.kubernetes.io/job-completion-index",
+}
+
 
 def selector_matches(selector, labels):
     """Evaluate a LabelSelector (matchLabels and matchExpressions)."""
@@ -272,6 +286,17 @@ def check_container(obj, where, container, pod_context, init, results):
                                    "Move the value to a Secret and reference it with valueFrom.secretKeyRef; rotate it if this file was shared."))
 
 
+def is_partial(obj):
+    """True for a patch or overlay fragment: a pod template with no container, or with a container that has no image.
+
+    Kustomize patches and Helm value overlays look like workloads but cannot
+    be applied alone, so absent fields in them say nothing.
+    """
+    pod_spec = pod_template(obj)[1]
+    containers = [as_dict(item) for group in ("initContainers", "containers") for item in as_list(pod_spec.get(group))]
+    return not containers or any(not container.get("image") for container in containers)
+
+
 def check_workload(obj, objects, results):
     kind = obj.get("kind")
     ref = object_ref(obj)
@@ -280,9 +305,12 @@ def check_workload(obj, objects, results):
     pod_context = dict(as_dict(pod_spec.get("securityContext")))
     pod_context["restartPolicy"] = pod_spec.get("restartPolicy", "Always")
 
+    partial = is_partial(obj)
     for group, init in (("initContainers", True), ("containers", False)):
         for container in as_list(pod_spec.get(group)):
             container = as_dict(container)
+            if not container.get("image"):
+                continue  # a patch entry that only adds fields to a container defined elsewhere
             role = "init container" if init else "container"
             check_container(obj, f"{ref} {role} {container.get('name') or 'unnamed'}",
                             container, pod_context, init, results)
@@ -298,6 +326,8 @@ def check_workload(obj, objects, results):
                                "Use a PersistentVolumeClaim, emptyDir or projected volume; a hostPath reaches the node's filesystem."))
 
     spec = as_dict(obj.get("spec"))
+    if partial:
+        return  # replicas, strategy and spread live in the object this one patches
     if kind in REPLICATED:
         replicas = replicas_of(obj)
         if replicas == 1:
@@ -342,9 +372,17 @@ def check_service(obj, workloads, results):
     selector = as_dict(as_dict(obj.get("spec")).get("selector"))
     if not selector or not workloads:
         return
+    # Labels a controller adds to its pods never appear in a pod template, so a
+    # per-pod Service (one per StatefulSet replica) is matched on the rest.
+    static = {key: value for key, value in selector.items() if key not in CONTROLLER_LABELS}
+    if not static:
+        return
+    if any(same_namespace(obj, workload) and is_partial(workload) and not as_dict(pod_template(workload)[0].get("labels"))
+           for workload in workloads):
+        return  # a patch without labels may be the workload this Service selects
     for workload in workloads:
         labels = as_dict(pod_template(workload)[0].get("labels"))
-        if same_namespace(obj, workload) and all(labels.get(key) == value for key, value in selector.items()):
+        if same_namespace(obj, workload) and all(labels.get(key) == value for key, value in static.items()):
             return
     shown = ", ".join(f"{key}={value}" for key, value in sorted(selector.items()))
     results.append(finding("OPS-K8S-019", "medium", object_ref(obj),
@@ -392,7 +430,8 @@ def main(argv=None):
     kinds = {}
     for obj in objects:
         kinds[obj["kind"]] = kinds.get(obj["kind"], 0) + 1
-    report, failed = build_report(findings, args.fail_on, {"objects": dict(sorted(kinds.items()))})
+    partial = sorted(object_ref(obj) for obj in objects if obj.get("kind") in TEMPLATE_KINDS and is_partial(obj))
+    report, failed = build_report(findings, args.fail_on, {"objects": dict(sorted(kinds.items())), "partial_objects": partial})
     print(json.dumps(report, indent=2))
     return 1 if failed else 0
 

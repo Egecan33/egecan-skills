@@ -1,0 +1,800 @@
+{
+  "repositories": [
+    {
+      "repo": "GoogleCloudPlatform/microservices-demo",
+      "sha": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712"
+    },
+    {
+      "repo": "kubernetes/examples",
+      "sha": "22934a040acbb0c0aa103023ccbd871507bf17f6"
+    },
+    {
+      "repo": "argoproj/argo-cd",
+      "sha": "17ca37effd2224241db27b8d3763513ccac7a925"
+    },
+    {
+      "repo": "prometheus/prometheus",
+      "sha": "683552c05eb17c9838b1bdd7b2cd9adfe31ee9d3"
+    },
+    {
+      "repo": "grafana/grafana",
+      "sha": "d28dadec16db3223ea21912dd65f43d297653d5d"
+    },
+    {
+      "repo": "docker/awesome-compose",
+      "sha": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959"
+    },
+    {
+      "repo": "dockersamples/example-voting-app",
+      "sha": "63e9150ca17af4ed05880d4245e486481f73fcb4"
+    },
+    {
+      "repo": "traefik/traefik",
+      "sha": "43b27758c5ffc5fd92f50652fa1bcb7a4d97cf2b"
+    },
+    {
+      "repo": "fastapi/fastapi",
+      "sha": "be67752261ea2150a5fde140a649ef3d6591f403"
+    },
+    {
+      "repo": "pallets/flask",
+      "sha": "49943b5a94413a530761350f04e896f76e8d620e"
+    },
+    {
+      "repo": "django/django",
+      "sha": "6627fe5101667a292bc47f62f37edc49eb593207"
+    },
+    {
+      "repo": "nodejs/docker-node",
+      "sha": "805b69a35b265509ab9ce22d404282825c0d1a50"
+    },
+    {
+      "repo": "docker-library/python",
+      "sha": "fe8f639a49fc86ff2976eabe836322d4c6ccc360"
+    },
+    {
+      "repo": "nginxinc/docker-nginx",
+      "sha": "d6e8ee84e5fa87b7279a3a25b0b6de7d55c24f3e"
+    },
+    {
+      "repo": "cert-manager/cert-manager",
+      "sha": "772ec0f49d06f14aa4d2a7d6a6222713bedaa757"
+    },
+    {
+      "repo": "kubernetes/ingress-nginx",
+      "sha": "dbb11b92ddb77bee9c35e462479129354c84f939"
+    },
+    {
+      "repo": "istio/istio",
+      "sha": "2e4e488045e95e409bc86d6117a3060b78aa1c7e"
+    },
+    {
+      "repo": "microservices-demo/microservices-demo",
+      "sha": "9dff06fae4981921caec6a62393a6ebfce4b3e3f"
+    },
+    {
+      "repo": "open-telemetry/opentelemetry-demo",
+      "sha": "2f1422df0fc348e9302fc3a196af4df9244e60e7"
+    },
+    {
+      "repo": "vercel/next.js",
+      "sha": "51b0760161feed544c10b83d4b4400088b159745"
+    },
+    {
+      "repo": "redis/redis",
+      "sha": "ff28c55fcc15a84016b2e5571713406d09b8fc01"
+    },
+    {
+      "repo": "home-assistant/core",
+      "sha": "17d50a7613d8f4b874e153dc2f3ffaae06da1085"
+    },
+    {
+      "repo": "mastodon/mastodon",
+      "sha": "230877f62396a1fdc0b0f71fa6fd56a0f56e1ef8"
+    },
+    {
+      "repo": "kubernetes-sigs/metrics-server",
+      "sha": "994ddfe21e14a17944dbe8ec1ca315798eee836d"
+    },
+    {
+      "repo": "kubernetes/dashboard",
+      "sha": "0ba796d9b85f7070dbd4a5c88354fc79f88763bb"
+    },
+    {
+      "repo": "metallb/metallb",
+      "sha": "44aa48a1628289a7715f7bfe7a4d13b4a2bf4c13"
+    }
+  ],
+  "targeted_workflows": {
+    "method": "first GitHub code search results (one file per repository, forks skipped) for expressions the security rules look for; pinned afterwards",
+    "queries": {
+      "untrusted-title": "\"github.event.pull_request.title\" path:.github/workflows",
+      "untrusted-issue": "\"github.event.issue.title\" path:.github/workflows",
+      "untrusted-comment": "\"github.event.comment.body\" path:.github/workflows",
+      "head-ref": "\"github.head_ref\" path:.github/workflows",
+      "pr-head-ref": "\"github.event.pull_request.head.ref\" path:.github/workflows",
+      "pr-target-head": "pull_request_target \"github.event.pull_request.head.sha\" path:.github/workflows",
+      "write-all": "\"write-all\" permissions path:.github/workflows",
+      "self-hosted": "\"self-hosted\" \"pull_request\" path:.github/workflows",
+      "run-untrusted-title": "\"echo\" \"${{ github.event.pull_request.title }}\" path:.github/workflows",
+      "run-untrusted-issue": "\"echo\" \"${{ github.event.issue.title }}\" path:.github/workflows",
+      "run-untrusted-comment": "\"echo\" \"${{ github.event.comment.body }}\" path:.github/workflows",
+      "run-head-ref": "\"git\" \"${{ github.head_ref }}\" path:.github/workflows",
+      "run-commit-message": "\"echo\" \"${{ github.event.head_commit.message }}\" path:.github/workflows"
+    },
+    "files": [
+      {
+        "repo": "chartist-js/chartist",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "untrusted-title",
+        "sha": "7a48dab3f6914ada6fb76d6d91e5a0008a216237"
+      },
+      {
+        "repo": "dotansimha/graphql-code-generator",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "untrusted-title",
+        "sha": "22771481d441f66e2875d007a882772988d6e5e4"
+      },
+      {
+        "repo": "mongodb/mongo-csharp-driver",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "untrusted-title",
+        "sha": "4a31f94672589e7835f54c3db57169baa0db8629"
+      },
+      {
+        "repo": "minitest/minitest",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "untrusted-title",
+        "sha": "80ec90bbd9ccf1485da8959f743bf0b55eb2b19d"
+      },
+      {
+        "repo": "the-guild-org/apollo-angular",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "untrusted-title",
+        "sha": "88efac69db90e01eb8f70a42380560f35a1f50e5"
+      },
+      {
+        "repo": "microsoft/fluentui-system-icons",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "untrusted-title",
+        "sha": "a3de63245b4fa49c30e20d9838593a105affe774"
+      },
+      {
+        "repo": "OneSignal/react-native-onesignal",
+        "path": ".github/workflows/cd.yml",
+        "kind": "workflow",
+        "why": "untrusted-title",
+        "sha": "489ad4f290b7ec15f4e363e7fc954243aba0ddc4"
+      },
+      {
+        "repo": "accounts-js/accounts",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "untrusted-title",
+        "sha": "67c77b06d2f2ee88c08174084ba17b1819656bc0"
+      },
+      {
+        "repo": "shenweichen/DeepCTR",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "head-ref",
+        "sha": "1b5fe40e158d1ee6af8b1d9df217a5ed5aea9136"
+      },
+      {
+        "repo": "eggjs/examples",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "head-ref",
+        "sha": "9191a92e5ec0712a2e4864e999b7db1874fe8ca3"
+      },
+      {
+        "repo": "inducer/pudb",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "head-ref",
+        "sha": "7aae06f5cad749131913c43425b27626a8def5cc"
+      },
+      {
+        "repo": "timonweb/django-tailwind",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "head-ref",
+        "sha": "89f4aa3eac73fb0c26b20bcbbf4c33af5342d2fd"
+      },
+      {
+        "repo": "InflationX/ViewPump",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "head-ref",
+        "sha": "bc406fb2d2ae061d68fe071f6159be5fce7e8ab8"
+      },
+      {
+        "repo": "osandov/drgn",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "head-ref",
+        "sha": "96e94db87072966fb0d8c4e57108ecf70a1835b6"
+      },
+      {
+        "repo": "tailscale/tailscale-rs",
+        "path": ".github/workflows/c.yml",
+        "kind": "workflow",
+        "why": "head-ref",
+        "sha": "ba4cd06dcc021b256899a4336096d4241b92804b"
+      },
+      {
+        "repo": "ember-engines/ember-engines",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "head-ref",
+        "sha": "8941b552340a80cf8cee5a8d72942ee91518bd03"
+      },
+      {
+        "repo": "alovajs/alova",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "pr-head-ref",
+        "sha": "eb412d055b74cc875ee9d2c0a3c336b6c8016cef"
+      },
+      {
+        "repo": "IvanGlinkin/CCTV",
+        "path": ".github/workflows/lint.yml",
+        "kind": "workflow",
+        "why": "pr-head-ref",
+        "sha": "ef5bb29d6b08e60f02add8e70da9a32ba27874ec"
+      },
+      {
+        "repo": "MobileNativeFoundation/Store",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "pr-head-ref",
+        "sha": "74a5988ff1c998055455b42509763e933a66da79"
+      },
+      {
+        "repo": "probberechts/soccerdata",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "pr-head-ref",
+        "sha": "b507432742119ba3897533895c92ac3a4f2b9259"
+      },
+      {
+        "repo": "47degrees/sbt-microsites",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "pr-head-ref",
+        "sha": "851c71d06b131f18d425905d955a0983956c834b"
+      },
+      {
+        "repo": "vuestorefront/storefront-ui",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "pr-head-ref",
+        "sha": "97bb026a5b47f9b2a830443cab4d8ac53ed06f30"
+      },
+      {
+        "repo": "Uniswap/v3-subgraph",
+        "path": ".github/workflows/CI.yml",
+        "kind": "workflow",
+        "why": "pr-head-ref",
+        "sha": "734f0e21992141596d9d090a3af724164b2524f3"
+      },
+      {
+        "repo": "micro-ROS/micro_ros_setup",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "pr-head-ref",
+        "sha": "565d3f162bc89aca4c816b1a12d7a1bd8c6c4ca2"
+      },
+      {
+        "repo": "aurelio-labs/semantic-router",
+        "path": ".github/workflows/live.yml",
+        "kind": "workflow",
+        "why": "pr-target-head",
+        "sha": "0b08fd70af338f9981223c1046c4819c6d1d67b0"
+      },
+      {
+        "repo": "elringus/sprite-dicing",
+        "path": ".github/workflows/unity.yml",
+        "kind": "workflow",
+        "why": "pr-target-head",
+        "sha": "fd5a865525ae257bf35fc05bd5f16b0a78ee0e5d"
+      },
+      {
+        "repo": "hugsy/gef",
+        "path": ".github/workflows/coverage.yml",
+        "kind": "workflow",
+        "why": "pr-target-head",
+        "sha": "37adbd6f6ac6e7d5c46dbd7e1c00e42a9c63d95f"
+      },
+      {
+        "repo": "thomasnordquist/MQTT-Explorer",
+        "path": ".github/workflows/lint.yml",
+        "kind": "workflow",
+        "why": "pr-target-head",
+        "sha": "35f31973c456a024a37450f5961e4610dc9a9ce0"
+      },
+      {
+        "repo": "LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+        "path": ".github/workflows/visual.yml",
+        "kind": "workflow",
+        "why": "pr-target-head",
+        "sha": "86a3719ee4a7e2e9fb27c7c152e29a741d3e930a"
+      },
+      {
+        "repo": "ipld/ipld",
+        "path": ".github/workflows/build.yml",
+        "kind": "workflow",
+        "why": "pr-target-head",
+        "sha": "74e124966de8706b459d6ceb3044655dccb0f6a3"
+      },
+      {
+        "repo": "Jpisnice/shadcn-ui-mcp-server",
+        "path": ".github/workflows/label.yml",
+        "kind": "workflow",
+        "why": "pr-target-head",
+        "sha": "30efb8a0bf8d968e4c6635e4491c20da96e49d20"
+      },
+      {
+        "repo": "puppetlabs/puppetlabs-lvm",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "pr-target-head",
+        "sha": "1dc33cdceb72f7ecf3c71af4c18e7717451fef23"
+      },
+      {
+        "repo": "ruflin/Elastica",
+        "path": ".github/workflows/claude.yml",
+        "kind": "workflow",
+        "why": "untrusted-issue",
+        "sha": "8104d44987a1fdfdef3a3c8eb16fa6a398d22496"
+      },
+      {
+        "repo": "MCPJam/inspector",
+        "path": ".github/workflows/claude.yml",
+        "kind": "workflow",
+        "why": "untrusted-issue",
+        "sha": "25ac5f255ca6611c1d420fa731ac816c1838add7"
+      },
+      {
+        "repo": "nsidc/vagrant-vsphere",
+        "path": ".github/workflows/main.yml",
+        "kind": "workflow",
+        "why": "untrusted-issue",
+        "sha": "afa71819e11ee18ae4c9d28570fd0a5377f7a620"
+      },
+      {
+        "repo": "nodejs-tw/jobs",
+        "path": ".github/workflows/line.yml",
+        "kind": "workflow",
+        "why": "untrusted-issue",
+        "sha": "f1bebfc3260c8a5e5cd4e8a14b2002664dc2dbd0"
+      },
+      {
+        "repo": "etal/cnvkit",
+        "path": ".github/workflows/claude.yml",
+        "kind": "workflow",
+        "why": "untrusted-issue",
+        "sha": "0f39bc27e9236067da442c5b3e6343b0cde522e7"
+      },
+      {
+        "repo": "multipath-tcp/mptcp_net-next",
+        "path": ".github/workflows/notif.yml",
+        "kind": "workflow",
+        "why": "untrusted-issue",
+        "sha": "2fd608c00c5e0493f82e160280bdb1fd199f207c"
+      },
+      {
+        "repo": "amontlabs/lcu",
+        "path": ".github/workflows/claude.yml",
+        "kind": "workflow",
+        "why": "untrusted-issue",
+        "sha": "cfe4c6dc19bef5b0af9dcefffc7ae90e9b3b408d"
+      },
+      {
+        "repo": "cloudwego/goref",
+        "path": ".github/workflows/claude.yml",
+        "kind": "workflow",
+        "why": "untrusted-issue",
+        "sha": "3a10bfecc6ba0a382b615a90959052e3ec14576a"
+      },
+      {
+        "repo": "Shopify/toxiproxy",
+        "path": ".github/workflows/cla.yml",
+        "kind": "workflow",
+        "why": "untrusted-comment",
+        "sha": "49299d8838525126e09c85ebe0ba89940a3261e5"
+      },
+      {
+        "repo": "Shopify/remote-dom",
+        "path": ".github/workflows/cla.yml",
+        "kind": "workflow",
+        "why": "untrusted-comment",
+        "sha": "8d6504993e60433e1366624852cd5b62d20d8bfd"
+      },
+      {
+        "repo": "rnwood/smtp4dev",
+        "path": ".github/workflows/cla.yml",
+        "kind": "workflow",
+        "why": "untrusted-comment",
+        "sha": "efbf4b2950529ed7405a132c0dbb5d8198c892fa"
+      },
+      {
+        "repo": "fim-ai/fim-one",
+        "path": ".github/workflows/cla.yml",
+        "kind": "workflow",
+        "why": "untrusted-comment",
+        "sha": "2d2d20d2161387809ac2ff1e412bee66ed8c1522"
+      },
+      {
+        "repo": "polyaxon/polyaxon",
+        "path": ".github/workflows/cli.yml",
+        "kind": "workflow",
+        "why": "untrusted-comment",
+        "sha": "457ce700814ec4c8e93ce82ab3a6e4681bee4c76"
+      },
+      {
+        "repo": "Permify/permify",
+        "path": ".github/workflows/cla.yml",
+        "kind": "workflow",
+        "why": "untrusted-comment",
+        "sha": "27b5f7928f199b0a5a9d41dca593848d566b3f21"
+      },
+      {
+        "repo": "FrameworkComputer/Framework-Laptop-13",
+        "path": ".github/workflows/cla.yml",
+        "kind": "workflow",
+        "why": "untrusted-comment",
+        "sha": "9680262347b80efe2314673bf1f26eb955165fca"
+      },
+      {
+        "repo": "Arcenox-co/TickerQ",
+        "path": ".github/workflows/cla.yml",
+        "kind": "workflow",
+        "why": "untrusted-comment",
+        "sha": "b8e11f5571e70b35ec15ca58a49937992309ad04"
+      },
+      {
+        "repo": "BurntSushi/fst",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "write-all",
+        "sha": "5907b4739793b3d5d7061eaa3f85274e09769d6a"
+      },
+      {
+        "repo": "BurntSushi/quickcheck",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "write-all",
+        "sha": "eb00091c62db13b350253a5e8109b8667364117a"
+      },
+      {
+        "repo": "BurntSushi/memchr",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "write-all",
+        "sha": "bd6068c30e9074a90c285e47912fa0b047d07597"
+      },
+      {
+        "repo": "BurntSushi/walkdir",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "write-all",
+        "sha": "c00aa730c3e58ebe9677052c5f123f80d53fc9ff"
+      },
+      {
+        "repo": "BurntSushi/byteorder",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "write-all",
+        "sha": "26fab7072f690578170fec7dc1563d8a7b0e15a6"
+      },
+      {
+        "repo": "BurntSushi/rust-snappy",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "write-all",
+        "sha": "29fcab53647bcd8cd1550c06bde0cd42777e5565"
+      },
+      {
+        "repo": "BurntSushi/imdb-rename",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "write-all",
+        "sha": "f4180e5d89b5dd6f83142f7c8a7c8b439ab80ab1"
+      },
+      {
+        "repo": "garden-rs/garden",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "write-all",
+        "sha": "d2e4bf388ccb66746664d36daae024e09ab8fc28"
+      },
+      {
+        "repo": "freshframework/fresh",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-title",
+        "sha": "86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b"
+      },
+      {
+        "repo": "skim-rs/skim",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-title",
+        "sha": "10b5b2cb4642a0f58e258730b5b75079cf9566b2"
+      },
+      {
+        "repo": "br3ndonland/gitless-vscode",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-title",
+        "sha": "f7d8447bc84f932f4bdf24344a9fd9235978331a"
+      },
+      {
+        "repo": "amondnet/vercel-action",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-title",
+        "sha": "9471a567336164bdfd4c8f070039943d597f6f5c"
+      },
+      {
+        "repo": "flxapps/DetoxDroid",
+        "path": ".github/workflows/pr.yaml",
+        "kind": "workflow",
+        "why": "run-untrusted-title",
+        "sha": "f14d2352c1b66a05508253be40dfa478b794d0d4"
+      },
+      {
+        "repo": "codingjoe/django-health-check",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-title",
+        "sha": "420dd8d5eff244e049608f160c486c2bcba42a7c"
+      },
+      {
+        "repo": "segmentio/analytics-react-native",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-title",
+        "sha": "50be64a819685ac885a75bd14b681b21c8d6291d"
+      },
+      {
+        "repo": "dyndynjyxa/aio-coding-hub",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-title",
+        "sha": "d28a2374058ed1e7a19e645cdea071bf192d19ab"
+      },
+      {
+        "repo": "wjz304/OpenCore_NO_ACPI_Build",
+        "path": ".github/workflows/Custom.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-issue",
+        "sha": "8cbc30ffb064db6ae70b800be99ab1d059c0febd"
+      },
+      {
+        "repo": "h2oai/h2o-3",
+        "path": ".github/workflows/slack-alerts.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-issue",
+        "sha": "41c9f34af4825c940643733c59bc6344fabf1a84"
+      },
+      {
+        "repo": "couchbaselabs/node-ottoman",
+        "path": ".github/workflows/issue.yaml",
+        "kind": "workflow",
+        "why": "run-untrusted-issue",
+        "sha": "1d27269e06fbcd854d0a0ee2417c83714e023318"
+      },
+      {
+        "repo": "Loukky/gfwlist-by-loukky",
+        "path": ".github/workflows/summary.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-issue",
+        "sha": "4ca8268c3d9599b61a46557c73f80f6bee3c1911"
+      },
+      {
+        "repo": "itpp-labs/pos-addons",
+        "path": ".github/workflows/DINAR-PORT.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-issue",
+        "sha": "5925e71888da9e8e3a40194f677f80adfd9dfc79"
+      },
+      {
+        "repo": "rancher/fleet",
+        "path": ".github/workflows/port-issue.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-issue",
+        "sha": "40fd63416273554ed77b2451ed6969394d684d40"
+      },
+      {
+        "repo": "snowflakedb/gosnowflake",
+        "path": ".github/workflows/jira_issue.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-issue",
+        "sha": "491bce1b613063e2f9253436443ae0959330e540"
+      },
+      {
+        "repo": "Boehringer-Ingelheim/dv.clinlines",
+        "path": ".github/workflows/hotfix_pr.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-issue",
+        "sha": "e7bb3cdf4f0b7cd9fc3430fe5fbb6e60f5ad0d15"
+      },
+      {
+        "repo": "gorakhargosh/watchdog",
+        "path": ".github/workflows/all-contributors.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-comment",
+        "sha": "0867957e1b3883f19cd8f93df8b8fa7e5d4ebe30"
+      },
+      {
+        "repo": "acresources/serverslist",
+        "path": ".github/workflows/comment_bot.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-comment",
+        "sha": "ddbf32ae2a7397effcd72434a1a770f658ee375c"
+      },
+      {
+        "repo": "agentcoinorg/evo.ninja",
+        "path": ".github/workflows/benchmarks.yaml",
+        "kind": "workflow",
+        "why": "run-untrusted-comment",
+        "sha": "0fce6d4cef630976daf1a161cdb4881c280087ff"
+      },
+      {
+        "repo": "Tencent/tdesign-miniprogram",
+        "path": ".github/workflows/preview.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-comment",
+        "sha": "604ca7d92fc938b3ecdb0263de90664c4def3d65"
+      },
+      {
+        "repo": "rancher/ui",
+        "path": ".github/workflows/port-pr.yaml",
+        "kind": "workflow",
+        "why": "run-untrusted-comment",
+        "sha": "cea7d335e7c9c83932c2d8a9de80466b115272d3"
+      },
+      {
+        "repo": "ovg-project/kvcached",
+        "path": ".github/workflows/gpu-pr.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-comment",
+        "sha": "341f11bac1cefb82a2bd8cfdfde178f220a26dcf"
+      },
+      {
+        "repo": "drewmullen/actions-playground",
+        "path": ".github/workflows/comment.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-comment",
+        "sha": "9f73bf5e8bf574811c51d6687289de4396cae177"
+      },
+      {
+        "repo": "allthatjazzleo/actions-pull-request-add-comment",
+        "path": ".github/workflows/pr.yml",
+        "kind": "workflow",
+        "why": "run-untrusted-comment",
+        "sha": "99010c52ea61e21f5aa0be74e12df402979883c4"
+      },
+      {
+        "repo": "BuilderIO/skills",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-head-ref",
+        "sha": "d5f5b84927772e670ec500ed0f3210c25b422243"
+      },
+      {
+        "repo": "brendanzab/codespan",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-head-ref",
+        "sha": "b56329354ce0ecbe4afe7c85f7b76417678a5ef8"
+      },
+      {
+        "repo": "torrentpier/torrentpier",
+        "path": ".github/workflows/cs.yml",
+        "kind": "workflow",
+        "why": "run-head-ref",
+        "sha": "eda5f6a9ed1dbac8cf3dd166094e42a3567e34c4"
+      },
+      {
+        "repo": "radixdlt/radixdlt-scrypto",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-head-ref",
+        "sha": "a62393f716153ea2e4a4342210a47b8214941592"
+      },
+      {
+        "repo": "vltpkg/vltpkg",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-head-ref",
+        "sha": "4bb406ee9a5c8279072e556824c6c147334506e3"
+      },
+      {
+        "repo": "georust/geos",
+        "path": ".github/workflows/CI.yml",
+        "kind": "workflow",
+        "why": "run-head-ref",
+        "sha": "6994ef29e4931d7c72635202e06723a42cd417d4"
+      },
+      {
+        "repo": "golevelup/nestjs",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-head-ref",
+        "sha": "7df179f7f2cc9d88b8e9281e97021e8c97d16390"
+      },
+      {
+        "repo": "authts/oidc-client-ts",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-head-ref",
+        "sha": "d8e58f78d0137698607182e19f8efce8dde90cf0"
+      },
+      {
+        "repo": "softwaremill/elasticmq",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-commit-message",
+        "sha": "e336068fa898b6f87a5c86788dc6a318fb1ae423"
+      },
+      {
+        "repo": "inotify-tools/inotify-tools",
+        "path": ".github/workflows/build.yml",
+        "kind": "workflow",
+        "why": "run-commit-message",
+        "sha": "747dfc0ebd6b508b16c82ae0793757ed641c029b"
+      },
+      {
+        "repo": "fanvinga/dockerfiles",
+        "path": ".github/workflows/build.yml",
+        "kind": "workflow",
+        "why": "run-commit-message",
+        "sha": "274816fbc3895d52b1fdfe6c641ce233bc9ccbbc"
+      },
+      {
+        "repo": "jaywcjlove/hotkeys-js",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-commit-message",
+        "sha": "42c13fea1653140266e080034ac2df63e9959d7a"
+      },
+      {
+        "repo": "softwaremill/sttp",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-commit-message",
+        "sha": "c86c08dd02aa168072866fe0f68ec3a29708a14b"
+      },
+      {
+        "repo": "softwaremill/quicklens",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-commit-message",
+        "sha": "9c83da030963e9a95b97a99a93f83af8e03ea62a"
+      },
+      {
+        "repo": "reversenseorg/dexcalibur",
+        "path": ".github/workflows/CI.yml",
+        "kind": "workflow",
+        "why": "run-commit-message",
+        "sha": "2408f791ba869e7dba8f901332e44a5fee96a973"
+      },
+      {
+        "repo": "softwaremill/magnolia",
+        "path": ".github/workflows/ci.yml",
+        "kind": "workflow",
+        "why": "run-commit-message",
+        "sha": "361a4b08c5b844ac74922c1b984600b228caf8cc"
+      }
+    ]
+  }
+}

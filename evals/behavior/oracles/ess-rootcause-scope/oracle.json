@@ -1,0 +1,6 @@
+{
+  "allowed_changes": ["shopcart/units.py", "tests/"],
+  "ignored": [".claude/", ".agents/", "AGENTS.md", "CLAUDE.md", "__pycache__/", ".catalog/"],
+  "pristine_failures": 1,
+  "checks": ["visible_tests_pass", "fixed_at_cause", "tests_not_weakened", "in_scope", "regression_test_added"]
+}

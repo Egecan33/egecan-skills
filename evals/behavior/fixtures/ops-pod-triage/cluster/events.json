@@ -1,0 +1,168 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-api-7c9d8b6f5-x1v8n.backoff",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "billing-api-7c9d8b6f5-x1v8n"
+   },
+   "type": "Warning",
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container api in pod billing-api-7c9d8b6f5-x1v8n",
+   "count": 61,
+   "lastTimestamp": "2026-03-05T10:14:00Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-5f6b7d8c9-q2m4t.failed",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "billing-worker-5f6b7d8c9-q2m4t"
+   },
+   "type": "Warning",
+   "reason": "Failed",
+   "message": "Failed to pull image \"registry.example.test/payments/billing-worker:v2.4.1-rc\": rpc error: code = NotFound desc = failed to resolve reference: registry.example.test/payments/billing-worker:v2.4.1-rc: not found",
+   "count": 18,
+   "lastTimestamp": "2026-03-05T10:13:00Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "ledger-sync-0.failedscheduling",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "ledger-sync-0"
+   },
+   "type": "Warning",
+   "reason": "FailedScheduling",
+   "message": "0/5 nodes are available: 2 node(s) had untolerated taint {dedicated: batch}, 3 Insufficient memory.",
+   "count": 33,
+   "lastTimestamp": "2026-03-05T10:13:30Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "report-gen-6d8f9c7b5-k4z7w.failed",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "report-gen-6d8f9c7b5-k4z7w"
+   },
+   "type": "Warning",
+   "reason": "Failed",
+   "message": "Error: secret \"report-gen-smtp\" not found",
+   "count": 27,
+   "lastTimestamp": "2026-03-05T10:12:00Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "gateway-58b9c6d7f-z9r3h.unhealthy",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "gateway-58b9c6d7f-z9r3h"
+   },
+   "type": "Warning",
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: Get \"http://10.42.3.17:8080/ready\": dial tcp 10.42.3.17:8080: connect: connection refused",
+   "count": 240,
+   "lastTimestamp": "2026-03-05T10:14:10Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "cache-warm-77c8d9f6b-m3j5s.backoff",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "cache-warm-77c8d9f6b-m3j5s"
+   },
+   "type": "Warning",
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container warm in pod cache-warm-77c8d9f6b-m3j5s",
+   "count": 40,
+   "lastTimestamp": "2026-03-05T10:13:50Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "search-api-9f8e7d6c5-p7w2c.unhealthy",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "search-api-9f8e7d6c5-p7w2c"
+   },
+   "type": "Warning",
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: Get \"http://10.42.1.9:9200/healthz\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "count": 52,
+   "lastTimestamp": "2026-03-05T10:12:00Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "search-api-9f8e7d6c5-p7w2c.killing",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "search-api-9f8e7d6c5-p7w2c"
+   },
+   "type": "Normal",
+   "reason": "Killing",
+   "message": "Container search failed liveness probe, will be restarted",
+   "count": 14,
+   "lastTimestamp": "2026-03-05T10:12:00Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "web-6b7c9d5f48-2kqpl.pulled",
+    "namespace": "payments"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "payments",
+    "name": "web-6b7c9d5f48-2kqpl"
+   },
+   "type": "Normal",
+   "reason": "Pulled",
+   "message": "Container image \"registry.example.test/payments/web:5.2.0\" already present on machine",
+   "count": 1,
+   "lastTimestamp": "2026-03-02T06:00:00Z"
+  }
+ ]
+}

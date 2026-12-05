@@ -8,8 +8,9 @@ Keep the evidence layers separate. The source tree alone cannot establish host c
 | Bundled scripts on synthetic inputs | Run in CI |
 | Router retrieval on held-out queries | Run in CI |
 | Evidence-pack teaching fixtures | Run in CI |
-| Upstream tool integrations | Not run |
-| Host discovery and model behavior | Not run |
+| Bundled scripts on real data (BEIR, 26 public repositories, a kind cluster) | Run 2026-12-05, `scripts/eval_realworld.py` |
+| Upstream tool integrations | Run 2026-12-05, `evals/upstream` |
+| Host discovery and model behavior | Run 2026-12-05, `scripts/eval_behavior.py` |
 
 ## Router retrieval evaluation
 
@@ -35,7 +36,9 @@ These are teaching-case invariants: simplified call comparison, reported row-set
 
 The unit suite mutates inputs to test meaningful rejection behavior and checks CLI exit status. Run all three README commands. Preserve outputs and the reviewed file inventory for a release; the validation record reports what actually ran.
 
-## 2. Upstream integration smoke tests — not run
+## 2. Upstream integration smoke tests
+
+Run on 2026-12-05 for all seven tools; scenarios, commands and outcomes are in `evals/upstream/`. The plan they followed:
 
 Use isolated, reviewed environments and synthetic data only:
 
@@ -49,7 +52,9 @@ Use isolated, reviewed environments and synthetic data only:
 
 Record exact dependency versions and commands. Missing dependencies are a not-run result, not a pass.
 
-## 3. Real host/behavior evaluations — not run
+## 3. Real host/behavior evaluations
+
+Run on 2026-12-05 for the essentials, RAG, ops and router packs with `scripts/eval_behavior.py`: tasks, graders and results are in `evals/behavior/`. These need a model and are not part of CI. The evidence pack's own manifest, described next, is prepared for the same procedure.
 
 `evals/cases.json` is the evidence pack's **evaluator manifest**, schema version 2: 28 routing prompts and seven behavior tasks. The essentials, RAG and ops skills have no behavior tasks yet. A behavior entry points to an input-only file in `evals/inputs/` and evaluator-only assertions/outcomes in `evals/oracles/behavior.json`. Each oracle is bound to the input's SHA-256 so a changed input requires deliberate re-review. Model inputs contain no grading labels, oracle answers, or evaluator assertions.
 

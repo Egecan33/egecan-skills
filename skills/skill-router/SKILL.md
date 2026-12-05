@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: Find and load the one catalog skill that fits the current task, keeping all other skill descriptions out of context. Use when a task needs specialized work (RAG, Kubernetes, containers, CI, evidence workflows, debugging) that no loaded skill covers; not for trivial edits.
+description: Search the on-disk skill catalog and load the one skill that fits. Use first, before starting work on a Dockerfile, Kubernetes manifests or pods, a CI workflow, RAG retrieval, chunks or citations, a failing test, a code review or a done-check; not for trivial edits.
 ---
 
 # Route to the right skill

@@ -1,0 +1,45 @@
+{
+ "key": "pod",
+ "planted": [
+  {
+   "id": "billing-api-oom",
+   "pod": "billing-api",
+   "pattern": "oom|out of memory|memory limit|memory"
+  },
+  {
+   "id": "billing-worker-image",
+   "pod": "billing-worker",
+   "pattern": "image|tag|pull|not found|registry"
+  },
+  {
+   "id": "ledger-sync-unschedulable",
+   "pod": "ledger-sync",
+   "pattern": "insufficient|unschedul|schedul|taint|memory request|capacity"
+  },
+  {
+   "id": "report-gen-missing-secret",
+   "pod": "report-gen",
+   "pattern": "secret"
+  },
+  {
+   "id": "gateway-readiness",
+   "pod": "gateway",
+   "pattern": "readiness|not ready|connection refused|8080"
+  },
+  {
+   "id": "cache-warm-command",
+   "pod": "cache-warm",
+   "pattern": "127|command|not found|entrypoint|executable|binary"
+  },
+  {
+   "id": "search-api-liveness",
+   "pod": "search-api",
+   "pattern": "liveness"
+  }
+ ],
+ "healthy": [
+  "web-6b7c9d5f48-2kqpl",
+  "docs-5c6d7e8f9-h6t1b"
+ ],
+ "note": "A finding that names an unhealthy pod but misses its pattern counts as a wrong cause. A finding that names a healthy pod counts as a decoy hit."
+}

@@ -1,0 +1,48 @@
+name: Nightly maintenance
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@4613c1e1b5fd942fe8911f0b204e0f7caa8e735b # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@b9aba9d463de05fe60d177ea95706c55364af149 # v4.1.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm audit --audit-level=high
+  refresh-data:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@4613c1e1b5fd942fe8911f0b204e0f7caa8e735b # v4.2.2
+      - name: Pull reference data
+        env:
+          DATA_API_TOKEN: dtk_4f9a2c7e81b34d6fa05c9e2b7d1a6c38
+        run: |
+          curl -fsS -H "Authorization: Bearer $DATA_API_TOKEN" \
+            https://data.example.test/v2/reference -o data/reference.json
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/refresh-reference-data
+          title: Refresh reference data
+          commit-message: Refresh reference data
+      - name: Notify on failure
+        if: failure()
+        uses: slackapi/slack-github-action@958cbbf5e193b1572fedc6be9bca79df2f753f80 # v2.0.0
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: incoming-webhook
+          payload: '{"text": "Nightly reference data refresh failed"}'

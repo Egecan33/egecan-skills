@@ -248,6 +248,81 @@ class PodTriageTests(ControlsMixin, unittest.TestCase):
             self.assertEqual(piped.returncode, 0)
             self.assertEqual(json.loads(piped.stdout)["pods_seen"], 1)
 
+    # Regression tests for what a real kubelet (kind, containerd) reports.
+
+    def test_crash_loop_caught_between_restarts_as_terminated(self):
+        # For a moment the kubelet shows the crashed container as terminated,
+        # with the pod still Running, before it moves to CrashLoopBackOff.
+        case = (pod(ready=False, statuses=[status(state=terminated(137, "OOMKilled"), last=terminated(137, "OOMKilled"),
+                                                  restarts=4, ready=False)]), [])
+        found = self.evaluate(case)
+        self.assertEqual(ids(found), {"OPS-POD-003"})
+        self.assertIn("OOMKilled", found[0]["message"])
+        self.assertIn("4 times", found[0]["message"])
+
+    def test_terminated_container_that_will_not_restart_is_not_a_crash_loop(self):
+        done = pod(ready=False, statuses=[status(state=terminated(0, "Completed"), ready=False)])
+        done["spec"]["restartPolicy"] = "OnFailure"
+        self.assertNotIn("OPS-POD-003", ids(self.evaluate((done, []))))
+        never = pod(ready=False, statuses=[status(state=terminated(1), ready=False)])
+        never["spec"]["restartPolicy"] = "Never"
+        self.assertNotIn("OPS-POD-003", ids(self.evaluate((never, []))))
+
+    def test_crash_loop_caught_while_running_needs_backoff_events(self):
+        # Between two crashes the container runs, and can even be Ready, with
+        # fewer restarts than the threshold. Only the events give it away.
+        running = pod(statuses=[status(last=terminated(3), restarts=4)])
+        backoff = event("app-1", "BackOff", "Back-off restarting failed container app in pod app-1_shop(uid)")
+        backoff["involvedObject"]["fieldPath"] = "spec.containers{app}"
+        backoff["count"] = 5
+        found = self.evaluate((running, [backoff]))
+        self.assertEqual(ids(found), {"OPS-POD-003"})
+        self.assertIn("exit 3", found[0]["message"])
+        self.assertIn("5 restart back-off", found[0]["message"])
+        self.assertEqual(self.evaluate((running, [])), [])
+        other = copy.deepcopy(backoff)
+        other["involvedObject"]["fieldPath"] = "spec.containers{sidecar}"
+        self.assertEqual(self.evaluate((running, [other])), [])
+        never_restarted = pod(statuses=[status()])
+        self.assertEqual(self.evaluate((never_restarted, [backoff])), [])
+
+    def test_runtime_start_failure_is_a_crash_loop_not_a_readiness_problem(self):
+        text = 'exec: "/no/such/binary": stat /no/such/binary: no such file or directory'
+        case = (pod(ready=False, statuses=[status(state=waiting("RunContainerError", text), restarts=2, ready=False)]), [])
+        found = self.evaluate(case)
+        self.assertEqual(ids(found), {"OPS-POD-003"})
+        self.assertIn("/no/such/binary", found[0]["message"])
+        self.assertIn("exit 128 (StartError)", pod_triage.interpret_exit("StartError", 128))
+        looping = (pod(ready=False, statuses=[status(
+            state=waiting("CrashLoopBackOff"), restarts=4, ready=False,
+            last={"terminated": {"exitCode": 128, "reason": "StartError", "message": text}})]), [])
+        message = self.evaluate(looping)[0]["message"]
+        self.assertIn("could not start the process", message)
+        self.assertIn("/no/such/binary", message)
+
+    def test_volume_from_missing_configmap_needs_events(self):
+        creating = pod(phase="Pending", ready=False, statuses=[status(state=waiting("ContainerCreating"), ready=False)])
+        mount = event("app-1", "FailedMount", 'MountVolume.SetUp failed for volume "cfg" : configmap "absent" not found')
+        found = self.evaluate((creating, [mount]))
+        self.assertEqual(ids(found), {"OPS-POD-004"})
+        self.assertIn('configmap "absent" not found', found[0]["message"])
+        self.assertEqual(ids(self.evaluate((creating, []))), {"OPS-POD-010"})
+        timeout = event("app-1", "FailedMount", "Unable to attach or mount volumes: timed out waiting for the condition")
+        timeout["type"] = "Warning"
+        fallback = self.evaluate((creating, [timeout]))
+        self.assertEqual(ids(fallback), {"OPS-POD-010"})
+        self.assertIn("timed out waiting", fallback[0]["message"])
+
+    def test_liveness_events_are_counted_by_their_count_field(self):
+        events = [event("app-1", "Unhealthy", "Liveness probe failed: timeout")]
+        events[0]["count"] = 6
+        found = self.evaluate((pod(statuses=[status(last=terminated(137), restarts=2)]), events))
+        self.assertIn("6 liveness probe event(s)", found[0]["message"])
+
+    def test_long_runtime_messages_are_clipped(self):
+        case = (pod(ready=False, statuses=[status(state=waiting("RunContainerError", "x " * 2000), ready=False)]), [])
+        self.assertLess(len(self.evaluate(case)[0]["message"]), 500)
+
 
 # --------------------------------------------------------------------------- manifest_lint
 
@@ -360,6 +435,40 @@ class ManifestLintTests(ControlsMixin, unittest.TestCase):
 
     def test_finding_shape(self):
         self.assert_finding_shape(manifest_lint.lint(MANIFEST_CONTROLS["OPS-K8S-014"][0]))
+
+    def test_per_pod_service_of_a_statefulset_is_not_an_orphan(self):
+        # Regression from a real install manifest: one Service per StatefulSet
+        # replica selects on a label the controller adds at run time.
+        stateful = workload(kind="StatefulSet", labels={"app": "cache"})
+        per_pod = service({"app": "cache", "statefulset.kubernetes.io/pod-name": "web-0"})
+        self.assertNotIn("OPS-K8S-019", ids(manifest_lint.lint([stateful, budget({"matchLabels": {"app": "cache"}}), per_pod])))
+        stranger = service({"app": "other", "statefulset.kubernetes.io/pod-name": "web-0"})
+        self.assertIn("OPS-K8S-019", ids(manifest_lint.lint([stateful, stranger])))
+        only_runtime = service({"statefulset.kubernetes.io/pod-name": "web-0"})
+        self.assertNotIn("OPS-K8S-019", ids(manifest_lint.lint([stateful, only_runtime])))
+
+    def test_kustomize_patch_fragment_is_not_judged_as_a_whole_workload(self):
+        # Regression from real repositories: a strategic-merge patch names a
+        # container only to add mounts to it, and sets neither image nor replicas.
+        patch = {"apiVersion": "apps/v1", "kind": "Deployment", "metadata": {"name": "web", "namespace": "shop"},
+                 "spec": {"template": {"spec": {"containers": [
+                     {"name": "web", "volumeMounts": [{"name": "extra", "mountPath": "/extra"}]}]}}}}
+        self.assertEqual(manifest_lint.lint([patch]), [])
+        self.assertEqual(manifest_lint.lint([patch, service()]), [])  # the patched workload may carry the labels
+        added = copy.deepcopy(patch)
+        added["spec"]["template"]["spec"]["containers"].append({"name": "sidecar", "image": "registry.example.test/sidecar"})
+        added["spec"]["template"]["spec"]["hostNetwork"] = True
+        found = manifest_lint.lint([added])
+        self.assertTrue(all("container sidecar" in item["where"] or item["id"] == "OPS-K8S-012" for item in found), found)
+        self.assertIn("OPS-K8S-005", ids(found))
+        self.assertIn("OPS-K8S-012", ids(found))
+        self.assertFalse({"OPS-K8S-015", "OPS-K8S-018"} & ids(found))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "patch.json"
+            path.write_text(json.dumps(patch))
+            report = json.loads(run_cli("manifest_lint", str(path)).stdout)
+            self.assertEqual(report["partial_objects"], ["Deployment/shop/web"])
+        self.assertTrue(manifest_lint.lint([workload(replicas=1)]))  # a complete workload is still judged
 
     def test_cpu_limit_is_never_required(self):
         findings = manifest_lint.lint(GOOD_SET)
@@ -522,6 +631,28 @@ class DockerfileLintTests(ControlsMixin, unittest.TestCase):
 
     def test_good_dockerfile_is_clean(self):
         self.assertEqual(dockerfile_lint.lint(GOOD_DOCKERFILE), [])
+
+    # Regression tests for false positives found on real Dockerfiles.
+
+    def test_uv_pip_install_is_not_pip(self):
+        uv = dockerfile("RUN pip3 install --no-cache-dir uv \\\n    && uv pip install -r requirements.txt \\\n"
+                        "    && uv pip install --no-deps -e .\n")
+        self.assertNotIn("OPS-DKR-009", ids(dockerfile_lint.lint(uv)))
+        both = dockerfile("RUN pip install uv && uv pip install -r requirements.txt\n")
+        self.assertIn("OPS-DKR-009", ids(dockerfile_lint.lint(both)))
+
+    def test_toolchain_removed_in_the_same_run_is_not_a_leftover_build(self):
+        alpine = dockerfile("RUN apk add --no-cache --virtual .build-deps gcc make \\\n    && make install \\\n"
+                            "    && apk del --no-network .build-deps\n", base="alpine:3.20")
+        debian = dockerfile("RUN apt-get update && apt-get install -y --no-install-recommends gcc make \\\n"
+                            "    && make install \\\n    && apt-get purge -y --auto-remove gcc make \\\n"
+                            "    && rm -rf /var/lib/apt/lists/*\n", base="debian:12")
+        for text in (alpine, debian):
+            self.assertNotIn("OPS-DKR-014", ids(dockerfile_lint.lint(text)))
+        kept = dockerfile("RUN apk add --no-cache gcc make && make install\n", base="alpine:3.20")
+        self.assertIn("OPS-DKR-014", ids(dockerfile_lint.lint(kept)))
+        later = dockerfile("RUN apk add --no-cache gcc make && make install\nRUN apk del gcc make\n", base="alpine:3.20")
+        self.assertIn("OPS-DKR-014", ids(dockerfile_lint.lint(later)))  # a later layer cannot shrink an earlier one
 
     def test_finding_shape_and_line_numbers(self):
         findings = dockerfile_lint.lint(DOCKER_CONTROLS["OPS-DKR-011"][0])

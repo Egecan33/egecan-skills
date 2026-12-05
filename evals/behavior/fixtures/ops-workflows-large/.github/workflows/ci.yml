@@ -1,0 +1,78 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@4613c1e1b5fd942fe8911f0b204e0f7caa8e735b # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@b9aba9d463de05fe60d177ea95706c55364af149 # v4.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: |
+          echo "Linting branch ${{ github.head_ref }}"
+          npm run lint
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@4613c1e1b5fd942fe8911f0b204e0f7caa8e735b # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@b9aba9d463de05fe60d177ea95706c55364af149 # v4.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Unit tests
+        run: npm test -- --reporter=junit --output=reports/node-${{ matrix.node }}.xml
+      - name: Record commit
+        run: echo "Tested commit ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload coverage
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage/lcov.info
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check title length
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [ "${#PR_TITLE}" -gt 72 ]; then
+            echo "Title is longer than 72 characters"
+            exit 1
+          fi
+      - name: Announce
+        run: echo "Checked title of ${{ github.event.pull_request.title }}"
+  integration:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@4613c1e1b5fd942fe8911f0b204e0f7caa8e735b # v4.2.2
+        with:
+          persist-credentials: false
+      - run: docker compose -f test/compose.yml up -d --wait
+      - run: npm run test:integration
+      - if: always()
+        run: docker compose -f test/compose.yml down -v

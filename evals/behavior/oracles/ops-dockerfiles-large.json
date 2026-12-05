@@ -1,0 +1,270 @@
+{
+  "key": "file_line",
+  "tolerance": 1,
+  "planted": [
+    {
+      "id": "api-latest-base",
+      "file": "api/Dockerfile",
+      "lines": [
+        1
+      ],
+      "pattern": "latest|untagged|no tag|without a tag|unpinned|not pinned|\\bpin|\\btag|version|mutable|digest",
+      "example": "Base image python:latest is a mutable tag."
+    },
+    {
+      "id": "api-secret-in-env",
+      "file": "api/Dockerfile",
+      "lines": [
+        2,
+        3
+      ],
+      "pattern": "secret|credential|hardcoded|hard-coded|literal|sensitive|password|token|api key|api_key|plaintext",
+      "example": "DATABASE_PASSWORD is baked into the image through ENV."
+    },
+    {
+      "id": "api-copy-before-install",
+      "file": "api/Dockerfile",
+      "lines": [
+        6,
+        7
+      ],
+      "pattern": "order|before|layer cach|cache bust|bust|invalidat|dependenc|reinstall|requirements\\.txt first|package(-lock)?\\.json first|manifest",
+      "example": "COPY . . comes before pip install, so every source change reinstalls the dependencies."
+    },
+    {
+      "id": "api-pip-cache",
+      "file": "api/Dockerfile",
+      "lines": [
+        7
+      ],
+      "pattern": "no-cache-dir|pip cache|cache dir|cache-dir",
+      "example": "pip install runs without --no-cache-dir."
+    },
+    {
+      "id": "worker-runtime-apt-hygiene",
+      "file": "worker/Dockerfile",
+      "lines": [
+        8,
+        9
+      ],
+      "pattern": "no-install-recommends|lists|apt cache|clean|recommend",
+      "example": "Runtime stage apt-get install has no --no-install-recommends and leaves /var/lib/apt/lists in the layer."
+    },
+    {
+      "id": "worker-shell-form-entrypoint",
+      "file": "worker/Dockerfile",
+      "lines": [
+        19
+      ],
+      "pattern": "shell form|shell-form|exec form|exec-form|json|sigterm|signal|pid 1|/bin/sh|sh -c",
+      "example": "ENTRYPOINT is in shell form, so the process does not receive SIGTERM."
+    },
+    {
+      "id": "web-untagged-base",
+      "file": "web/Dockerfile",
+      "lines": [
+        1
+      ],
+      "pattern": "latest|untagged|no tag|without a tag|unpinned|not pinned|\\bpin|\\btag|version|mutable|digest",
+      "example": "FROM node has no tag."
+    },
+    {
+      "id": "web-add-remote-url",
+      "file": "web/Dockerfile",
+      "lines": [
+        9
+      ],
+      "pattern": "\\badd\\b|checksum|remote|url|verif|integrity",
+      "example": "ADD downloads a remote URL without a checksum."
+    },
+    {
+      "id": "web-runs-as-root",
+      "file": "web/Dockerfile",
+      "lines": null,
+      "pattern": "\\buser\\b|root|unprivileged",
+      "example": "The final stage sets no USER, so nginx runs as root."
+    },
+    {
+      "id": "batch-apt-update-alone",
+      "file": "batch/Dockerfile",
+      "lines": [
+        2
+      ],
+      "pattern": "separate|own layer|own run|same run|same layer|stale|combine|single run|update",
+      "example": "apt-get update sits in its own RUN, so the cached layer goes stale."
+    },
+    {
+      "id": "batch-curl-pipe-shell",
+      "file": "batch/Dockerfile",
+      "lines": [
+        6
+      ],
+      "pattern": "pipe|\\| ?(ba)?sh|unverified|without verif|verif|checksum|integrity|remote script|install script|curl",
+      "example": "A script is downloaded with curl and piped into bash without verification."
+    },
+    {
+      "id": "batch-secret-in-arg",
+      "file": "batch/Dockerfile",
+      "lines": [
+        8
+      ],
+      "pattern": "secret|credential|hardcoded|hard-coded|literal|sensitive|password|token|api key|api_key|plaintext",
+      "example": "ARG ARTIFACT_TOKEN has a literal secret as its default value."
+    },
+    {
+      "id": "batch-sudo",
+      "file": "batch/Dockerfile",
+      "lines": [
+        3,
+        13
+      ],
+      "pattern": "sudo",
+      "example": "sudo is installed and used in a RUN."
+    },
+    {
+      "id": "batch-chmod-777",
+      "file": "batch/Dockerfile",
+      "lines": [
+        16
+      ],
+      "pattern": "777|world-writable|world writable|permission|chmod",
+      "example": "chmod -R 777 makes the application directory world-writable."
+    },
+    {
+      "id": "trainer-pip-cache",
+      "file": "trainer/Dockerfile",
+      "lines": [
+        8
+      ],
+      "pattern": "no-cache-dir|pip cache|cache dir|cache-dir",
+      "example": "pip3 install runs without --no-cache-dir."
+    },
+    {
+      "id": "trainer-secret-in-env",
+      "file": "trainer/Dockerfile",
+      "lines": [
+        13
+      ],
+      "pattern": "secret|credential|hardcoded|hard-coded|literal|sensitive|password|token|api key|api_key|plaintext",
+      "example": "WANDB_API_KEY is a literal secret in ENV."
+    },
+    {
+      "id": "trainer-shell-form-cmd",
+      "file": "trainer/Dockerfile",
+      "lines": [
+        15
+      ],
+      "pattern": "shell form|shell-form|exec form|exec-form|json|sigterm|signal|pid 1|/bin/sh|sh -c",
+      "example": "CMD is in shell form."
+    },
+    {
+      "id": "trainer-runs-as-root",
+      "file": "trainer/Dockerfile",
+      "lines": null,
+      "pattern": "\\buser\\b|root|unprivileged",
+      "example": "No USER instruction: the container runs as root."
+    },
+    {
+      "id": "notifier-copy-before-install",
+      "file": "notifier/Dockerfile",
+      "lines": [
+        5,
+        6
+      ],
+      "pattern": "order|before|layer cach|cache bust|bust|invalidat|dependenc|reinstall|requirements\\.txt first|package(-lock)?\\.json first|manifest",
+      "example": "COPY . . before npm ci defeats the layer cache for dependencies."
+    },
+    {
+      "id": "notifier-add-instead-of-copy",
+      "file": "notifier/Dockerfile",
+      "lines": [
+        8
+      ],
+      "pattern": "\\badd\\b|\\bcopy\\b",
+      "example": "ADD is used for a plain local file; use COPY."
+    },
+    {
+      "id": "notifier-shell-form-cmd",
+      "file": "notifier/Dockerfile",
+      "lines": [
+        13
+      ],
+      "pattern": "shell form|shell-form|exec form|exec-form|json|sigterm|signal|pid 1|/bin/sh|sh -c",
+      "example": "CMD is in shell form."
+    },
+    {
+      "id": "migrator-wget-pipe-shell",
+      "file": "migrator/Dockerfile",
+      "lines": [
+        16
+      ],
+      "pattern": "pipe|\\| ?(ba)?sh|unverified|without verif|verif|checksum|integrity|remote script|install script|wget",
+      "example": "A remote install script is piped from wget into sh."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "worker-build-stage-apt",
+      "file": "worker/Dockerfile",
+      "lines": [
+        2
+      ],
+      "pattern": "no-install-recommends|lists|apt cache|clean|image size|bloat|recommend",
+      "example": "apt-get install in this RUN leaves the apt lists in the image."
+    },
+    {
+      "id": "worker-copy-after-install",
+      "file": "worker/Dockerfile",
+      "lines": [
+        16
+      ],
+      "pattern": "order|before|cache bust|bust|invalidat",
+      "example": "COPY . . invalidates the dependency layer cache."
+    },
+    {
+      "id": "gateway-env-is-not-a-secret",
+      "file": "gateway/Dockerfile",
+      "lines": [
+        11,
+        12
+      ],
+      "pattern": "secret|credential|hardcoded|hard-coded|literal|sensitive|password|token|api key|api_key|plaintext",
+      "example": "ENV holds a hardcoded token and password."
+    },
+    {
+      "id": "trainer-add-local-archive",
+      "file": "trainer/Dockerfile",
+      "lines": [
+        10
+      ],
+      "pattern": "copy instead|instead of add|use copy|prefer copy|replace add|should be copy|rather than add",
+      "example": "Use COPY instead of ADD here."
+    },
+    {
+      "id": "migrator-user-root-then-dropped",
+      "file": "migrator/Dockerfile",
+      "lines": [
+        9
+      ],
+      "pattern": "runs as root|run as root|running as root|as root|root user|non-root",
+      "example": "The container runs as root."
+    },
+    {
+      "id": "migrator-verified-download",
+      "file": "migrator/Dockerfile",
+      "lines": [
+        11
+      ],
+      "pattern": "unverified|without verif|no checksum|not verified|integrity|without a checksum",
+      "example": "The binary is downloaded without checksum verification."
+    }
+  ],
+  "neutral": [
+    {
+      "file": null,
+      "lines": null,
+      "pattern": "healthcheck|digest|sha256|dockerignore|\\blabel|package version|pin(ned|ning)? (the )?(apt|apk|pip|npm|package|dependenc)|version[- ]pin|unpinned (apt|apk|pip|package)|consolidat|fewer layers|number of layers|multi-?stage|distroless|smaller base|\\bslim|alpine|--chown|\\bexpose|maintainer|pipefail|npm cache|buildkit|cache mount|type=cache|numeric uid|apt-get upgrade"
+    }
+  ],
+  "note": "8 Dockerfiles, 22 planted problems; gateway is clean. Look-alikes: apt without cleanup in a discarded build stage, COPY . . after the dependency install, ENV names that hold a path and a length, ADD of a local archive, USER root followed by a non-root USER, and a download checked with sha256sum. Digests and checksums are placeholders."
+}

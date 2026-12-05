@@ -5,7 +5,7 @@ description: Score a retrieval run against graded labels with recall, hit rate, 
 
 # RAG retrieval evaluation
 
-Pays off when someone says a retrieval change "looks better". It needs relevance labels per query (`qrels`) and one or two ranked runs over the same chunk ids.
+Pays off when someone says a retrieval change "looks better". It needs relevance labels per query (`qrels`) and one or two ranked runs over the same chunk ids. `--qrels` takes JSON, BEIR TSV or TREC text.
 
 ## Workflow
 

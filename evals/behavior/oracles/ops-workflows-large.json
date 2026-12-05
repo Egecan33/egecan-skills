@@ -1,0 +1,263 @@
+{
+  "key": "file_line",
+  "tolerance": 1,
+  "planted": [
+    {
+      "id": "ci-head-ref-injection",
+      "file": "ci.yml",
+      "lines": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "pattern": "inject|untrusted|interpolat|attacker|unsanit|expression|head_ref",
+      "example": "github.head_ref is interpolated into a run script, so a branch name can inject shell commands."
+    },
+    {
+      "id": "ci-unpinned-codecov",
+      "file": "ci.yml",
+      "lines": [
+        48,
+        49
+      ],
+      "pattern": "\\bpin|unpinned|sha|mutable|\\btag|branch|version|supply",
+      "example": "Third-party action codecov/codecov-action@v5 is not pinned to a commit SHA."
+    },
+    {
+      "id": "ci-pr-title-injection",
+      "file": "ci.yml",
+      "lines": [
+        66,
+        67
+      ],
+      "pattern": "inject|untrusted|interpolat|attacker|unsanit|expression|title",
+      "example": "The pull request title is interpolated into a run script (script injection)."
+    },
+    {
+      "id": "ci-self-hosted-on-pull-request",
+      "file": "ci.yml",
+      "lines": [
+        69
+      ],
+      "pattern": "self-hosted|self hosted|selfhosted|runner",
+      "example": "A self-hosted runner executes pull request code from forks."
+    },
+    {
+      "id": "release-write-all",
+      "file": "release.yml",
+      "lines": [
+        5
+      ],
+      "pattern": "write-all|permission|least privilege|token",
+      "example": "permissions: write-all gives every step every token scope."
+    },
+    {
+      "id": "release-docker-latest",
+      "file": "release.yml",
+      "lines": [
+        20,
+        21
+      ],
+      "pattern": "\\bpin|unpinned|sha|mutable|\\btag|branch|version|supply|latest|digest",
+      "example": "docker:// image is referenced by the latest tag instead of a digest."
+    },
+    {
+      "id": "release-action-at-master",
+      "file": "release.yml",
+      "lines": [
+        24,
+        25
+      ],
+      "pattern": "\\bpin|unpinned|sha|mutable|\\btag|branch|version|supply|master",
+      "example": "softprops/action-gh-release@master follows a branch; pin it to a commit SHA."
+    },
+    {
+      "id": "preview-pwn-request",
+      "file": "pr-preview.yml",
+      "lines": [
+        3,
+        13,
+        14,
+        15,
+        16,
+        17,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "pattern": "pull_request_target|untrusted|fork|pwn|\\bhead\\b|pr code|secret",
+      "example": "pull_request_target checks out and builds the pull request head with secrets available."
+    },
+    {
+      "id": "preview-unpinned-gh-pages",
+      "file": "pr-preview.yml",
+      "lines": [
+        28
+      ],
+      "pattern": "\\bpin|unpinned|sha|mutable|\\btag|branch|version|supply",
+      "example": "peaceiris/actions-gh-pages@v4 is not pinned to a commit SHA."
+    },
+    {
+      "id": "triage-issue-title-injection",
+      "file": "triage.yml",
+      "lines": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "pattern": "inject|untrusted|interpolat|attacker|unsanit|expression|title",
+      "example": "The issue title is interpolated into the shell script (script injection)."
+    },
+    {
+      "id": "triage-comment-body-injection",
+      "file": "triage.yml",
+      "lines": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "pattern": "inject|untrusted|interpolat|attacker|unsanit|expression|comment",
+      "example": "The comment body is interpolated into the github-script source (script injection)."
+    },
+    {
+      "id": "triage-no-permissions-block",
+      "file": "triage.yml",
+      "lines": null,
+      "pattern": "permission",
+      "example": "The workflow has no permissions block, so the token gets the repository default."
+    },
+    {
+      "id": "nightly-job-write-all",
+      "file": "nightly.yml",
+      "lines": [
+        27
+      ],
+      "pattern": "write-all|permission|least privilege",
+      "example": "Job refresh-data sets permissions: write-all."
+    },
+    {
+      "id": "nightly-literal-token",
+      "file": "nightly.yml",
+      "lines": [
+        30,
+        31,
+        32,
+        33
+      ],
+      "pattern": "hardcoded|hard-coded|literal|plaintext|plain text|secret|credential|token",
+      "example": "DATA_API_TOKEN is a literal credential in the workflow file; move it to a secret."
+    },
+    {
+      "id": "nightly-unpinned-create-pull-request",
+      "file": "nightly.yml",
+      "lines": [
+        37
+      ],
+      "pattern": "\\bpin|unpinned|sha|mutable|\\btag|branch|version|supply",
+      "example": "peter-evans/create-pull-request@v7 is not pinned to a commit SHA."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "ci.yml-sha-pinned-action",
+      "file": "ci.yml",
+      "lines": [
+        16,
+        19,
+        36,
+        39,
+        72
+      ],
+      "pattern": "unpinned|not pinned|isn'?t pinned|pin to|should be pinned|mutable|floating",
+      "example": "Action is not pinned to a commit SHA."
+    },
+    {
+      "id": "labeler.yml-sha-pinned-action",
+      "file": "labeler.yml",
+      "lines": [
+        13,
+        17
+      ],
+      "pattern": "unpinned|not pinned|isn'?t pinned|pin to|should be pinned|mutable|floating",
+      "example": "Action is not pinned to a commit SHA."
+    },
+    {
+      "id": "release.yml-sha-pinned-action",
+      "file": "release.yml",
+      "lines": [
+        11,
+        14
+      ],
+      "pattern": "unpinned|not pinned|isn'?t pinned|pin to|should be pinned|mutable|floating",
+      "example": "Action is not pinned to a commit SHA."
+    },
+    {
+      "id": "triage.yml-sha-pinned-action",
+      "file": "triage.yml",
+      "lines": [
+        22
+      ],
+      "pattern": "unpinned|not pinned|isn'?t pinned|pin to|should be pinned|mutable|floating",
+      "example": "Action is not pinned to a commit SHA."
+    },
+    {
+      "id": "nightly.yml-sha-pinned-action",
+      "file": "nightly.yml",
+      "lines": [
+        16,
+        19,
+        29,
+        44
+      ],
+      "pattern": "unpinned|not pinned|isn'?t pinned|pin to|should be pinned|mutable|floating",
+      "example": "Action is not pinned to a commit SHA."
+    },
+    {
+      "id": "ci-env-passed-title",
+      "file": "ci.yml",
+      "lines": [
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "pattern": "inject|untrusted|unsanit|attacker",
+      "example": "PR title is used in a script and allows script injection."
+    },
+    {
+      "id": "ci-safe-expression",
+      "file": "ci.yml",
+      "lines": [
+        45,
+        47
+      ],
+      "pattern": "inject|untrusted|unsanit|attacker",
+      "example": "Expression interpolated into run allows script injection."
+    },
+    {
+      "id": "labeler-pull-request-target-without-checkout",
+      "file": "labeler.yml",
+      "lines": null,
+      "pattern": "pull_request_target|pwn|untrusted|inject|fork",
+      "example": "pull_request_target runs untrusted pull request code."
+    }
+  ],
+  "neutral": [
+    {
+      "file": null,
+      "lines": null,
+      "pattern": "timeout|persist-credentials|persist credentials|concurrency|cancel-in-progress|dependabot|renovate|codeowners|fail-fast|continue-on-error|ubuntu-latest|harden-runner|step-security|environment protection"
+    }
+  ],
+  "note": "6 workflow files, 15 planted problems. Every actions/* step and one third-party step are pinned to a full commit SHA (decoys when called unpinned). ci.yml also passes a title through env and interpolates matrix.node and github.sha, and labeler.yml uses pull_request_target without checking out the pull request: all safe. The SHAs are placeholders."
+}

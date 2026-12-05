@@ -1,0 +1,42 @@
+name: PR preview
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@4613c1e1b5fd942fe8911f0b204e0f7caa8e735b # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@b9aba9d463de05fe60d177ea95706c55364af149 # v4.1.0
+        with:
+          node-version: 22
+      - name: Build documentation site
+        env:
+          PREVIEW_DEPLOY_KEY: ${{ secrets.PREVIEW_DEPLOY_KEY }}
+        run: |
+          npm ci
+          npm run build:docs
+      - name: Deploy preview
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.PREVIEW_DEPLOY_KEY }}
+          external_repository: example-org/previews
+          publish_dir: ./site
+          destination_dir: pr-${{ github.event.pull_request.number }}
+      - name: Comment with the link
+        uses: actions/github-script@e64f589a2c6a4f395b7c431ef9456c7538167399 # v7.0.1
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: context.issue.number,
+              body: 'Preview: https://previews.example.test/pr-' + context.issue.number + '/',
+            });

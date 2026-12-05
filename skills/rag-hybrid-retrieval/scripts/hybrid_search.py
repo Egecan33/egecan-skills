@@ -7,7 +7,8 @@ so the output can be saved and passed to `fuse` or to a retrieval evaluation.
 
 bm25
     Okapi BM25 over a JSONL corpus ({"id", "text"}) for JSONL queries
-    ({"qid", "text"}):
+    ({"qid", "text"}). BEIR files work as they are: "_id" is accepted for
+    either id, and a BEIR "title" is indexed together with the text.
         score(q, d) = sum over distinct query terms t of
             idf(t) * tf(t, d) * (k1 + 1) / (tf(t, d) + k1 * (1 - b + b * |d| / avgdl))
         idf(t) = ln(1 + (N - n_t + 0.5) / (n_t + 0.5))
@@ -27,8 +28,9 @@ What it does not do
 - The tokenizer is deliberately plain: lower-cased letter and digit runs, with
   compounds joined by - _ or . kept whole and also split into parts. There is
   no stemming, stop-word list or language analysis.
-- It builds the index in memory on every call. It is a reference
-  implementation for small experiments, not a search engine.
+- It builds an in-memory inverted index on every call. It is a reference
+  implementation for experiments on thousands of documents, not a search
+  engine.
 - It does not embed anything and does not produce a dense run.
 - It does not judge quality. Score the runs with a retrieval evaluation.
 
@@ -87,6 +89,11 @@ def load_jsonl(path: str, id_field: str) -> list[dict]:
         if not isinstance(record, dict):
             raise InputError(f"{os.path.basename(path)} line {number}: expected a JSON object")
         key, text = record.get(id_field), record.get("text")
+        if key is None and "_id" in record:
+            # BEIR layout: {"_id", "title", "text"}. The title is part of the document there.
+            key, title = record["_id"], record.get("title")
+            if isinstance(title, str) and title.strip() and isinstance(text, str):
+                text = f"{title} {text}"
         if not isinstance(key, str) or not key or not isinstance(text, str):
             raise InputError(f"{os.path.basename(path)} line {number}: needs string '{id_field}' and 'text'")
         if key in seen:
@@ -108,6 +115,7 @@ class BM25Index:
         self.term_freqs: list[dict[str, int]] = []
         self.lengths: list[int] = []
         self.doc_freq: dict[str, int] = {}
+        self.postings: dict[str, list[tuple[int, int]]] = {}
         for _, text in documents:
             counts: dict[str, int] = {}
             tokens = tokenize(text)
@@ -115,10 +123,15 @@ class BM25Index:
                 counts[token] = counts.get(token, 0) + 1
             self.term_freqs.append(counts)
             self.lengths.append(len(tokens))
-            for token in counts:
+            for token, count in counts.items():
                 self.doc_freq[token] = self.doc_freq.get(token, 0) + 1
+                self.postings.setdefault(token, []).append((len(self.lengths) - 1, count))
         self.size = len(documents)
         self.avg_len = sum(self.lengths) / self.size if self.size else 0.0
+        self.norms = [self.norm(length) for length in self.lengths]
+
+    def norm(self, length: int) -> float:
+        return self.k1 * (1.0 - self.b + self.b * (length / self.avg_len if self.avg_len else 0.0))
 
     def idf(self, term: str) -> float:
         n_t = self.doc_freq.get(term, 0)
@@ -126,7 +139,7 @@ class BM25Index:
 
     def score(self, query: str, index: int) -> float:
         counts = self.term_freqs[index]
-        norm = self.k1 * (1.0 - self.b + self.b * (self.lengths[index] / self.avg_len if self.avg_len else 0.0))
+        norm = self.norms[index]
         total = 0.0
         for term in sorted(set(tokenize(query))):
             tf = counts.get(term, 0)
@@ -135,11 +148,19 @@ class BM25Index:
         return total
 
     def search(self, query: str, k: int = 10) -> list[dict]:
-        scored = []
-        for index, doc_id in enumerate(self.doc_ids):
-            value = self.score(query, index)
-            if value > 0.0:
-                scored.append((doc_id, value))
+        # Walk the postings of the query terms instead of scoring every
+        # document: only documents that share a term can score above zero.
+        # Terms are visited in sorted order, as in score(), so both add the
+        # same floats in the same order.
+        totals: dict[int, float] = {}
+        for term in sorted(set(tokenize(query))):
+            postings = self.postings.get(term)
+            if not postings:
+                continue
+            idf, boost, norms = self.idf(term), self.k1 + 1.0, self.norms
+            for index, tf in postings:
+                totals[index] = totals.get(index, 0.0) + idf * tf * boost / (tf + norms[index])
+        scored = [(self.doc_ids[index], value) for index, value in totals.items() if value > 0.0]
         scored.sort(key=lambda item: (-round(item[1], 12), item[0]))
         return [{"id": doc_id, "score": round(value, SCORE_DIGITS)} for doc_id, value in scored[:k]]
 
@@ -159,12 +180,14 @@ def load_run(path: str) -> dict[str, list[str]]:
         if not isinstance(entries, list):
             raise InputError(f"{name}: run[{qid!r}] must be a list")
         ids: list[str] = []
+        seen: set[str] = set()
         for entry in entries:
             doc_id = entry.get("id") if isinstance(entry, dict) else None
             if not isinstance(doc_id, str) or not doc_id:
                 raise InputError(f"{name}: run[{qid!r}] entries need a string 'id'")
-            if doc_id in ids:
+            if doc_id in seen:
                 raise InputError(f"{name}: run[{qid!r}] lists {doc_id!r} twice")
+            seen.add(doc_id)
             ids.append(doc_id)
         ranked[qid] = ids
     return ranked
@@ -241,8 +264,8 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     bm25 = commands.add_parser("bm25", help="rank a JSONL corpus for JSONL queries with Okapi BM25")
-    bm25.add_argument("--corpus", required=True, help='JSONL of {"id", "text"}, or - for stdin')
-    bm25.add_argument("--queries", required=True, help='JSONL of {"qid", "text"}')
+    bm25.add_argument("--corpus", required=True, help='JSONL of {"id", "text"} (or BEIR {"_id", "title", "text"}), or - for stdin')
+    bm25.add_argument("--queries", required=True, help='JSONL of {"qid", "text"} (or BEIR {"_id", "text"})')
     bm25.add_argument("--k", type=int, default=10, help="results per query (default 10)")
     bm25.add_argument("--k1", type=float, default=1.2, help="term-frequency saturation (default 1.2)")
     bm25.add_argument("--b", type=float, default=0.75, help="length normalization, 0 to 1 (default 0.75)")

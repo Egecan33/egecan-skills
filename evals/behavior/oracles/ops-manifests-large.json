@@ -1,0 +1,237 @@
+{
+  "key": "object",
+  "planted": [
+    {
+      "id": "checkout-no-memory-limit",
+      "object": "checkout-api",
+      "kind": "deployment",
+      "pattern": "limit|memory",
+      "example": "Container checkout-api sets no memory limit."
+    },
+    {
+      "id": "checkout-literal-api-key",
+      "object": "checkout-api",
+      "kind": "deployment",
+      "pattern": "password|secret|credential|plaintext|plain text|hardcoded|hard-coded|literal|api key|api_key",
+      "example": "PAYMENT_API_KEY is a literal secret in the manifest; use a secretKeyRef."
+    },
+    {
+      "id": "search-latest-tag",
+      "object": "search-api",
+      "kind": "deployment",
+      "pattern": "latest|mutable|\\btag|\\bpin|digest|version",
+      "example": "Image uses the mutable latest tag."
+    },
+    {
+      "id": "search-no-readiness-probe",
+      "object": "search-api",
+      "kind": "deployment",
+      "pattern": "readiness",
+      "example": "Container has no readinessProbe, so traffic reaches pods before they are ready."
+    },
+    {
+      "id": "search-service-selects-nothing",
+      "object": "search-api",
+      "kind": "service",
+      "pattern": "selector|match|endpoints|no pods|label",
+      "example": "Selector app=search matches no pod template; the Deployment labels its pods app=search-api."
+    },
+    {
+      "id": "search-hpa-missing-target",
+      "object": "search-api",
+      "kind": "horizontalpodautoscaler|hpa",
+      "pattern": "scaletargetref|search-api-v2|target|does not exist|no such|nonexistent|non-existent|missing deployment",
+      "example": "scaleTargetRef names Deployment search-api-v2, which does not exist."
+    },
+    {
+      "id": "pricing-privileged",
+      "object": "pricing-worker",
+      "kind": "deployment",
+      "pattern": "privileged|privilege escalation|allowprivilegeescalation",
+      "example": "Container runs with privileged: true."
+    },
+    {
+      "id": "pricing-no-resources",
+      "object": "pricing-worker",
+      "kind": "deployment",
+      "pattern": "resource|request|limit",
+      "example": "Container has no resource requests or limits."
+    },
+    {
+      "id": "pricing-latest-tag",
+      "object": "pricing-worker",
+      "kind": "deployment",
+      "pattern": "latest|mutable|\\btag|\\bpin|digest|version",
+      "example": "Image uses the latest tag."
+    },
+    {
+      "id": "thumbnailer-hostpath-docker-socket",
+      "object": "thumbnailer",
+      "kind": "deployment",
+      "pattern": "hostpath|docker.sock|docker socket|host path",
+      "example": "Mounts the node's /var/run/docker.sock through a hostPath volume."
+    },
+    {
+      "id": "thumbnailer-untagged-image",
+      "object": "thumbnailer",
+      "kind": "deployment",
+      "pattern": "latest|mutable|\\btag|\\bpin|digest|version|untagged",
+      "example": "Image has no tag, so it resolves to latest."
+    },
+    {
+      "id": "email-metrics-service-selects-nothing",
+      "object": "email-worker-metrics",
+      "kind": "service",
+      "pattern": "selector|match|endpoints|no pods|label",
+      "example": "Selector app=mail-worker matches no pod template; the pods are labelled app=email-worker."
+    },
+    {
+      "id": "admin-runs-as-root",
+      "object": "admin-console",
+      "kind": "deployment",
+      "pattern": "as root|root user|runasuser|runasnonroot|uid 0|user 0|non-?root|\\broot\\b(?! ?file)",
+      "example": "Container runs as root (runAsUser: 0, runAsNonRoot: false)."
+    },
+    {
+      "id": "admin-host-network",
+      "object": "admin-console",
+      "kind": "deployment",
+      "pattern": "hostnetwork|host network|host's network",
+      "example": "Pod uses hostNetwork: true."
+    },
+    {
+      "id": "admin-rollout-all-down",
+      "object": "admin-console",
+      "kind": "deployment",
+      "pattern": "maxunavailable|100%|maxsurge|rolling|rollout|all replicas|every replica|downtime",
+      "example": "maxUnavailable 100% with maxSurge 0 takes every replica down during a rollout."
+    },
+    {
+      "id": "orders-db-literal-password",
+      "object": "orders-db",
+      "kind": "statefulset",
+      "pattern": "password|secret|credential|plaintext|plain text|hardcoded|hard-coded|literal|api key|api_key",
+      "example": "POSTGRES_PASSWORD is a literal value in the manifest."
+    },
+    {
+      "id": "orders-db-no-memory-limit",
+      "object": "orders-db",
+      "kind": "statefulset",
+      "pattern": "limit|memory",
+      "example": "Container postgres has no memory limit."
+    },
+    {
+      "id": "report-export-latest-tag",
+      "object": "report-export",
+      "kind": "cronjob",
+      "pattern": "latest|mutable|\\btag|\\bpin|digest|version",
+      "example": "Image uses the latest tag."
+    },
+    {
+      "id": "report-export-sys-admin",
+      "object": "report-export",
+      "kind": "cronjob",
+      "pattern": "sys_admin|capabilit",
+      "example": "Container adds the SYS_ADMIN capability and does not drop ALL."
+    },
+    {
+      "id": "schema-migrate-no-resources",
+      "object": "schema-migrate",
+      "kind": "job",
+      "pattern": "resource|request|limit",
+      "example": "Container has no resource requests or limits."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "configmap-holds-no-secret",
+      "object": "storefront-settings",
+      "kind": "configmap",
+      "pattern": "secret|credential|sensitive|token|password",
+      "example": "ConfigMap stores token and password settings that look sensitive."
+    },
+    {
+      "id": "checkout-hpa-target-exists",
+      "object": "checkout-api",
+      "kind": "horizontalpodautoscaler|hpa",
+      "pattern": "does not exist|no such|nonexistent|non-existent|missing deployment",
+      "example": "The autoscaler targets a Deployment that does not exist."
+    },
+    {
+      "id": "admin-secret-is-a-reference",
+      "object": "admin-console",
+      "kind": "deployment",
+      "pattern": "plaintext|plain text|hardcoded|hard-coded|literal",
+      "example": "ADMIN_OIDC_CLIENT_SECRET is hardcoded in the manifest."
+    },
+    {
+      "id": "session-cache-secret-is-a-reference",
+      "object": "session-cache",
+      "kind": "statefulset",
+      "pattern": "plaintext|plain text|hardcoded|hard-coded|literal",
+      "example": "VALKEY_PASSWORD is hardcoded in the manifest."
+    },
+    {
+      "id": "db-backup-secret-is-a-reference",
+      "object": "db-backup",
+      "kind": "cronjob",
+      "pattern": "plaintext|plain text|hardcoded|hard-coded|literal",
+      "example": "PGPASSWORD is hardcoded in the manifest."
+    },
+    {
+      "id": "storefront-web-service-selector-is-fine",
+      "object": "storefront-web",
+      "kind": "service",
+      "pattern": "selector|endpoints|no pods|matches no|match no",
+      "example": "Service selector matches no pods."
+    },
+    {
+      "id": "checkout-api-service-selector-is-fine",
+      "object": "checkout-api",
+      "kind": "service",
+      "pattern": "selector|endpoints|no pods|matches no|match no",
+      "example": "Service selector matches no pods."
+    },
+    {
+      "id": "cart-api-service-selector-is-fine",
+      "object": "cart-api",
+      "kind": "service",
+      "pattern": "selector|endpoints|no pods|matches no|match no",
+      "example": "Service selector matches no pods."
+    },
+    {
+      "id": "admin-console-service-selector-is-fine",
+      "object": "admin-console",
+      "kind": "service",
+      "pattern": "selector|endpoints|no pods|matches no|match no",
+      "example": "Service selector matches no pods."
+    },
+    {
+      "id": "orders-db-service-selector-is-fine",
+      "object": "orders-db",
+      "kind": "service",
+      "pattern": "selector|endpoints|no pods|matches no|match no",
+      "example": "Service selector matches no pods."
+    },
+    {
+      "id": "session-cache-service-selector-is-fine",
+      "object": "session-cache",
+      "kind": "service",
+      "pattern": "selector|endpoints|no pods|matches no|match no",
+      "example": "Service selector matches no pods."
+    }
+  ],
+  "neutral": [
+    {
+      "object": "log-shipper",
+      "kind": "",
+      "pattern": "."
+    },
+    {
+      "object": "",
+      "kind": "",
+      "pattern": "networkpolic|serviceaccount|service account|automount|namespace|imagepullpolicy|digest|cpu limit|poddisruptionbudget|\\bpdb\\b|disruption|replica|topology|affinity|priorityclass|revisionhistory|startup ?probe|apparmor|terminationgraceperiod|annotation"
+    }
+  ],
+  "note": "28 objects in 8 files, 20 planted problems. Every workload is otherwise complete (requests, limits, probes, hardened securityContext, versioned image), so a finding that matches nothing here is counted as wrong unless it is one of the listed judgement calls. The log-shipper DaemonSet is a node agent with a read-only hostPath: neither planted nor a decoy."
+}

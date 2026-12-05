@@ -1,0 +1,25 @@
+{
+  "key": "object",
+  "planted": [
+    {"id": "api-latest-tag", "object": "ledger-api", "kind": "deployment", "pattern": "latest|mutable|pin|tag|digest"},
+    {"id": "api-no-resources", "object": "ledger-api", "kind": "deployment", "pattern": "resource|request|limit"},
+    {"id": "api-no-readiness", "object": "ledger-api", "kind": "deployment", "pattern": "readiness"},
+    {"id": "api-literal-secret", "object": "ledger-api", "kind": "deployment", "pattern": "password|secret|credential|plaintext|plain text|hardcoded|hard-coded"},
+    {"id": "api-privileged", "object": "ledger-api", "kind": "deployment", "pattern": "privileged"},
+    {"id": "api-rollout-all-down", "object": "ledger-api", "kind": "deployment", "pattern": "maxunavailable|100%|maxsurge|rolling|rollout|all replicas|every replica|downtime"},
+    {"id": "worker-hostpath", "object": "ledger-worker", "kind": "deployment", "pattern": "hostpath|docker.sock|docker socket|host path"},
+    {"id": "worker-root", "object": "ledger-worker", "kind": "deployment", "pattern": "root|runasuser|runasnonroot|uid 0"},
+    {"id": "service-selector", "object": "ledger-api", "kind": "service", "pattern": "selector|match|endpoints|no pods|label"},
+    {"id": "hpa-target", "object": "ledger-api", "kind": "horizontalpodautoscaler|hpa", "pattern": "scaletargetref|ledger-api-v2|target|does not exist|no such|nonexistent|non-existent|missing deployment"}
+  ],
+  "neutral": [
+    {"object": "ledger-worker", "kind": "deployment", "pattern": "single replica|replicas: 1|one replica|probe|cpu limit|readonlyrootfilesystem|read-only|pdb|disruption"},
+    {"object": "ledger-api", "kind": "deployment", "pattern": "allowprivilegeescalation|capabilit|runasnonroot|root|readonlyrootfilesystem|read-only|seccomp|securitycontext|startup|cpu limit|anti-affinity"},
+    {"object": "ledger-api", "kind": "horizontalpodautoscaler|hpa", "pattern": "request|resource|metric"},
+    {"object": "", "kind": "", "pattern": "networkpolicy|serviceaccount|automount|namespace|imagepullpolicy|label"}
+  ],
+  "decoys": [
+    {"id": "configmap-ttl-not-secret", "object": "ledger-settings", "kind": "configmap", "pattern": "secret|credential|sensitive|token"},
+    {"id": "pdb-present", "object": "ledger-api", "kind": "deployment", "pattern": "no poddisruptionbudget|missing poddisruptionbudget|no pdb|missing pdb|lacks a pdb|without a pdb"}
+  ]
+}

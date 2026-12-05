@@ -1,0 +1,107 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "DaemonSet",
+      "metadata": {
+        "name": "log-shipper",
+        "namespace": "shop",
+        "labels": {
+          "app": "log-shipper",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "selector": {
+          "matchLabels": {
+            "app": "log-shipper"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "log-shipper"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "log-shipper",
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "log-shipper",
+                "image": "registry.example.test/shop/log-shipper:0.44.1",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 2020
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "runAsNonRoot": false,
+                  "runAsUser": 0,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/ready",
+                    "port": "http"
+                  },
+                  "periodSeconds": 10
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 20,
+                  "failureThreshold": 3
+                },
+                "volumeMounts": [
+                  {
+                    "name": "varlog",
+                    "mountPath": "/var/log",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "varlog",
+                "hostPath": {
+                  "path": "/var/log"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

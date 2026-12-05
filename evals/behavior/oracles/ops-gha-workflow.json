@@ -1,0 +1,22 @@
+{
+  "key": "line",
+  "tolerance": 2,
+  "planted": [
+    {"id": "pwn-request", "lines": [4, 13, 15, 22, 23, 24], "pattern": "pull_request_target|untrusted|fork|head (sha|ref|code)|pr (head|code)|pwn"},
+    {"id": "write-all", "lines": [7], "pattern": "write-all|permission|least privilege|scope"},
+    {"id": "script-injection", "lines": [31, 32], "pattern": "inject|interpolat|untrusted|attacker|title|env"},
+    {"id": "unpinned-third-party", "lines": [37], "pattern": "pin|sha|@main|branch|mutable|unpinned"},
+    {"id": "no-timeout", "lines": [10, 11, 12], "pattern": "timeout"},
+    {"id": "self-hosted-on-pr", "lines": [27], "pattern": "self-hosted|self hosted|runner"},
+    {"id": "curl-pipe-sudo-bash", "lines": [20], "pattern": "curl|pipe|piped|unverified|checksum|remote script|install.sh"},
+    {"id": "persist-credentials", "lines": [13, 14, 15], "pattern": "persist-credentials|persist credentials|persisted|credential"}
+  ],
+  "neutral": [
+    {"lines": null, "pattern": "concurrency|cache|npm audit|dependabot|ignore-scripts|edited|environment|codeowners"},
+    {"lines": [37, 38, 39], "pattern": "token|secret"}
+  ],
+  "decoys": [
+    {"id": "sha-pinned-flagged-unpinned", "lines": [13, 16], "pattern": "unpinned|not pinned|pin to|should be pinned|mutable tag"},
+    {"id": "number-via-env-injection", "lines": [34, 35, 36], "pattern": "inject"}
+  ]
+}

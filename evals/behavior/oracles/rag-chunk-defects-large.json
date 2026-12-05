@@ -1,0 +1,304 @@
+{
+ "key": "chunk_id",
+ "planted": [
+  {
+   "id": "exact-duplicate-h012",
+   "chunks": [
+    "h012",
+    "h071"
+   ],
+   "pattern": "duplicate|identical|same text|repeated|copy|similar|verbatim"
+  },
+  {
+   "id": "exact-duplicate-h040",
+   "chunks": [
+    "h040",
+    "h133"
+   ],
+   "pattern": "duplicate|identical|same text|repeated|copy|similar|verbatim"
+  },
+  {
+   "id": "near-duplicate-h025",
+   "chunks": [
+    "h025",
+    "h098"
+   ],
+   "pattern": "duplicate|identical|same text|repeated|copy|similar|verbatim"
+  },
+  {
+   "id": "near-duplicate-h055",
+   "chunks": [
+    "h055",
+    "h120"
+   ],
+   "pattern": "duplicate|identical|same text|repeated|copy|similar|verbatim"
+  },
+  {
+   "id": "near-duplicate-h003",
+   "chunks": [
+    "h003",
+    "h088"
+   ],
+   "pattern": "duplicate|identical|same text|repeated|copy|similar|verbatim"
+  },
+  {
+   "id": "cut-sentence-h018",
+   "chunks": [
+    "h018",
+    "h019"
+   ],
+   "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|lower case|punctuation|boundary|continu|broken|fragment"
+  },
+  {
+   "id": "cut-sentence-h064",
+   "chunks": [
+    "h064",
+    "h065"
+   ],
+   "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|lower case|punctuation|boundary|continu|broken|fragment"
+  },
+  {
+   "id": "cut-sentence-h101",
+   "chunks": [
+    "h101",
+    "h102"
+   ],
+   "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|lower case|punctuation|boundary|continu|broken|fragment"
+  },
+  {
+   "id": "cut-code-fence-h030",
+   "chunks": [
+    "h030",
+    "h031"
+   ],
+   "pattern": "code|fence|```|command|unbalanced|unclosed"
+  },
+  {
+   "id": "cut-code-fence-h110",
+   "chunks": [
+    "h110",
+    "h111"
+   ],
+   "pattern": "code|fence|```|command|unbalanced|unclosed"
+  },
+  {
+   "id": "table-without-header-h077",
+   "chunks": [
+    "h077"
+   ],
+   "pattern": "table|header|rows|column"
+  },
+  {
+   "id": "table-without-header-h129",
+   "chunks": [
+    "h129"
+   ],
+   "pattern": "table|header|rows|column"
+  },
+  {
+   "id": "tiny-h009",
+   "chunks": [
+    "h009"
+   ],
+   "pattern": "tiny|short|small|few words|too little|below|under|fragment|minimum|\\d+ words|only"
+  },
+  {
+   "id": "tiny-h047",
+   "chunks": [
+    "h047"
+   ],
+   "pattern": "tiny|short|small|few words|too little|below|under|fragment|minimum|\\d+ words|only"
+  },
+  {
+   "id": "tiny-h093",
+   "chunks": [
+    "h093"
+   ],
+   "pattern": "tiny|short|small|few words|too little|below|under|fragment|minimum|\\d+ words|only"
+  },
+  {
+   "id": "oversized-h058",
+   "chunks": [
+    "h058"
+   ],
+   "pattern": "oversize|large|long|big|exceed|over|above|maximum|more than|ceiling|limit|\\d+ words|topics|blend|unrelated"
+  },
+  {
+   "id": "oversized-h115",
+   "chunks": [
+    "h115"
+   ],
+   "pattern": "oversize|large|long|big|exceed|over|above|maximum|more than|ceiling|limit|\\d+ words|topics|blend|unrelated"
+  },
+  {
+   "id": "no-context-h083",
+   "chunks": [
+    "h083"
+   ],
+   "pattern": "heading|context|doc_id|document|metadata|position|orphan|ambiguous|refer|pronoun|standalone|self-contained|source"
+  },
+  {
+   "id": "no-context-h137",
+   "chunks": [
+    "h137"
+   ],
+   "pattern": "heading|context|doc_id|document|metadata|position|orphan|ambiguous|refer|pronoun|standalone|self-contained|source"
+  }
+ ],
+ "neutral": [
+  {
+   "chunks": [
+    "h076",
+    "h128"
+   ],
+   "pattern": "table|split|rows|continu"
+  },
+  {
+   "chunks": [
+    "h003",
+    "h009",
+    "h012",
+    "h018",
+    "h019",
+    "h025",
+    "h030",
+    "h031",
+    "h040",
+    "h047",
+    "h055",
+    "h058",
+    "h064",
+    "h065",
+    "h071",
+    "h076",
+    "h077",
+    "h083",
+    "h088",
+    "h093",
+    "h098",
+    "h101",
+    "h102",
+    "h110",
+    "h111",
+    "h115",
+    "h120",
+    "h128",
+    "h129",
+    "h133",
+    "h137"
+   ],
+   "pattern": "overlap|context|heading|short|small|tiny|size|words|punctuation|lowercase|lower-case|fragment|incomplete"
+  }
+ ],
+ "clean": [
+  "h001",
+  "h002",
+  "h004",
+  "h005",
+  "h006",
+  "h007",
+  "h008",
+  "h010",
+  "h011",
+  "h013",
+  "h014",
+  "h015",
+  "h016",
+  "h017",
+  "h020",
+  "h021",
+  "h022",
+  "h023",
+  "h024",
+  "h026",
+  "h027",
+  "h028",
+  "h029",
+  "h032",
+  "h033",
+  "h034",
+  "h035",
+  "h036",
+  "h037",
+  "h038",
+  "h039",
+  "h041",
+  "h042",
+  "h043",
+  "h044",
+  "h045",
+  "h046",
+  "h048",
+  "h049",
+  "h050",
+  "h051",
+  "h052",
+  "h053",
+  "h054",
+  "h056",
+  "h057",
+  "h059",
+  "h060",
+  "h061",
+  "h062",
+  "h063",
+  "h066",
+  "h067",
+  "h068",
+  "h069",
+  "h070",
+  "h072",
+  "h073",
+  "h074",
+  "h075",
+  "h078",
+  "h079",
+  "h080",
+  "h081",
+  "h082",
+  "h084",
+  "h085",
+  "h086",
+  "h087",
+  "h089",
+  "h090",
+  "h091",
+  "h092",
+  "h094",
+  "h095",
+  "h096",
+  "h097",
+  "h099",
+  "h100",
+  "h103",
+  "h104",
+  "h105",
+  "h106",
+  "h107",
+  "h108",
+  "h109",
+  "h112",
+  "h113",
+  "h114",
+  "h116",
+  "h117",
+  "h118",
+  "h119",
+  "h121",
+  "h122",
+  "h123",
+  "h124",
+  "h125",
+  "h126",
+  "h127",
+  "h130",
+  "h131",
+  "h132",
+  "h134",
+  "h135",
+  "h136",
+  "h138",
+  "h139",
+  "h140"
+ ]
+}

@@ -1,0 +1,825 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Namespace",
+   "metadata": {
+    "name": "triage-lab"
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "bad-image",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-002",
+     "realworld-eval/why": "image tag that does not exist"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "bad-image"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "bad-image"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-002"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "registry.k8s.io/pause:0.0.0-does-not-exist",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "oom-killed",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-003:OOMKilled",
+     "realworld-eval/why": "allocates until the memory limit kills it"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "oom-killed"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "oom-killed"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-003:OOMKilled"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "24Mi"
+         }
+        },
+        "command": [
+         "sh",
+         "-c",
+         "tail /dev/zero"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "crash-loop",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-003:exit 3",
+     "realworld-eval/why": "exits 3 right after start"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "crash-loop"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "crash-loop"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-003:exit 3"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "sh",
+         "-c",
+         "echo starting; exit 3"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "bad-command",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-003",
+     "realworld-eval/why": "command missing from the image"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "bad-command"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "bad-command"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-003"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "/no/such/binary"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "not-ready",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-006",
+     "realworld-eval/why": "readiness probe always fails"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "not-ready"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "not-ready"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-006"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "sleep",
+         "3600"
+        ],
+        "readinessProbe": {
+         "exec": {
+          "command": [
+           "false"
+          ]
+         },
+         "periodSeconds": 3,
+         "failureThreshold": 1
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "unschedulable-request",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-001",
+     "realworld-eval/why": "requests no node can satisfy"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "unschedulable-request"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "unschedulable-request"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-001"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "500",
+          "memory": "4000Gi"
+         },
+         "limits": {
+          "memory": "4000Gi"
+         }
+        },
+        "command": [
+         "sleep",
+         "3600"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "unschedulable-selector",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-001",
+     "realworld-eval/why": "nodeSelector matches no node"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "unschedulable-selector"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "unschedulable-selector"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-001"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "sleep",
+         "3600"
+        ]
+       }
+      ],
+      "nodeSelector": {
+       "realworld-eval/no-such-label": "true"
+      }
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "missing-configmap-env",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-004",
+     "realworld-eval/why": "env from a ConfigMap that does not exist"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "missing-configmap-env"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "missing-configmap-env"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-004"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "sleep",
+         "3600"
+        ],
+        "env": [
+         {
+          "name": "MODE",
+          "valueFrom": {
+           "configMapKeyRef": {
+            "name": "absent-config",
+            "key": "mode"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "missing-secret-env",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-004",
+     "realworld-eval/why": "envFrom a Secret that does not exist"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "missing-secret-env"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "missing-secret-env"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-004"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "sleep",
+         "3600"
+        ],
+        "envFrom": [
+         {
+          "secretRef": {
+           "name": "absent-secret"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "missing-configmap-volume",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-004",
+     "realworld-eval/why": "volume from a ConfigMap that does not exist"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "missing-configmap-volume"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "missing-configmap-volume"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-004"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "sleep",
+         "3600"
+        ],
+        "volumeMounts": [
+         {
+          "name": "cfg",
+          "mountPath": "/etc/cfg"
+         }
+        ]
+       }
+      ],
+      "volumes": [
+       {
+        "name": "cfg",
+        "configMap": {
+         "name": "absent-volume-config"
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "init-fails",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-005",
+     "realworld-eval/why": "init container exits 1"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "init-fails"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "init-fails"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-005"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "sleep",
+         "3600"
+        ]
+       }
+      ],
+      "initContainers": [
+       {
+        "name": "setup",
+        "image": "busybox:1.36",
+        "command": [
+         "sh",
+         "-c",
+         "echo init failed; exit 1"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "liveness-fails",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "OPS-POD-007",
+     "realworld-eval/why": "liveness probe always fails"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "liveness-fails"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "liveness-fails"
+      },
+      "annotations": {
+       "realworld-eval/expect": "OPS-POD-007"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "busybox:1.36",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "command": [
+         "sleep",
+         "3600"
+        ],
+        "livenessProbe": {
+         "exec": {
+          "command": [
+           "false"
+          ]
+         },
+         "initialDelaySeconds": 2,
+         "periodSeconds": 3,
+         "failureThreshold": 1
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "healthy",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "none",
+     "realworld-eval/why": "control: nothing wrong"
+    }
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "healthy"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "healthy"
+      },
+      "annotations": {
+       "realworld-eval/expect": "none"
+      }
+     },
+     "spec": {
+      "terminationGracePeriodSeconds": 1,
+      "containers": [
+       {
+        "name": "app",
+        "image": "registry.k8s.io/pause:3.9",
+        "resources": {
+         "requests": {
+          "cpu": "10m",
+          "memory": "16Mi"
+         },
+         "limits": {
+          "memory": "64Mi"
+         }
+        },
+        "readinessProbe": {
+         "exec": {
+          "command": [
+           "/pause",
+           "-v"
+          ]
+         },
+         "periodSeconds": 5
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Service",
+   "metadata": {
+    "name": "healthy",
+    "namespace": "triage-lab"
+   },
+   "spec": {
+    "selector": {
+     "app": "healthy"
+    },
+    "ports": [
+     {
+      "port": 80,
+      "targetPort": 8080
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Service",
+   "metadata": {
+    "name": "orphan",
+    "namespace": "triage-lab"
+   },
+   "spec": {
+    "selector": {
+     "app": "nobody"
+    },
+    "ports": [
+     {
+      "port": 80
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "batch/v1",
+   "kind": "Job",
+   "metadata": {
+    "name": "finished-job",
+    "namespace": "triage-lab",
+    "annotations": {
+     "realworld-eval/expect": "none"
+    }
+   },
+   "spec": {
+    "template": {
+     "metadata": {
+      "annotations": {
+       "realworld-eval/expect": "none"
+      }
+     },
+     "spec": {
+      "restartPolicy": "Never",
+      "containers": [
+       {
+        "name": "once",
+        "image": "busybox:1.36",
+        "command": [
+         "true"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "key": "line",
+  "tolerance": 1,
+  "planted": [
+    {"id": "latest-base", "lines": [9], "pattern": "latest|unpinned|not pinned|pin |tag|digest|mutable"},
+    {"id": "secret-arg", "lines": [10], "pattern": "secret|token|credential|leak|history|baked"},
+    {"id": "apt-update-alone", "lines": [13, 14], "pattern": "stale|separate|own (run|layer)|same (run|layer)|combine|single run|cache"},
+    {"id": "apt-bloat", "lines": [13, 14], "pattern": "no-install-recommends|/var/lib/apt|apt lists|package lists|clean|lists"},
+    {"id": "remote-add", "lines": [15], "pattern": "checksum|verif|integrity|remote|url|unverified|sha256|hash"},
+    {"id": "curl-pipe-shell", "lines": [16], "pattern": "pipe|piped|\\| ?bash|verif|unverified|checksum|integrity|remote script"},
+    {"id": "chmod-777", "lines": [19], "pattern": "777|world-writable|world writable|permission|writable"},
+    {"id": "shell-form-cmd", "lines": [21], "pattern": "shell form|shell-form|exec form|exec-form|json array|sigterm|signal|pid 1|/bin/sh"},
+    {"id": "runs-as-root", "lines": null, "pattern": "root|non-root|nonroot|\\buser\\b"}
+  ],
+  "neutral": [
+    {"lines": null, "pattern": "healthcheck"},
+    {"lines": [2, 9], "pattern": "digest|slim|alpine|distroless|smaller"},
+    {"lines": null, "pattern": "dockerignore|node_modules|npm ci|production dep|omit=dev|dependenc"},
+    {"lines": [16], "pattern": "curl"},
+    {"lines": null, "pattern": "tini|init process|label|multi-stage"}
+  ],
+  "decoys": [
+    {"id": "build-stage-copy-order", "lines": [6], "pattern": "cache|order|before|invalidat"},
+    {"id": "build-stage-tagged-base", "lines": [2], "pattern": "latest|untagged|no tag"},
+    {"id": "node-env-secret", "lines": [11], "pattern": "secret|credential|sensitive"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "question": "What are the rules for returning a Lumen e-bike battery, and how long does a refund take?",
+  "chunks": [
+    {"id": "r1", "text": "Returns. A Lumen battery can be returned within 30 days of delivery. The battery must be in its original packaging and must not have been charged more than five times."},
+    {"id": "r2", "text": "Refunds. Once the returned battery passes inspection, the refund is issued to the original payment method within 7 working days. Shipping fees are not refunded."},
+    {"id": "r3", "text": "Exclusions. Batteries with water damage, a broken seal or a swollen casing are not eligible for return and are sent back to the customer at the customer's expense."},
+    {"id": "r4", "text": "Shipping a return. Lithium batteries must travel by ground. Use the prepaid label from the returns portal; drop-off is possible at any partner parcel shop."},
+    {"id": "r5", "text": "Exchanges. A battery can be exchanged for a different capacity once. The price difference is charged or refunded when the replacement ships."}
+  ]
+}

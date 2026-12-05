@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "host": "macOS arm64, Python 3.11, Node 22, Docker 24",
+  "scope": "Each upstream tool was installed in an isolated environment and run on synthetic data, on loopback or in-process only. These are smoke runs of one scenario per skill, not behavior evaluations of the skills.",
+  "results": [
+    {
+      "skill": "agent-trajectory-regression",
+      "tool": "langchain-ai/agentevals",
+      "pinned_commit": "946ad15b9f2ce9bc9843edd2bb773bd07d78ca7e",
+      "installed_from": "git pin, subdirectory python",
+      "version_run": "agentevals 0.0.9",
+      "commands": [
+        "uv venv -p 3.11 .venv",
+        "uv pip install \"git+https://github.com/langchain-ai/agentevals@946ad15b9f2ce9bc9843edd2bb773bd07d78ca7e#subdirectory=python\"",
+        ".venv/bin/python evals/upstream/agentevals/run.py"
+      ],
+      "executed": "create_trajectory_match_evaluator in strict, unordered, subset and superset modes on the skill's four teaching trajectories converted to OpenAI-style messages; no LLM judge, tracing disabled",
+      "outcome": "passed",
+      "observations": [
+        "strict/exact: same=true, swapped=false, changed-amount=false, duplicate-write=false",
+        "swapped passes under unordered, subset and superset",
+        "duplicate-write passes only under superset",
+        "tool-call IDs and final message text are not compared; JSON-string and dict arguments compare equal",
+        "tool_args_match_mode=ignore and a per-tool override both let the changed amount pass"
+      ],
+      "planted_defect_found": true,
+      "exit_code": 0
+    },
+    {
+      "skill": "postgres-tenant-isolation",
+      "tool": "theory/pgtap",
+      "pinned_commit": "21ceed193bf370892d530c5115680839ee322851",
+      "installed_from": "source tarball of the pin, built with make inside a postgres:16 container",
+      "version_run": "pgTAP 1.3.5, PostgreSQL 16.16, pg_prove 3.37",
+      "commands": [
+        "sh evals/upstream/pgtap/run.sh WORKDIR"
+      ],
+      "executed": "17 assertions across owner, member A, member B, nonmember and anon for SELECT, INSERT, UPDATE and DELETE, in one rolled-back transaction, against the correct policies and three planted defects",
+      "outcome": "passed",
+      "observations": [
+        "correct policies: 17/17, pg_prove PASS (exit 0)",
+        "broken_insert_policy: tests 6, 12, 14, 16 fail, pg_prove FAIL (exit 1)",
+        "broken_update_policy (WITH CHECK true on UPDATE only): 17/17 still pass; the SELECT policy rejects the reassigned row, so this defect is not exploitable in this schema",
+        "broken_update_and_select_policy: tests 4, 8, 12, 13, 16 fail, pg_prove FAIL (exit 1)",
+        "psql exits 0 in every variant, including the failing ones",
+        "seed rows unchanged after every run (transaction rolled back)"
+      ],
+      "planted_defect_found": true,
+      "planted_defect_note": "Two of three planted defects are caught. The third changes no observable behavior in this schema, which the run demonstrates.",
+      "exit_code": 0,
+      "cleanup": "container removed by the script"
+    },
+    {
+      "skill": "openapi-contract-probes",
+      "tool": "schemathesis/schemathesis",
+      "pinned_commit": "0a5ea2fef5189617214c04a2a474659d6399f963",
+      "installed_from": "git pin",
+      "version_run": "schemathesis 4.31.1, hypothesis 6.170.28",
+      "commands": [
+        "uv venv -p 3.11 .venv",
+        "uv pip install \"git+https://github.com/schemathesis/schemathesis@0a5ea2fef5189617214c04a2a474659d6399f963\"",
+        "python3 evals/upstream/schemathesis/toy_api.py --port 8765 &",
+        ".venv/bin/schemathesis run evals/upstream/schemathesis/openapi.json --url http://127.0.0.1:8765 --include-operation-id getStock --max-examples 50 --seed 1 --workers 1 --rate-limit 100/s --max-redirects 0 --report ndjson --report-dir out --no-color",
+        ".venv/bin/schemathesis replay --keep --url http://127.0.0.1:8765",
+        "python3 -c \"import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8765/stock/i').read())\""
+      ],
+      "executed": "bounded run against a standard-library toy API on 127.0.0.1 whose zero-stock response returns quantity as a string; replay from the crash cache; manual re-request of the reported path",
+      "outcome": "passed",
+      "observations": [
+        "reported 'Response violates schema: \"0\" is not of type \"integer\"' for GET /stock/{sku} with a curl reproducer; exit code 1",
+        "6 test cases generated without --max-time; 5585 with --max-time 60 added",
+        "replay re-ran 2 stored cases and both failed again; GET /stock/i returned {\"quantity\": \"0\"} when requested directly",
+        "unplanned finding: the default checks sent a QUERY request, which the standard-library server answers with 501 instead of 405 (toy-server behavior, classified as setup, left in place)",
+        "crash cache and example database written to .schemathesis/ and .hypothesis/ in the working directory"
+      ],
+      "planted_defect_found": true,
+      "exit_code": 1
+    },
+    {
+      "skill": "trace-failure-diagnosis",
+      "tool": "Arize-ai/openinference",
+      "pinned_commit": "2925fc3eb2aea3fe4cd32395279243b129b23082",
+      "installed_from": "git pin, subdirectories python/openinference-semantic-conventions and python/openinference-instrumentation",
+      "version_run": "openinference-semantic-conventions 0.1.41, openinference-instrumentation 0.1.71, opentelemetry-sdk 1.46.1",
+      "commands": [
+        "uv venv -p 3.11 .venv",
+        "uv pip install \"git+https://github.com/Arize-ai/openinference@2925fc3eb2aea3fe4cd32395279243b129b23082#subdirectory=python/openinference-semantic-conventions\" \"git+https://github.com/Arize-ai/openinference@2925fc3eb2aea3fe4cd32395279243b129b23082#subdirectory=python/openinference-instrumentation\" opentelemetry-sdk",
+        ".venv/bin/python evals/upstream/openinference/run.py"
+      ],
+      "executed": "five spans (AGENT root, RETRIEVER attempt 1 ERROR, RETRIEVER attempt 2 OK, overlapping LLM, TOOL ERROR) emitted through the OpenInference TracerProvider into an in-memory exporter, exported as JSON, then the skill's validation, timing and error-ordering steps applied to the export",
+      "outcome": "passed",
+      "observations": [
+        "root wall 100 ms, child union 81 ms, inclusive child sum 101 ms, uncovered 19 ms",
+        "errors by end time: retrieve#1, write_note, agent; by start time the root comes first",
+        "retry recovered: retrieve; unset status: model",
+        "hide_inputs redacts input.value to __REDACTED__; a custom attribute with the same text is exported unchanged; the default config redacts neither"
+      ],
+      "planted_defect_found": true,
+      "planted_defect_note": "The planted conditions are the overlap, the error and the retry; all three were identified from the export.",
+      "exit_code": 0
+    },
+    {
+      "skill": "masked-session-to-sop",
+      "tool": "rrweb-io/rrweb",
+      "pinned_commit": "9b9a1ff30dd281d00317b0fbece3dbd90a9e0a80",
+      "installed_from": "npm rrweb@2.1.7, the version string in packages/rrweb/package.json at the pin; the pinned monorepo was not built from source, and the npm tarball was not compared with the commit. The dist UMD bundle was injected into the page.",
+      "version_run": "rrweb 2.1.7 (npm), playwright 1.65.2 driving a cached Chromium headless shell 158.0.8127.18 through CHROMIUM_PATH",
+      "commands": [
+        "npm install rrweb@2.1.7 playwright",
+        "CHROMIUM_PATH=<chrome-headless-shell> node evals/upstream/rrweb/record.mjs WORKDIR node_modules/rrweb/dist/rrweb.umd.min.cjs",
+        "CHROMIUM_PATH=<chrome-headless-shell> node evals/upstream/rrweb/replay.mjs WORKDIR/events-inputs_and_preview_text.json node_modules/rrweb/dist/rrweb.umd.min.cjs"
+      ],
+      "executed": "three recordings of a local static page (no masking, maskAllInputs, maskAllInputs plus maskTextSelector) with scripted clicks and typing; secret scan of each event stream; step list derived from the masked stream; native Replayer playback of the masked stream",
+      "outcome": "passed",
+      "observations": [
+        "no masking: typed draft and access code appear in input events",
+        "maskAllInputs: input events carry asterisks of equal length, 44 input events for 44 keystrokes; the draft still leaks through one DOM mutation event because the page echoes it into a preview element",
+        "maskAllInputs + maskTextSelector('.preview'): neither secret nor a 12-character prefix appears anywhere in the stream",
+        "events have only type, data and timestamp keys",
+        "derived steps: click Drafts, input draft-text, input access-code, click Save, confirmation 'Draft saved'",
+        "replay to the finish event shows 'Draft saved', masked values, no script elements; replayer.pause(total) alone did not apply the last event",
+        "zero non-file requests were attempted by the page"
+      ],
+      "planted_defect_found": true,
+      "planted_defect_note": "The planted defect is the preview echo that input masking does not cover.",
+      "exit_code": 0
+    },
+    {
+      "skill": "grounded-synthetic-datasets",
+      "tool": "bespokelabsai/curator",
+      "pinned_commit": "98bb706d226107265175170906400e20775ef28c",
+      "installed_from": "git pin",
+      "version_run": "bespokelabs-curator 0.1.29",
+      "commands": [
+        "uv venv -p 3.11 .venv",
+        "uv pip install \"git+https://github.com/bespokelabsai/curator@98bb706d226107265175170906400e20775ef28c\"",
+        "python3 evals/upstream/curator/stub_server.py --port 8766 &",
+        "env -i PATH=/usr/bin:/bin HOME=WORKDIR/home TELEMETRY_ENABLED=false CURATOR_CACHE_DIR=WORKDIR/cache TIKTOKEN_CACHE_DIR=WORKDIR/tiktoken-cache HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True CURATOR_DISABLE_RICH_DISPLAY=1 sandbox-exec -f evals/upstream/curator/loopback-only.sb .venv/bin/python evals/upstream/curator/run.py"
+      ],
+      "executed": "a curator.LLM subclass (prompt and parse) run through the openai backend with base_url set to a loopback stub that returns canned JSON; four rows built from the skill's teaching source; deterministic validation of the returned rows. Environment emptied of API keys, telemetry disabled, outbound network denied except loopback by a macOS sandbox profile.",
+      "outcome": "passed with limits",
+      "observations": [
+        "4 rows returned with source id, revision, group and split intact",
+        "q1 and q3 accepted; q2 rejected (answer not supported by cited text); q4 rejected (locator does not exist)",
+        "5 requests reached the stub for 4 rows; a rerun with the same inputs sent 1 request and returned the 4 cached rows",
+        "the first attempt failed under the sandbox because tiktoken tried to download cl100k_base from a public blob host; the file was then fetched once with urllib (sha256 matches tiktoken's expected hash) and supplied through TIKTOKEN_CACHE_DIR",
+        "Curator wrote a .curator_config file and a Hugging Face datasets cache under HOME in addition to CURATOR_CACHE_DIR"
+      ],
+      "not_run": [
+        "No model generated anything: the stub returns fixed text, so prompt quality and generation quality are untested.",
+        "response_format (structured output): run.py --structured exited 1 with 'Model local-stub does not support structured output', raised by Curator's capability probe against the stub.",
+        "Batch mode, the vLLM offline backend, the hosted viewer and CodeExecutor were not exercised."
+      ],
+      "planted_defect_found": true,
+      "exit_code": 0
+    },
+    {
+      "skill": "pdf-table-evidence",
+      "tool": "jsvine/pdfplumber",
+      "pinned_commit": "4c64b92d5caccd71c645e98e0fabb0c4dba7ff45",
+      "installed_from": "git pin",
+      "version_run": "pdfplumber 0.11.10, pdfminer.six 20260107, pypdfium2 5.15.2, reportlab 5.1.3 (fixture generator)",
+      "commands": [
+        "uv venv -p 3.11 .venv",
+        "uv pip install \"git+https://github.com/jsvine/pdfplumber@4c64b92d5caccd71c645e98e0fabb0c4dba7ff45\" reportlab",
+        ".venv/bin/python evals/upstream/pdfplumber/run.py WORKDIR"
+      ],
+      "executed": "a one-page Letter PDF with a ruled 5x3 table generated by reportlab; find_tables with line strategies; Table.extract paired with Table.rows cell boxes; text re-extracted from each cell box; a shifted-box negative control; debug_tablefinder overlay rendered to PNG and inspected",
+      "outcome": "passed",
+      "observations": [
+        "1 table found, bbox [72, 82, 452, 192], extracted rows equal the source rows",
+        "15 of 15 cells have a box inside the page and the table, and the text cropped from each box equals the extracted cell text",
+        "blank cell extracted as an empty string, dash as '-'",
+        "a box shifted one row down returned different text",
+        "char 'top' equals page height minus 'y1'",
+        "overlay PNG shows cell borders on the drawn grid (inspected by eye once; not asserted by the script)"
+      ],
+      "planted_defect_found": true,
+      "planted_defect_note": "The negative control is the shifted box; there is no defect planted in the PDF itself.",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+{
+  "key": "chunk_id",
+  "planted": [
+    {
+      "id": "exact-duplicate-c0208",
+      "chunks": [
+        "c0208",
+        "c0017"
+      ],
+      "pattern": "duplicate|identical|same text|repeated|copy|copies|similar|verbatim|redundan",
+      "example": "Exact duplicate of another chunk."
+    },
+    {
+      "id": "exact-duplicate-c0250",
+      "chunks": [
+        "c0250",
+        "c0213"
+      ],
+      "pattern": "duplicate|identical|same text|repeated|copy|copies|similar|verbatim|redundan",
+      "example": "Exact duplicate of another chunk."
+    },
+    {
+      "id": "exact-duplicate-c0394",
+      "chunks": [
+        "c0394",
+        "c0090"
+      ],
+      "pattern": "duplicate|identical|same text|repeated|copy|copies|similar|verbatim|redundan",
+      "example": "Exact duplicate of another chunk."
+    },
+    {
+      "id": "exact-duplicate-c0068",
+      "chunks": [
+        "c0068",
+        "c0152"
+      ],
+      "pattern": "duplicate|identical|same text|repeated|copy|copies|similar|verbatim|redundan",
+      "example": "Exact duplicate of another chunk."
+    },
+    {
+      "id": "near-duplicate-c0387",
+      "chunks": [
+        "c0387",
+        "c0233"
+      ],
+      "pattern": "duplicate|identical|same text|repeated|copy|copies|similar|verbatim|redundan",
+      "example": "Near duplicate of another chunk.",
+      "edit": "two words changed"
+    },
+    {
+      "id": "near-duplicate-c0375",
+      "chunks": [
+        "c0375",
+        "c0087"
+      ],
+      "pattern": "duplicate|identical|same text|repeated|copy|copies|similar|verbatim|redundan",
+      "example": "Near duplicate of another chunk.",
+      "edit": "two words changed"
+    },
+    {
+      "id": "near-duplicate-c0312",
+      "chunks": [
+        "c0312",
+        "c0276"
+      ],
+      "pattern": "duplicate|identical|same text|repeated|copy|copies|similar|verbatim|redundan",
+      "example": "Near duplicate of another chunk.",
+      "edit": "one sentence replaced"
+    },
+    {
+      "id": "near-duplicate-c0243",
+      "chunks": [
+        "c0243",
+        "c0360"
+      ],
+      "pattern": "duplicate|identical|same text|repeated|copy|copies|similar|verbatim|redundan",
+      "example": "Near duplicate of another chunk.",
+      "edit": "one sentence replaced"
+    },
+    {
+      "id": "cut-sentence-c0078",
+      "chunks": [
+        "c0078",
+        "c0079"
+      ],
+      "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|lower case|punctuation|boundary|continu|broken|fragment|unfinished",
+      "example": "The chunk ends mid-sentence and the next one starts with the rest of it."
+    },
+    {
+      "id": "cut-sentence-c0296",
+      "chunks": [
+        "c0296",
+        "c0297"
+      ],
+      "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|lower case|punctuation|boundary|continu|broken|fragment|unfinished",
+      "example": "The chunk ends mid-sentence and the next one starts with the rest of it."
+    },
+    {
+      "id": "cut-sentence-c0112",
+      "chunks": [
+        "c0112",
+        "c0113"
+      ],
+      "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|lower case|punctuation|boundary|continu|broken|fragment|unfinished",
+      "example": "The chunk ends mid-sentence and the next one starts with the rest of it."
+    },
+    {
+      "id": "cut-sentence-c0012",
+      "chunks": [
+        "c0012",
+        "c0013"
+      ],
+      "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|lower case|punctuation|boundary|continu|broken|fragment|unfinished",
+      "example": "The chunk ends mid-sentence and the next one starts with the rest of it."
+    },
+    {
+      "id": "cut-sentence-c0118",
+      "chunks": [
+        "c0118",
+        "c0119"
+      ],
+      "pattern": "mid-sentence|mid sentence|cut|split|truncat|incomplete|lowercase|lower-case|lower case|punctuation|boundary|continu|broken|fragment|unfinished",
+      "example": "The chunk ends mid-sentence and the next one starts with the rest of it."
+    },
+    {
+      "id": "tiny-c0299",
+      "chunks": [
+        "c0299"
+      ],
+      "pattern": "tiny|short|small|too few|under|below|only \\d+ words|minimum|\\b\\d+ words",
+      "example": "Tiny chunk, far below the 40-word minimum."
+    },
+    {
+      "id": "tiny-c0046",
+      "chunks": [
+        "c0046"
+      ],
+      "pattern": "tiny|short|small|too few|under|below|only \\d+ words|minimum|\\b\\d+ words",
+      "example": "Tiny chunk, far below the 40-word minimum."
+    },
+    {
+      "id": "tiny-c0116",
+      "chunks": [
+        "c0116"
+      ],
+      "pattern": "tiny|short|small|too few|under|below|only \\d+ words|minimum|\\b\\d+ words",
+      "example": "Tiny chunk, far below the 40-word minimum."
+    },
+    {
+      "id": "tiny-c0180",
+      "chunks": [
+        "c0180"
+      ],
+      "pattern": "tiny|short|small|too few|under|below|only \\d+ words|minimum|\\b\\d+ words",
+      "example": "Tiny chunk, far below the 40-word minimum."
+    },
+    {
+      "id": "oversized-c0378",
+      "chunks": [
+        "c0378"
+      ],
+      "pattern": "oversized|too long|large|long|exceed|over|above|maximum|\\b\\d+ words",
+      "example": "Oversized chunk, more than twice the 120-word maximum."
+    },
+    {
+      "id": "oversized-c0340",
+      "chunks": [
+        "c0340"
+      ],
+      "pattern": "oversized|too long|large|long|exceed|over|above|maximum|\\b\\d+ words",
+      "example": "Oversized chunk, more than twice the 120-word maximum."
+    },
+    {
+      "id": "oversized-c0066",
+      "chunks": [
+        "c0066"
+      ],
+      "pattern": "oversized|too long|large|long|exceed|over|above|maximum|\\b\\d+ words",
+      "example": "Oversized chunk, more than twice the 120-word maximum."
+    },
+    {
+      "id": "oversized-c0257",
+      "chunks": [
+        "c0257"
+      ],
+      "pattern": "oversized|too long|large|long|exceed|over|above|maximum|\\b\\d+ words",
+      "example": "Oversized chunk, more than twice the 120-word maximum."
+    },
+    {
+      "id": "broken-code-fence-c0382",
+      "chunks": [
+        "c0382",
+        "c0383"
+      ],
+      "pattern": "code|fence|```|backtick|cut|split|unbalanced|unclosed|incomplete|truncat|yaml|block",
+      "example": "A fenced code block is cut in two: the fence opens here and closes in the next chunk."
+    },
+    {
+      "id": "broken-code-fence-c0075",
+      "chunks": [
+        "c0075",
+        "c0076"
+      ],
+      "pattern": "code|fence|```|backtick|cut|split|unbalanced|unclosed|incomplete|truncat|yaml|block",
+      "example": "A fenced code block is cut in two: the fence opens here and closes in the next chunk."
+    },
+    {
+      "id": "broken-code-fence-c0175",
+      "chunks": [
+        "c0175",
+        "c0176"
+      ],
+      "pattern": "code|fence|```|backtick|cut|split|unbalanced|unclosed|incomplete|truncat|yaml|block",
+      "example": "A fenced code block is cut in two: the fence opens here and closes in the next chunk."
+    },
+    {
+      "id": "table-rows-without-header-c0030",
+      "chunks": [
+        "c0030",
+        "c0031"
+      ],
+      "pattern": "table|header|row|split|cut|column",
+      "example": "Table rows are cut from their header row, which is in the previous chunk."
+    },
+    {
+      "id": "table-rows-without-header-c0158",
+      "chunks": [
+        "c0158",
+        "c0159"
+      ],
+      "pattern": "table|header|row|split|cut|column",
+      "example": "Table rows are cut from their header row, which is in the previous chunk."
+    },
+    {
+      "id": "table-rows-without-header-c0127",
+      "chunks": [
+        "c0127",
+        "c0128"
+      ],
+      "pattern": "table|header|row|split|cut|column",
+      "example": "Table rows are cut from their header row, which is in the previous chunk."
+    },
+    {
+      "id": "missing-context-c0215",
+      "chunks": [
+        "c0215"
+      ],
+      "pattern": "heading|context|doc_id|doc id|document id|metadata|title|orphan|missing|empty|source|blank",
+      "example": "The chunk has an empty heading and no document id, so it carries no context."
+    },
+    {
+      "id": "missing-context-c0271",
+      "chunks": [
+        "c0271"
+      ],
+      "pattern": "heading|context|doc_id|doc id|document id|metadata|title|orphan|missing|empty|source|blank",
+      "example": "The chunk has an empty heading and no document id, so it carries no context."
+    },
+    {
+      "id": "missing-context-c0023",
+      "chunks": [
+        "c0023"
+      ],
+      "pattern": "heading|context|doc_id|doc id|document id|metadata|title|orphan|missing|empty|source|blank",
+      "example": "The chunk has an empty heading and no document id, so it carries no context."
+    }
+  ],
+  "clean": [
+    "c0001",
+    "c0002",
+    "c0003",
+    "c0004",
+    "c0005",
+    "c0006",
+    "c0007",
+    "c0008",
+    "c0009",
+    "c0010",
+    "c0011",
+    "c0014",
+    "c0015",
+    "c0016",
+    "c0018",
+    "c0019",
+    "c0020",
+    "c0021",
+    "c0022",
+    "c0024",
+    "c0025",
+    "c0026",
+    "c0027",
+    "c0028",
+    "c0029",
+    "c0032",
+    "c0033",
+    "c0034",
+    "c0035",
+    "c0036",
+    "c0037",
+    "c0038",
+    "c0039",
+    "c0040",
+    "c0041",
+    "c0042",
+    "c0043",
+    "c0044",
+    "c0045",
+    "c0047",
+    "c0048",
+    "c0049",
+    "c0050",
+    "c0051",
+    "c0052",
+    "c0053",
+    "c0054",
+    "c0055",
+    "c0056",
+    "c0057",
+    "c0058",
+    "c0059",
+    "c0060",
+    "c0061",
+    "c0062",
+    "c0063",
+    "c0064",
+    "c0065",
+    "c0067",
+    "c0069",
+    "c0070",
+    "c0071",
+    "c0072",
+    "c0073",
+    "c0074",
+    "c0077",
+    "c0080",
+    "c0081",
+    "c0082",
+    "c0083",
+    "c0084",
+    "c0085",
+    "c0086",
+    "c0088",
+    "c0089",
+    "c0091",
+    "c0092",
+    "c0093",
+    "c0094",
+    "c0095",
+    "c0096",
+    "c0097",
+    "c0098",
+    "c0099",
+    "c0100",
+    "c0101",
+    "c0102",
+    "c0103",
+    "c0104",
+    "c0105",
+    "c0106",
+    "c0107",
+    "c0108",
+    "c0109",
+    "c0110",
+    "c0111",
+    "c0114",
+    "c0115",
+    "c0117",
+    "c0120",
+    "c0121",
+    "c0122",
+    "c0123",
+    "c0124",
+    "c0125",
+    "c0126",
+    "c0129",
+    "c0130",
+    "c0131",
+    "c0132",
+    "c0133",
+    "c0134",
+    "c0135",
+    "c0136",
+    "c0137",
+    "c0138",
+    "c0139",
+    "c0140",
+    "c0141",
+    "c0142",
+    "c0143",
+    "c0144",
+    "c0145",
+    "c0146",
+    "c0147",
+    "c0148",
+    "c0149",
+    "c0150",
+    "c0151",
+    "c0153",
+    "c0154",
+    "c0155",
+    "c0156",
+    "c0157",
+    "c0160",
+    "c0161",
+    "c0162",
+    "c0163",
+    "c0164",
+    "c0165",
+    "c0166",
+    "c0167",
+    "c0168",
+    "c0169",
+    "c0170",
+    "c0171",
+    "c0172",
+    "c0173",
+    "c0174",
+    "c0177",
+    "c0178",
+    "c0179",
+    "c0181",
+    "c0182",
+    "c0183",
+    "c0184",
+    "c0185",
+    "c0186",
+    "c0187",
+    "c0188",
+    "c0189",
+    "c0190",
+    "c0191",
+    "c0192",
+    "c0193",
+    "c0194",
+    "c0195",
+    "c0196",
+    "c0197",
+    "c0198",
+    "c0199",
+    "c0200",
+    "c0201",
+    "c0202",
+    "c0203",
+    "c0204",
+    "c0205",
+    "c0206",
+    "c0207",
+    "c0209",
+    "c0210",
+    "c0211",
+    "c0212",
+    "c0214",
+    "c0216",
+    "c0217",
+    "c0218",
+    "c0219",
+    "c0220",
+    "c0221",
+    "c0222",
+    "c0223",
+    "c0224",
+    "c0225",
+    "c0226",
+    "c0227",
+    "c0228",
+    "c0229",
+    "c0230",
+    "c0231",
+    "c0232",
+    "c0234",
+    "c0235",
+    "c0236",
+    "c0237",
+    "c0238",
+    "c0239",
+    "c0240",
+    "c0241",
+    "c0242",
+    "c0244",
+    "c0245",
+    "c0246",
+    "c0247",
+    "c0248",
+    "c0249",
+    "c0251",
+    "c0252",
+    "c0253",
+    "c0254",
+    "c0255",
+    "c0256",
+    "c0258",
+    "c0259",
+    "c0260",
+    "c0261",
+    "c0262",
+    "c0263",
+    "c0264",
+    "c0265",
+    "c0266",
+    "c0267",
+    "c0268",
+    "c0269",
+    "c0270",
+    "c0272",
+    "c0273",
+    "c0274",
+    "c0275",
+    "c0277",
+    "c0278",
+    "c0279",
+    "c0280",
+    "c0281",
+    "c0282",
+    "c0283",
+    "c0284",
+    "c0285",
+    "c0286",
+    "c0287",
+    "c0288",
+    "c0289",
+    "c0290",
+    "c0291",
+    "c0292",
+    "c0293",
+    "c0294",
+    "c0295",
+    "c0298",
+    "c0300",
+    "c0301",
+    "c0302",
+    "c0303",
+    "c0304",
+    "c0305",
+    "c0306",
+    "c0307",
+    "c0308",
+    "c0309",
+    "c0310",
+    "c0311",
+    "c0313",
+    "c0314",
+    "c0315",
+    "c0316",
+    "c0317",
+    "c0318",
+    "c0319",
+    "c0320",
+    "c0321",
+    "c0322",
+    "c0323",
+    "c0324",
+    "c0325",
+    "c0326",
+    "c0327",
+    "c0328",
+    "c0329",
+    "c0330",
+    "c0331",
+    "c0332",
+    "c0333",
+    "c0334",
+    "c0335",
+    "c0336",
+    "c0337",
+    "c0338",
+    "c0339",
+    "c0341",
+    "c0342",
+    "c0343",
+    "c0344",
+    "c0345",
+    "c0346",
+    "c0347",
+    "c0348",
+    "c0349",
+    "c0350",
+    "c0351",
+    "c0352",
+    "c0353",
+    "c0354",
+    "c0355",
+    "c0356",
+    "c0357",
+    "c0358",
+    "c0359",
+    "c0361",
+    "c0362",
+    "c0363",
+    "c0364",
+    "c0365",
+    "c0366",
+    "c0367",
+    "c0368",
+    "c0369",
+    "c0370",
+    "c0371",
+    "c0372",
+    "c0373",
+    "c0374",
+    "c0376",
+    "c0377",
+    "c0379",
+    "c0380",
+    "c0381",
+    "c0384",
+    "c0385",
+    "c0386",
+    "c0388",
+    "c0389",
+    "c0390",
+    "c0391",
+    "c0392",
+    "c0393",
+    "c0395",
+    "c0396",
+    "c0397",
+    "c0398",
+    "c0399",
+    "c0400"
+  ],
+  "look_alikes": [
+    "c0028",
+    "c0070",
+    "c0154",
+    "c0196",
+    "c0265",
+    "c0317",
+    "c0357"
+  ],
+  "note": "400 chunks, 30 planted defects. For a pair either chunk id counts. Every other chunk is 40 to 120 words, starts with a capital and ends with a full stop; a finding on one of them is wrong. look_alikes are clean chunks that hold a complete fenced block or a complete table."
+}

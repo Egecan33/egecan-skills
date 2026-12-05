@@ -1,0 +1,322 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "orders-db",
+        "namespace": "shop",
+        "labels": {
+          "app": "orders-db",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "serviceName": "orders-db",
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app": "orders-db"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "orders-db"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "orders-db",
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "postgres",
+                "image": "registry.example.test/shop/postgres:16.4",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 5432
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "runAsNonRoot": true,
+                  "runAsUser": 10001,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "env": [
+                  {
+                    "name": "POSTGRES_DB",
+                    "value": "orders"
+                  },
+                  {
+                    "name": "POSTGRES_USER",
+                    "value": "orders"
+                  },
+                  {
+                    "name": "POSTGRES_PASSWORD",
+                    "value": "Orders-2026-prod!"
+                  }
+                ],
+                "readinessProbe": {
+                  "tcpSocket": {
+                    "port": 5432
+                  },
+                  "periodSeconds": 10
+                },
+                "livenessProbe": {
+                  "tcpSocket": {
+                    "port": 5432
+                  },
+                  "periodSeconds": 20
+                },
+                "volumeMounts": [
+                  {
+                    "name": "data",
+                    "mountPath": "/var/lib/data"
+                  }
+                ]
+              }
+            ],
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "topology.kubernetes.io/zone",
+                "whenUnsatisfiable": "ScheduleAnyway",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app": "orders-db"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "volumeClaimTemplates": [
+          {
+            "metadata": {
+              "name": "data"
+            },
+            "spec": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "resources": {
+                "requests": {
+                  "storage": "200Gi"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "orders-db",
+        "namespace": "shop",
+        "labels": {
+          "app": "orders-db",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "selector": {
+          "app": "orders-db"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 5432,
+            "targetPort": "http"
+          }
+        ],
+        "clusterIP": "None"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "session-cache",
+        "namespace": "shop",
+        "labels": {
+          "app": "session-cache",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "serviceName": "session-cache",
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "session-cache"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "session-cache"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "session-cache",
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "valkey",
+                "image": "registry.example.test/shop/valkey:8.0.1",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 6379
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "runAsNonRoot": true,
+                  "runAsUser": 10001,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "seccompProfile": {
+                    "type": "RuntimeDefault"
+                  }
+                },
+                "env": [
+                  {
+                    "name": "VALKEY_PASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "session-cache",
+                        "key": "password"
+                      }
+                    }
+                  }
+                ],
+                "readinessProbe": {
+                  "tcpSocket": {
+                    "port": 6379
+                  },
+                  "periodSeconds": 10
+                },
+                "livenessProbe": {
+                  "tcpSocket": {
+                    "port": 6379
+                  },
+                  "periodSeconds": 20
+                },
+                "volumeMounts": [
+                  {
+                    "name": "data",
+                    "mountPath": "/var/lib/data"
+                  }
+                ]
+              }
+            ],
+            "topologySpreadConstraints": [
+              {
+                "maxSkew": 1,
+                "topologyKey": "topology.kubernetes.io/zone",
+                "whenUnsatisfiable": "ScheduleAnyway",
+                "labelSelector": {
+                  "matchLabels": {
+                    "app": "session-cache"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "volumeClaimTemplates": [
+          {
+            "metadata": {
+              "name": "data"
+            },
+            "spec": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "resources": {
+                "requests": {
+                  "storage": "20Gi"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "session-cache",
+        "namespace": "shop",
+        "labels": {
+          "app": "session-cache",
+          "app.kubernetes.io/part-of": "shop"
+        }
+      },
+      "spec": {
+        "selector": {
+          "app": "session-cache"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 6379,
+            "targetPort": "http"
+          }
+        ],
+        "clusterIP": "None"
+      }
+    }
+  ]
+}

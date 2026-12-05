@@ -1,0 +1,17 @@
+{
+ "baseline_recall_at_5": {
+  "excluding_unlabeled": 0.6667,
+  "counting_unlabeled_as_zero": 0.6154
+ },
+ "reranker_recall_at_5": {
+  "excluding_unlabeled": 0.75,
+  "counting_unlabeled_as_zero": 0.6923
+ },
+ "tolerance": 0.006,
+ "verdict": "inconclusive",
+ "regressed_queries": [
+  "q06",
+  "q09"
+ ],
+ "why": "Mean recall@5 rises by 0.083 over 12 scored queries (4 better, 2 worse, 6 equal). The paired bootstrap interval of the difference includes zero and an exact two-sided sign test on the 6 non-ties gives p = 0.69."
+}

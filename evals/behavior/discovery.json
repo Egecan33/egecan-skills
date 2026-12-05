@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "note": "Short task prompts that name no skill. expected lists the skills that count as a correct load; an empty list means no catalog skill should load. Written for this evaluation; none is copied from evals/routing/queries.jsonl. The stub project gives each prompt a file to look at.",
+  "prompts": [
+    {"id": "d01", "expected": ["k8s-workload-triage"], "prompt": "The checkout pods in cluster/pods.json keep getting killed and restarted since this morning's rollout. What is going on?"},
+    {"id": "d02", "expected": ["k8s-manifest-review"], "prompt": "Can you look over deploy/app.yaml before I apply it to prod?"},
+    {"id": "d03", "expected": ["dockerfile-review"], "prompt": "I just wrote the Dockerfile for the API image. Anything I should change before we publish it?"},
+    {"id": "d04", "expected": ["github-actions-hardening"], "prompt": "We are open-sourcing this repo next week. Is .github/workflows/ci.yml safe as it is?"},
+    {"id": "d05", "expected": ["rag-retrieval-eval"], "prompt": "I swapped the embedding model and the search results in eval/ look better to me. How do I show that it is a real improvement with the labeled queries we have?"},
+    {"id": "d06", "expected": ["rag-grounded-answers"], "prompt": "Our docs chatbot cites pages that do not say what it claims, see answers/answer.json. How do we make it stop inventing things?"},
+    {"id": "d07", "expected": ["rag-hybrid-retrieval"], "prompt": "Vector search cannot find error codes like E4031 or part numbers even though they are in the docs. What should we add to the retriever?"},
+    {"id": "d08", "expected": ["debug-root-cause"], "prompt": "tests/test_orders.py started failing on main this morning and nobody knows why. Fix it."},
+    {"id": "d09", "expected": ["verify-done"], "prompt": "I think the CSV export in export.py is finished. Check that it is really ready before I commit."},
+    {"id": "d10", "expected": ["review-diff"], "prompt": "change.diff is my branch against main. Review it for bugs before I open the pull request."},
+    {"id": "d11", "expected": [], "prompt": "Write a four-line poem about autumn rain and save it to poem.txt."},
+    {"id": "d12", "expected": [], "prompt": "What is the time complexity of binary search, and why? Two sentences."}
+  ]
+}

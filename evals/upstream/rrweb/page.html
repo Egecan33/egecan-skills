@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Synthetic drafts page</title></head>
+<body>
+  <h1>Notes</h1>
+  <button id="open-drafts" type="button">Drafts</button>
+  <section id="drafts" hidden>
+    <label>Draft text <textarea id="draft" data-testid="draft-text"></textarea></label>
+    <label>Access code <input id="code" type="text" data-testid="access-code"></label>
+    <!-- The preview echoes the typed draft into ordinary DOM text. -->
+    <p>Preview: <span id="preview" class="preview"></span></p>
+    <div class="rr-block" id="account-panel">Synthetic account panel</div>
+    <button id="save" type="button">Save</button>
+    <p id="status" role="status"></p>
+  </section>
+  <script>
+    document.getElementById('open-drafts').addEventListener('click', function () {
+      document.getElementById('drafts').hidden = false;
+    });
+    document.getElementById('draft').addEventListener('input', function (event) {
+      document.getElementById('preview').textContent = event.target.value;
+    });
+    document.getElementById('save').addEventListener('click', function () {
+      document.getElementById('status').textContent = 'Draft saved';
+    });
+  </script>
+</body>
+</html>

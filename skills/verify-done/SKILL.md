@@ -1,6 +1,6 @@
 ---
 name: verify-done
-description: Check a finished change against its acceptance criteria with commands you actually run, and report what passed, failed and was not verified. Use before saying work is done, fixed or ready; not for planning or reviewing someone else's design.
+description: Use before saying a code change is done, fixed or ready, your own included. Run the whole test suite and each acceptance check now, then report what passed, failed and was not verified; not for planning or reviewing someone else's design.
 ---
 
 # Verify before saying done
@@ -11,7 +11,7 @@ description: Check a finished change against its acceptance criteria with comman
 
 1. Recover the acceptance criteria from the request, not from your own summary of it. Separate what has to be true from what someone reported earlier.
 2. Map each criterion to something inspectable: a command, a test, a file, an output you can read.
-3. Run the checks now, in the environment you have. Read the exit status and the output. A command that started is not a command that passed, and a result from before your last edit is stale.
+3. Run the checks now, in the environment you have. Read the exit status and the output. A command that started is not a command that passed, and a result from before your last edit is stale. Run the whole suite, not only the tests the request names: a change that passes its own tests can break a caller elsewhere.
 4. Read the final diff or file list. Look for changes outside the request, files you meant to add and did not, leftover debugging code and anything your change orphaned.
 5. Compare evidence to claims. Mark each criterion as passed, failed, not run or blocked. For blocked, name the missing prerequisite and the narrower claim the evidence does support.
 6. Stop adding checks when the meaningful risks are covered. A new failure or a new change reopens the list.

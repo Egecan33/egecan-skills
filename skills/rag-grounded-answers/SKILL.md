@@ -1,6 +1,6 @@
 ---
 name: rag-grounded-answers
-description: Define and check a grounded answer contract for RAG, with claim-level citations, verbatim quotes and abstention, using a bundled citation checker. Use when answers cite wrong sources, invent facts or never say they do not know; not for measuring retrieval quality.
+description: Check a RAG answer claim by claim against its cited chunks (unknown sources, misquotes, wrong numbers, unsupported claims) and define a contract of citations, verbatim quotes and abstention. Use when answers cite wrong sources or invent facts; not for measuring retrieval quality.
 ---
 
 # RAG grounded answers

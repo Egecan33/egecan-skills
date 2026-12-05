@@ -77,7 +77,7 @@ python3 -m unittest discover -s tests
 
 Bunlar skill sözleşmesini, context bütçesini, scriptlerin doğruluğunu (sentetik girdilerle) ve router'ın arama kalitesini (skill'leri görmeden yazılmış sorgularla) ölçer.
 
-Şunlar henüz yapılmadı: gerçek bir modelin skill'leri ne kadar doğru izlediğinin ölçümü, Claude Code ve Codex'te otomatik keşif testleri, evidence paketindeki araçların (pgTAP, Schemathesis ve diğerleri) gerçek çalıştırmaları, scriptlerin gerçek bir küme ya da gerçek bir veri kümesi üzerinde denenmesi. [Doğrulama kaydı](VALIDATION.md) neyin çalıştırıldığını tek tek yazar.
+Birim testlerinin ötesinde, 5 Aralık 2026'da şunlar da çalıştırıldı: RAG scriptleri BEIR SciFact ve NFCorpus üzerinde, ops linter'ları 26 açık kaynak depodaki gerçek dosyalarda, pod teşhisi gerçek bir kind kümesinde, evidence paketindeki yedi araç (pgTAP, Schemathesis ve diğerleri) sabitlenmiş sürümleriyle, ve skill'ler Claude Code ile Codex oturumlarında. Sonuçlar README'de, ayrıntılar [doğrulama kaydında](VALIDATION.md).
 
 ## Veri ve lisans
 

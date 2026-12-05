@@ -11,7 +11,9 @@ What it checks
 - RAG-CHUNK-002 oversized chunk (more than --max-words)
 - RAG-CHUNK-003 chunk starts mid-sentence (first letter is lower case)
 - RAG-CHUNK-004 chunk ends without terminal punctuation
-- RAG-CHUNK-005 unbalanced code fence (odd number of ``` lines)
+- RAG-CHUNK-005 code block cut in two: an odd number of ``` lines, or, for
+  chunks with doc_id and position, a chunk that starts inside a block an
+  earlier chunk opened (see fence_carryover for when this is skipped)
 - RAG-CHUNK-006 markdown table rows cut from their header row
 - RAG-CHUNK-007 exact duplicate (hash of case-folded, whitespace-collapsed text)
 - RAG-CHUNK-008 near duplicate (Jaccard over word shingles >= threshold)
@@ -46,7 +48,7 @@ import sys
 SEVERITY_ORDER = {"info": 0, "low": 1, "medium": 2, "high": 3}
 TERMINAL = tuple(".!?:;\"')]…”’")
 FENCE = re.compile(r"^\s*(```|~~~)")
-TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
+TABLE_ROW = re.compile(r"^\s*\|[^|]*\|.*$")  # a leading pipe and one more; the closing pipe is optional
 TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
 MD_HEADING = re.compile(r"^\s{0,3}#{1,6}\s+\S")
 LIST_MARKER = re.compile(r"^\s*([-*+]|\d+[.)])\s+")
@@ -153,7 +155,14 @@ def starts_mid_sentence(text: str) -> bool:
     line = first_content_line(text)
     if not line or FENCE.match(line) or TABLE_ROW.match(line) or LIST_MARKER.match(line) or MD_HEADING.match(line):
         return False
-    for char in line.strip():
+    if line.startswith(("    ", "\t")):
+        return False  # indented code
+    stripped = line.strip().lstrip("*_>\"'([ ")
+    # Inline code, a link target, an HTML tag or a template tag at the start
+    # is an identifier or markup, not the middle of a sentence.
+    if not stripped or stripped[0] in "`<{|$/\\.-":
+        return False
+    for char in stripped:
         if char.isalpha():
             return char.islower()
         if char.isdigit():
@@ -167,11 +176,47 @@ def ends_unterminated(text: str) -> bool:
         return False
     if FENCE.match(line) or TABLE_ROW.match(line) or MD_HEADING.match(line) or unbalanced_fences(text):
         return False  # a cut code block is reported once, as RAG-CHUNK-005
-    return not line.rstrip().endswith(TERMINAL)
+    if LIST_MARKER.match(line) or line.startswith(("    ", "\t")):
+        return False  # list items and indented code rarely end with punctuation
+    stripped = line.strip()
+    if stripped[0] in "*_`<" and stripped[-1] in "*_`>":
+        return False  # a label, a lone code span or an HTML tag on its own line
+    return not stripped.rstrip("*_`").endswith(TERMINAL)
 
 
 def unbalanced_fences(text: str) -> bool:
     return sum(1 for line in text.splitlines() if FENCE.match(line)) % 2 == 1
+
+
+def fence_lines(text: str) -> int:
+    return sum(1 for line in text.splitlines() if FENCE.match(line))
+
+
+def fence_carryover(ordered: list[dict], words: dict[str, list[str]]) -> list[str]:
+    """Ids of chunks that start inside a code block opened by an earlier chunk of the document.
+
+    `ordered` holds one document's chunks by position. A chunk with an even
+    number of fence lines looks balanced on its own, yet it lies inside a
+    block (or closes one and opens another) when the fences before it are
+    unbalanced. The check needs the chunks to tile the document, so it is
+    skipped when adjacent chunks share an overlap that contains a fence line
+    (it would be counted twice) or when the document's fences do not pair up
+    overall.
+    """
+    counts = [fence_lines(chunk["text"]) for chunk in ordered]
+    if sum(counts) % 2 == 1:
+        return []
+    for first, second in zip(ordered, ordered[1:]):
+        shared = suffix_prefix_overlap(words[first["id"]], words[second["id"]])
+        # One shared word is a coincidence (a closing fence followed by an opening one).
+        if shared > 1 and any(word.startswith(("```", "~~~")) for word in words[second["id"]][:shared]):
+            return []
+    inside, found = False, []
+    for chunk, count in zip(ordered, counts):
+        if inside and count % 2 == 0:
+            found.append(chunk["id"])
+        inside ^= count % 2 == 1
+    return found
 
 
 def headerless_table(text: str) -> bool:
@@ -309,6 +354,12 @@ def audit(
     overlaps: list[int] = []
     for doc_id in sorted(by_doc):
         ordered = sorted(by_doc[doc_id], key=lambda item: (item["position"], item["id"]))
+        for chunk_id in fence_carryover(ordered, words):
+            findings.append(finding(
+                "RAG-CHUNK-005", "high", chunk_id,
+                "starts inside a code block that an earlier chunk of the document opened",
+                "Keep fenced blocks atomic, or split them between statements and repeat the fence.",
+            ))
         for first, second in zip(ordered, ordered[1:]):
             shared = suffix_prefix_overlap(words[first["id"]], words[second["id"]])
             overlaps.append(shared)

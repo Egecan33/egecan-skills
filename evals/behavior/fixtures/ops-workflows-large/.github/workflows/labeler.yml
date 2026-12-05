@@ -1,0 +1,27 @@
+name: Label pull requests
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  label:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/labeler@819b02702b6f74988668bb38894e94df053f8e6e # v5.0.0
+        with:
+          sync-labels: true
+      - name: Mark work in progress
+        uses: actions/github-script@e64f589a2c6a4f395b7c431ef9456c7538167399 # v7.0.1
+        with:
+          script: |
+            const title = context.payload.pull_request.title;
+            if (title.toLowerCase().startsWith('wip')) {
+              await github.rest.issues.addLabels({
+                ...context.repo,
+                issue_number: context.issue.number,
+                labels: ['work-in-progress'],
+              });
+            }

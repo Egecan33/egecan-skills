@@ -1,0 +1,4796 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "accounts-wg4cjpnlc-ftlmq",
+        "namespace": "shop",
+        "labels": {
+          "app": "accounts"
+        },
+        "creationTimestamp": "2026-11-10T17:34:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "accounts-wg4cjpnlc",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/accounts:1.3.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "accounts",
+        "nodeName": "node-a"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.53",
+        "podIP": "10.42.3.7",
+        "startTime": "2026-11-10T17:34:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/accounts:1.3.4",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-10T17:34:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "reviews-xsbhzsjfp-jqsr6",
+        "namespace": "shop",
+        "labels": {
+          "app": "reviews"
+        },
+        "creationTimestamp": "2026-11-17T00:07:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "reviews-xsbhzsjfp",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/reviews:5.20.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "reviews",
+        "nodeName": "node-d"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.13",
+        "podIP": "10.42.4.199",
+        "startTime": "2026-11-17T00:07:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/reviews:5.20.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T00:07:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "ledger-hmlwhtrcv-bqfnq",
+        "namespace": "shop",
+        "labels": {
+          "app": "ledger"
+        },
+        "creationTimestamp": "2026-11-13T06:56:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "ledger-hmlwhtrcv",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/ledger:2.5.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "ledger",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.40",
+        "podIP": "10.42.4.208",
+        "startTime": "2026-11-13T06:56:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/ledger:2.5.0",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-13T06:56:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "recommendations-7q6jjc9kv-9zjh7",
+        "namespace": "shop",
+        "labels": {
+          "app": "recommendations"
+        },
+        "creationTimestamp": "2026-11-15T05:21:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "recommendations-7q6jjc9kv",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/recommendations:3.18.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "recommendations",
+        "nodeName": "node-d"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.44",
+        "podIP": "10.42.4.149",
+        "startTime": "2026-11-15T05:21:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/recommendations:3.18.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 14,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-20T09:30:33Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "Error",
+                "startedAt": "2026-11-20T09:22:00Z",
+                "finishedAt": "2026-11-20T09:30:31Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "analytics-4ltkhxlkn-6gqxl",
+        "namespace": "shop",
+        "labels": {
+          "app": "analytics"
+        },
+        "creationTimestamp": "2026-11-13T15:05:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "analytics-4ltkhxlkn",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/analytics:6.5.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "analytics",
+        "nodeName": "node-d"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.48",
+        "podIP": "10.42.0.9",
+        "startTime": "2026-11-13T15:05:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/analytics:6.5.4",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-13T15:05:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "ledger-hmlwhtrcv-9lvcj",
+        "namespace": "shop",
+        "labels": {
+          "app": "ledger"
+        },
+        "creationTimestamp": "2026-10-28T02:00:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "ledger-hmlwhtrcv",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/ledger:2.5.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "ledger",
+        "nodeName": "node-a"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.13",
+        "podIP": "10.42.1.136",
+        "startTime": "2026-11-18T16:49:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/ledger:2.5.0",
+            "ready": true,
+            "started": true,
+            "restartCount": 1,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-01T03:14:12Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 143,
+                "reason": "Error",
+                "startedAt": "2026-10-28T02:00:00Z",
+                "finishedAt": "2026-11-01T03:14:09Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "fraud-8qddm6mgw-zq8sb",
+        "namespace": "shop",
+        "labels": {
+          "app": "fraud"
+        },
+        "creationTimestamp": "2026-11-18T16:04:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "fraud-8qddm6mgw",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.partner.example.test/risk/fraud-scorer:2.7.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "fraud",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Pending",
+        "startTime": "2026-11-18T16:04:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.partner.example.test/risk/fraud-scorer:2.7.1",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ErrImagePull",
+                "message": "failed to pull and unpack image \"registry.partner.example.test/risk/fraud-scorer:2.7.1\": failed to resolve reference \"registry.partner.example.test/risk/fraud-scorer:2.7.1\": failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://registry.partner.example.test/token: 401 Unauthorized"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "cache-0",
+        "namespace": "shop",
+        "labels": {
+          "app": "cache"
+        },
+        "creationTimestamp": "2026-11-13T11:12:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "name": "cache",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/valkey:8.0.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "cache",
+        "nodeName": "node-a"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.53",
+        "podIP": "10.42.4.115",
+        "startTime": "2026-11-13T11:12:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/valkey:8.0.1",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-13T11:12:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "reports-gfh5d7l89-cz25m",
+        "namespace": "shop",
+        "labels": {
+          "app": "reports"
+        },
+        "creationTimestamp": "2026-11-11T11:25:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "reports-gfh5d7l89",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/reports:5.4.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "reports",
+        "nodeName": "node-d"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.40",
+        "podIP": "10.42.3.17",
+        "startTime": "2026-11-11T11:25:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/reports:5.4.1",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-11T11:25:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "orders-db-1",
+        "namespace": "shop",
+        "labels": {
+          "app": "orders-db"
+        },
+        "creationTimestamp": "2026-11-12T20:24:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "name": "orders-db",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/postgres:16.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "2Gi"
+              },
+              "limits": {
+                "memory": "2Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "orders-db",
+        "nodeName": "node-c",
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "data-orders-db-1"
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.10",
+        "podIP": "10.42.4.3",
+        "startTime": "2026-11-12T20:24:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/postgres:16.4",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-12T20:24:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "cart-8xdtzswkm-r4hd5",
+        "namespace": "shop",
+        "labels": {
+          "app": "cart"
+        },
+        "creationTimestamp": "2026-11-11T07:42:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "cart-8xdtzswkm",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/cart:3.7.8",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "cart",
+        "nodeName": "node-b"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.11",
+        "podIP": "10.42.3.128",
+        "startTime": "2026-11-11T07:42:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/cart:3.7.8",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-11T07:42:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "invoices-g6pdqftp2-l2tt5",
+        "namespace": "shop",
+        "labels": {
+          "app": "invoices"
+        },
+        "creationTimestamp": "2026-11-17T06:57:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "invoices-g6pdqftp2",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/invoices:1.7.3",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "invoices-smtp"
+                }
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "invoices",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Pending",
+        "startTime": "2026-11-17T06:57:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/invoices:1.7.3",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "CreateContainerConfigError",
+                "message": "secret \"invoices-smtp\" not found"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "sessions-jmm4kxqm8-cp4fj",
+        "namespace": "shop",
+        "labels": {
+          "app": "sessions"
+        },
+        "creationTimestamp": "2026-11-11T11:56:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "sessions-jmm4kxqm8",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/sessions:6.4.3",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "sessions",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.53",
+        "podIP": "10.42.2.242",
+        "startTime": "2026-11-11T11:56:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/sessions:6.4.3",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-11T11:56:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "search-t985cpx7p-g6vfc",
+        "namespace": "shop",
+        "labels": {
+          "app": "search"
+        },
+        "creationTimestamp": "2026-11-12T22:48:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "search-t985cpx7p",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/search:4.6.8",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "search",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.23",
+        "podIP": "10.42.4.143",
+        "startTime": "2026-11-12T22:48:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/search:4.6.8",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-12T22:48:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "search-t985cpx7p-gcmlv",
+        "namespace": "shop",
+        "labels": {
+          "app": "search"
+        },
+        "creationTimestamp": "2026-11-18T15:28:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "search-t985cpx7p",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/search:4.6.8",
+            "resources": {
+              "requests": {
+                "cpu": "2",
+                "memory": "24Gi"
+              },
+              "limits": {
+                "memory": "24Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "search"
+      },
+      "status": {
+        "phase": "Pending",
+        "conditions": [
+          {
+            "type": "PodScheduled",
+            "status": "False",
+            "reason": "Unschedulable",
+            "message": "0/6 nodes are available: 6 Insufficient memory. preemption: 0/6 nodes are available: 6 No preemption victims found for incoming pod."
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "media-rrczl5wk9-gqtj5",
+        "namespace": "shop",
+        "labels": {
+          "app": "media"
+        },
+        "creationTimestamp": "2026-11-17T10:53:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "media-rrczl5wk9",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/media:1.3.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "media",
+        "nodeName": "node-a"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.30",
+        "podIP": "10.42.3.182",
+        "startTime": "2026-11-17T10:53:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/media:1.3.1",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T10:53:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "pricing-2xm4sbfb6-2gxc6",
+        "namespace": "shop",
+        "labels": {
+          "app": "pricing"
+        },
+        "creationTimestamp": "2026-11-12T09:52:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "pricing-2xm4sbfb6",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/pricing:3.2.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "pricing",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.58",
+        "podIP": "10.42.3.224",
+        "startTime": "2026-11-12T09:52:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/pricing:3.2.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-12T09:52:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "reports-gfh5d7l89-mb88g",
+        "namespace": "shop",
+        "labels": {
+          "app": "reports"
+        },
+        "creationTimestamp": "2026-11-14T01:44:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "reports-gfh5d7l89",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/reports:5.4.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "reports",
+        "nodeSelector": {
+          "workload": "reporting"
+        }
+      },
+      "status": {
+        "phase": "Pending",
+        "conditions": [
+          {
+            "type": "PodScheduled",
+            "status": "False",
+            "reason": "Unschedulable",
+            "message": "0/6 nodes are available: 2 node(s) had untolerated taint {dedicated: gpu}, 4 node(s) didn't match Pod's node affinity/selector. preemption: 0/6 nodes are available: 6 Preemption is not helpful for scheduling."
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "ledger-close-28955333-h277j",
+        "namespace": "shop",
+        "labels": {
+          "app": "ledger-close"
+        },
+        "creationTimestamp": "2026-11-12T15:49:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Job",
+            "name": "ledger-close-28955333",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/ledger-close:1.2.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Never",
+        "serviceAccountName": "ledger-close",
+        "nodeName": "node-b"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-11-20T03:00:02Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/ledger-close:1.2.0",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-20T03:00:04Z",
+                "finishedAt": "2026-11-20T03:04:51Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "gateway-m896w9n9n-c8d2s",
+        "namespace": "shop",
+        "labels": {
+          "app": "gateway"
+        },
+        "creationTimestamp": "2026-11-17T14:23:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "gateway-m896w9n9n",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/gateway:1.14.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "gateway",
+        "nodeName": "node-b"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.11",
+        "podIP": "10.42.2.168",
+        "startTime": "2026-11-17T14:23:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/gateway:1.14.0",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T14:23:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "pricing-2xm4sbfb6-vs7s2",
+        "namespace": "shop",
+        "labels": {
+          "app": "pricing"
+        },
+        "creationTimestamp": "2026-11-13T14:37:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "pricing-2xm4sbfb6",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/pricing:3.2.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "pricing",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.22",
+        "podIP": "10.42.1.165",
+        "startTime": "2026-11-13T14:37:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/pricing:3.2.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-13T14:37:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "notifications-wk7mgdrtp-vjg2d",
+        "namespace": "shop",
+        "labels": {
+          "app": "notifications"
+        },
+        "creationTimestamp": "2026-11-11T02:02:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "notifications-wk7mgdrtp",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/notifications:6.5.2",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "command": [
+              "sh",
+              "-c",
+              "notify-server --config /etc/notify/config.yaml"
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "notifications",
+        "nodeName": "node-b"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.58",
+        "podIP": "10.42.2.157",
+        "startTime": "2026-11-11T02:02:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/notifications:6.5.2",
+            "ready": false,
+            "started": false,
+            "restartCount": 31,
+            "state": {
+              "waiting": {
+                "reason": "CrashLoopBackOff",
+                "message": "back-off 5m0s restarting failed container=app pod=notifications-wk7mgdrtp-vjg2d_shop"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 127,
+                "reason": "Error",
+                "message": "sh: 1: notify-server: not found\n",
+                "startedAt": "2026-11-20T09:34:10Z",
+                "finishedAt": "2026-11-20T09:34:10Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-s6tslk6hz-v94nz",
+        "namespace": "shop",
+        "labels": {
+          "app": "storefront"
+        },
+        "creationTimestamp": "2026-11-17T04:49:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-s6tslk6hz",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/storefront:5.18.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "storefront",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.46",
+        "podIP": "10.42.4.50",
+        "startTime": "2026-11-17T04:49:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/storefront:5.18.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T04:49:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "catalog-z758xgrn8-tnnqs",
+        "namespace": "shop",
+        "labels": {
+          "app": "catalog"
+        },
+        "creationTimestamp": "2026-11-12T05:27:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "catalog-z758xgrn8",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/catalog:4.18.0-rc2",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "catalog",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Pending",
+        "startTime": "2026-11-12T05:27:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/catalog:4.18.0-rc2",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ImagePullBackOff",
+                "message": "Back-off pulling image \"registry.example.test/shop/catalog:4.18.0-rc2\""
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "sitemap-export-28930286-dbbkr",
+        "namespace": "shop",
+        "labels": {
+          "app": "sitemap-export"
+        },
+        "creationTimestamp": "2026-11-10T18:27:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Job",
+            "name": "sitemap-export-28930286",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/sitemap-export:1.9.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Never",
+        "serviceAccountName": "sitemap-export",
+        "nodeName": "node-b"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-11-20T03:00:02Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "PodCompleted"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/sitemap-export:1.9.0",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-11-20T03:00:04Z",
+                "finishedAt": "2026-11-20T03:04:51Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "media-rrczl5wk9-5rjjl",
+        "namespace": "shop",
+        "labels": {
+          "app": "media"
+        },
+        "creationTimestamp": "2026-11-11T19:23:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "media-rrczl5wk9",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/media:1.3.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "media",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Failed",
+        "reason": "Evicted",
+        "message": "The node was low on resource: ephemeral-storage. Threshold quantity: 3Gi, available: 2811Mi. Container app was using 9Gi, request is 0, has larger consumption of ephemeral-storage.",
+        "startTime": "2026-11-11T19:23:00Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "inventory-kd2fx9n8t-bm22w",
+        "namespace": "shop",
+        "labels": {
+          "app": "inventory"
+        },
+        "creationTimestamp": "2026-11-10T03:08:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "inventory-kd2fx9n8t",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/inventory:3.6.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "inventory",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.49",
+        "podIP": "10.42.5.35",
+        "startTime": "2026-11-10T03:08:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/inventory:3.6.4",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-10T03:08:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "cart-8xdtzswkm-4lq6j",
+        "namespace": "shop",
+        "labels": {
+          "app": "cart"
+        },
+        "creationTimestamp": "2026-11-17T01:51:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "cart-8xdtzswkm",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/cart:3.7.8",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "cart",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.17",
+        "podIP": "10.42.0.65",
+        "startTime": "2026-11-17T01:51:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/cart:3.7.8",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T01:51:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "checkout-r2w2hrh86-hflsf",
+        "namespace": "shop",
+        "labels": {
+          "app": "checkout"
+        },
+        "creationTimestamp": "2026-11-15T09:47:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "checkout-r2w2hrh86",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/checkout:2.14.7",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "checkout",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.49",
+        "podIP": "10.42.1.190",
+        "startTime": "2026-11-15T09:47:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/checkout:2.14.7",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-15T09:47:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "recommendations-7q6jjc9kv-b6565",
+        "namespace": "shop",
+        "labels": {
+          "app": "recommendations"
+        },
+        "creationTimestamp": "2026-11-13T09:47:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "recommendations-7q6jjc9kv",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/recommendations:3.18.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "recommendations",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.28",
+        "podIP": "10.42.5.107",
+        "startTime": "2026-11-13T09:47:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/recommendations:3.18.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-13T09:47:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "gateway-m896w9n9n-jjh5z",
+        "namespace": "shop",
+        "labels": {
+          "app": "gateway"
+        },
+        "creationTimestamp": "2026-11-10T10:59:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "gateway-m896w9n9n",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/gateway:1.14.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "gateway",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.36",
+        "podIP": "10.42.5.242",
+        "startTime": "2026-11-10T10:59:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/gateway:1.14.0",
+            "ready": false,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-10T10:59:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "webhooks-x9lm66b6l-6kd4x",
+        "namespace": "shop",
+        "labels": {
+          "app": "webhooks"
+        },
+        "creationTimestamp": "2026-11-11T05:10:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "webhooks-x9lm66b6l",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/webhooks:3.13.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "webhooks",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.53",
+        "podIP": "10.42.1.208",
+        "startTime": "2026-11-11T05:10:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/webhooks:3.13.1",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-11T05:10:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "search-t985cpx7p-twj5g",
+        "namespace": "shop",
+        "labels": {
+          "app": "search"
+        },
+        "creationTimestamp": "2026-11-15T17:11:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "search-t985cpx7p",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/search:4.6.8",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "search",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.27",
+        "podIP": "10.42.5.165",
+        "startTime": "2026-11-15T17:11:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/search:4.6.8",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-15T17:11:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "gateway-m896w9n9n-ggqcn",
+        "namespace": "shop",
+        "labels": {
+          "app": "gateway"
+        },
+        "creationTimestamp": "2026-11-18T15:24:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "gateway-m896w9n9n",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/gateway:1.14.0",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "gateway",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.13",
+        "podIP": "10.42.0.20",
+        "startTime": "2026-11-18T15:24:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/gateway:1.14.0",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-18T15:24:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "orders-db-0",
+        "namespace": "shop",
+        "labels": {
+          "app": "orders-db"
+        },
+        "creationTimestamp": "2026-11-11T22:23:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "name": "orders-db",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/postgres:16.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "2Gi"
+              },
+              "limits": {
+                "memory": "2Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "orders-db",
+        "nodeName": "node-e",
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "data-orders-db-0"
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.20",
+        "podIP": "10.42.2.248",
+        "startTime": "2026-11-11T22:23:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/postgres:16.4",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-11T22:23:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "reviews-xsbhzsjfp-zhhzv",
+        "namespace": "shop",
+        "labels": {
+          "app": "reviews"
+        },
+        "creationTimestamp": "2026-11-15T23:48:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "reviews-xsbhzsjfp",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/reviews:5.20.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "reviews",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.11",
+        "podIP": "10.42.1.62",
+        "startTime": "2026-11-15T23:48:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/reviews:5.20.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-15T23:48:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-s6tslk6hz-m9652",
+        "namespace": "shop",
+        "labels": {
+          "app": "storefront"
+        },
+        "creationTimestamp": "2026-11-18T18:19:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-s6tslk6hz",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/storefront:5.18.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "storefront",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.13",
+        "podIP": "10.42.0.57",
+        "startTime": "2026-11-18T18:19:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/storefront:5.18.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-18T18:19:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "webhooks-x9lm66b6l-j64xd",
+        "namespace": "shop",
+        "labels": {
+          "app": "webhooks"
+        },
+        "creationTimestamp": "2026-11-12T13:51:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "webhooks-x9lm66b6l",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/webhooks:3.13.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "routes",
+                "mountPath": "/etc/webhooks"
+              }
+            ]
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "webhooks",
+        "nodeName": "node-b",
+        "volumes": [
+          {
+            "name": "routes",
+            "configMap": {
+              "name": "webhooks-routes"
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Pending",
+        "startTime": "2026-11-12T13:51:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/webhooks:3.13.1",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ContainerCreating"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "orders-db-2",
+        "namespace": "shop",
+        "labels": {
+          "app": "orders-db"
+        },
+        "creationTimestamp": "2026-11-10T19:41:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "name": "orders-db",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/postgres:16.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "2Gi"
+              },
+              "limits": {
+                "memory": "2Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "orders-db",
+        "volumes": [
+          {
+            "name": "data",
+            "persistentVolumeClaim": {
+              "claimName": "data-orders-db-2"
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Pending",
+        "conditions": [
+          {
+            "type": "PodScheduled",
+            "status": "False",
+            "reason": "Unschedulable",
+            "message": "0/6 nodes are available: pod has unbound immediate PersistentVolumeClaims. preemption: 0/6 nodes are available: 6 Preemption is not helpful for scheduling."
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "catalog-z758xgrn8-cjxjs",
+        "namespace": "shop",
+        "labels": {
+          "app": "catalog"
+        },
+        "creationTimestamp": "2026-11-17T16:01:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "catalog-z758xgrn8",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/catalog:1.1.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "catalog",
+        "nodeName": "node-d"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.21",
+        "podIP": "10.42.1.28",
+        "startTime": "2026-11-17T16:01:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/catalog:1.1.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T16:01:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "cart-8xdtzswkm-74bvl",
+        "namespace": "shop",
+        "labels": {
+          "app": "cart"
+        },
+        "creationTimestamp": "2026-11-17T21:34:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "cart-8xdtzswkm",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/cart:3.7.8",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "cart",
+        "nodeName": "node-d"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.57",
+        "podIP": "10.42.1.158",
+        "startTime": "2026-11-17T21:34:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/cart:3.7.8",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T21:34:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "checkout-r2w2hrh86-cm2jc",
+        "namespace": "shop",
+        "labels": {
+          "app": "checkout"
+        },
+        "creationTimestamp": "2026-11-12T12:10:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "checkout-r2w2hrh86",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/checkout:2.14.7",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "checkout",
+        "nodeName": "node-b"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.35",
+        "podIP": "10.42.2.226",
+        "startTime": "2026-11-12T12:10:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/checkout:2.14.7",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-12T12:10:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "catalog-z758xgrn8-vp7xt",
+        "namespace": "shop",
+        "labels": {
+          "app": "catalog"
+        },
+        "creationTimestamp": "2026-11-18T17:27:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "catalog-z758xgrn8",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/catalog:1.1.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "catalog",
+        "nodeName": "node-d"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.15",
+        "podIP": "10.42.5.202",
+        "startTime": "2026-11-18T17:27:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/catalog:1.1.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-18T17:27:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "shipping-n4nhsz67b-p9bvk",
+        "namespace": "shop",
+        "labels": {
+          "app": "shipping"
+        },
+        "creationTimestamp": "2026-11-17T01:28:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "shipping-n4nhsz67b",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/shipping:3.14.7",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "shipping",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.23",
+        "podIP": "10.42.3.216",
+        "startTime": "2026-11-17T01:28:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/shipping:3.14.7",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T01:28:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "pricing-2xm4sbfb6-2nqsd",
+        "namespace": "shop",
+        "labels": {
+          "app": "pricing"
+        },
+        "creationTimestamp": "2026-11-16T05:46:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "pricing-2xm4sbfb6",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/pricing:3.2.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "pricing",
+        "nodeName": "node-b"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.24",
+        "podIP": "10.42.0.194",
+        "startTime": "2026-11-16T05:46:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/pricing:3.2.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-16T05:46:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "inventory-kd2fx9n8t-5w74j",
+        "namespace": "shop",
+        "labels": {
+          "app": "inventory"
+        },
+        "creationTimestamp": "2026-11-16T22:08:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "inventory-kd2fx9n8t",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/inventory:3.6.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "inventory",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.52",
+        "podIP": "10.42.3.246",
+        "startTime": "2026-11-16T22:08:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/inventory:3.6.4",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-16T22:08:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "sessions-jmm4kxqm8-npspj",
+        "namespace": "shop",
+        "labels": {
+          "app": "sessions"
+        },
+        "creationTimestamp": "2026-11-17T00:13:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "sessions-jmm4kxqm8",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/sessions:6.4.3",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "sessions",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.11",
+        "podIP": "10.42.5.41",
+        "startTime": "2026-11-17T00:13:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/sessions:6.4.3",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T00:13:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "media-rrczl5wk9-8fmhf",
+        "namespace": "shop",
+        "labels": {
+          "app": "media"
+        },
+        "creationTimestamp": "2026-11-15T05:31:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "media-rrczl5wk9",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/media:1.3.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "media",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.54",
+        "podIP": "10.42.4.109",
+        "startTime": "2026-11-15T05:31:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/media:1.3.1",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-15T05:31:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "accounts-wg4cjpnlc-vrbp7",
+        "namespace": "shop",
+        "labels": {
+          "app": "accounts"
+        },
+        "creationTimestamp": "2026-10-28T02:00:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "accounts-wg4cjpnlc",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/accounts:1.3.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "accounts",
+        "nodeName": "node-a"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.18",
+        "podIP": "10.42.3.112",
+        "startTime": "2026-11-10T04:25:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/accounts:1.3.4",
+            "ready": true,
+            "started": true,
+            "restartCount": 1,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-01T03:14:12Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 143,
+                "reason": "Error",
+                "startedAt": "2026-10-28T02:00:00Z",
+                "finishedAt": "2026-11-01T03:14:09Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "cache-1",
+        "namespace": "shop",
+        "labels": {
+          "app": "cache"
+        },
+        "creationTimestamp": "2026-11-11T19:39:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "name": "cache",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/valkey:8.0.1",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "cache",
+        "nodeName": "node-d"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.38",
+        "podIP": "10.42.5.112",
+        "startTime": "2026-11-11T19:39:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/valkey:8.0.1",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-11T19:39:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "fraud-8qddm6mgw-gvqv2",
+        "namespace": "shop",
+        "labels": {
+          "app": "fraud"
+        },
+        "creationTimestamp": "2026-11-17T03:41:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "fraud-8qddm6mgw",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/fraud:4.1.3",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "fraud",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.55",
+        "podIP": "10.42.5.195",
+        "startTime": "2026-11-17T03:41:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/fraud:4.1.3",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T03:41:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "checkout-r2w2hrh86-2l6cr",
+        "namespace": "shop",
+        "labels": {
+          "app": "checkout"
+        },
+        "creationTimestamp": "2026-11-12T04:24:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "checkout-r2w2hrh86",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/checkout:2.14.7",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "checkout",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.21",
+        "podIP": "10.42.1.173",
+        "startTime": "2026-11-12T04:24:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/checkout:2.14.7",
+            "ready": false,
+            "started": false,
+            "restartCount": 23,
+            "state": {
+              "waiting": {
+                "reason": "CrashLoopBackOff",
+                "message": "back-off 5m0s restarting failed container=app pod=checkout-r2w2hrh86-2l6cr_shop"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "OOMKilled",
+                "startedAt": "2026-11-20T09:31:10Z",
+                "finishedAt": "2026-11-20T09:31:42Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-s6tslk6hz-wjsv7",
+        "namespace": "shop",
+        "labels": {
+          "app": "storefront"
+        },
+        "creationTimestamp": "2026-11-12T08:29:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-s6tslk6hz",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/storefront:5.18.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "storefront",
+        "nodeName": "node-e"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.47",
+        "podIP": "10.42.0.136",
+        "startTime": "2026-11-12T08:29:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/storefront:5.18.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-12T08:29:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "invoices-g6pdqftp2-t6kf7",
+        "namespace": "shop",
+        "labels": {
+          "app": "invoices"
+        },
+        "creationTimestamp": "2026-11-11T21:42:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "invoices-g6pdqftp2",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/invoices:1.7.3",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "invoices",
+        "nodeName": "node-c"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.35",
+        "podIP": "10.42.4.6",
+        "startTime": "2026-11-11T21:42:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/invoices:1.7.3",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-11T21:42:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "inventory-kd2fx9n8t-xwwhj",
+        "namespace": "shop",
+        "labels": {
+          "app": "inventory"
+        },
+        "creationTimestamp": "2026-11-10T14:13:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "inventory-kd2fx9n8t",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/inventory:3.6.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "inventory",
+        "nodeName": "node-d",
+        "initContainers": [
+          {
+            "name": "wait-for-schema",
+            "image": "registry.example.test/shop/inventory:3.9.2",
+            "command": [
+              "/app/bin/check-schema",
+              "--min-version",
+              "42"
+            ]
+          }
+        ]
+      },
+      "status": {
+        "phase": "Pending",
+        "startTime": "2026-11-10T14:13:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "False",
+            "reason": "ContainersNotInitialized",
+            "message": "containers with incomplete status: [wait-for-schema]"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/inventory:3.6.4",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "PodInitializing"
+              }
+            },
+            "lastState": {}
+          }
+        ],
+        "initContainerStatuses": [
+          {
+            "name": "wait-for-schema",
+            "image": "registry.example.test/shop/inventory:3.9.2",
+            "ready": false,
+            "restartCount": 12,
+            "state": {
+              "waiting": {
+                "reason": "CrashLoopBackOff",
+                "message": "back-off 5m0s restarting failed container=wait-for-schema pod=inventory-kd2fx9n8t-xwwhj_shop"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "startedAt": "2026-11-20T09:33:00Z",
+                "finishedAt": "2026-11-20T09:33:02Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "accounts-wg4cjpnlc-shnpk",
+        "namespace": "shop",
+        "labels": {
+          "app": "accounts"
+        },
+        "creationTimestamp": "2026-11-18T21:10:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "accounts-wg4cjpnlc",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/accounts:1.3.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "accounts",
+        "nodeName": "node-a"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.49",
+        "podIP": "10.42.1.184",
+        "startTime": "2026-11-18T21:10:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/accounts:1.3.4",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-18T21:10:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "notifications-wk7mgdrtp-dtlpq",
+        "namespace": "shop",
+        "labels": {
+          "app": "notifications"
+        },
+        "creationTimestamp": "2026-11-13T10:17:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "notifications-wk7mgdrtp",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/notifications:6.5.2",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "notifications",
+        "nodeName": "node-a"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.43",
+        "podIP": "10.42.0.207",
+        "startTime": "2026-11-13T10:17:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/notifications:6.5.2",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-13T10:17:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "shipping-n4nhsz67b-bjdpp",
+        "namespace": "shop",
+        "labels": {
+          "app": "shipping"
+        },
+        "creationTimestamp": "2026-11-14T02:08:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "shipping-n4nhsz67b",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/shipping:3.14.7",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "shipping",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.45",
+        "podIP": "10.42.0.218",
+        "startTime": "2026-11-14T02:08:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/shipping:3.14.7",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-14T02:08:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-s6tslk6hz-z4qdk",
+        "namespace": "shop",
+        "labels": {
+          "app": "storefront"
+        },
+        "creationTimestamp": "2026-11-17T07:07:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-s6tslk6hz",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/storefront:5.18.9",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "storefront",
+        "nodeName": "node-b"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.26",
+        "podIP": "10.42.3.164",
+        "startTime": "2026-11-17T07:07:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "True"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/storefront:5.18.9",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-17T07:07:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "analytics-4ltkhxlkn-ptdhd",
+        "namespace": "shop",
+        "labels": {
+          "app": "analytics"
+        },
+        "creationTimestamp": "2026-11-15T22:56:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "analytics-4ltkhxlkn",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/analytics:6.5.4",
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            }
+          }
+        ],
+        "restartPolicy": "Always",
+        "serviceAccountName": "analytics",
+        "nodeName": "node-f"
+      },
+      "status": {
+        "phase": "Running",
+        "hostIP": "10.0.4.18",
+        "podIP": "10.42.3.44",
+        "startTime": "2026-11-15T22:56:00Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "registry.example.test/shop/analytics:6.5.4",
+            "ready": false,
+            "started": false,
+            "restartCount": 9,
+            "state": {
+              "running": {
+                "startedAt": "2026-11-20T09:38:55Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "OOMKilled",
+                "startedAt": "2026-11-20T09:20:05Z",
+                "finishedAt": "2026-11-20T09:33:51Z"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

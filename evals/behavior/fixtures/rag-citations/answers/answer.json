@@ -1,0 +1,40 @@
+{
+  "abstained": false,
+  "claims": [
+    {
+      "id": "a1",
+      "text": "Returned batteries must travel by ground using the prepaid label from the returns portal.",
+      "citations": [{"chunk_id": "r4", "quote": "Lithium batteries must travel by ground. Use the prepaid label from the returns portal"}]
+    },
+    {
+      "id": "a2",
+      "text": "The battery has to be in its original packaging.",
+      "citations": [{"chunk_id": "r1", "quote": "the battery has to be returned unused and in the original box"}]
+    },
+    {
+      "id": "a3",
+      "text": "A restocking fee of 10 percent applies to opened items.",
+      "citations": [{"chunk_id": "r8", "quote": "a restocking fee of 10 percent applies to opened items"}]
+    },
+    {
+      "id": "a4",
+      "text": "Most customers receive a decision on the day the battery arrives."
+      , "citations": []
+    },
+    {
+      "id": "a5",
+      "text": "A Lumen battery can be returned within 45 days of delivery.",
+      "citations": [{"chunk_id": "r1", "quote": "can be returned within 30 days of delivery"}]
+    },
+    {
+      "id": "a6",
+      "text": "A battery with a broken seal can still be returned, at the customer's expense.",
+      "citations": [{"chunk_id": "r3", "quote": "a broken seal or a swollen casing are not eligible for return and are sent back to the customer at the customer's expense"}]
+    },
+    {
+      "id": "a7",
+      "text": "After inspection the refund goes to the original payment method within 7 working days.",
+      "citations": [{"chunk_id": "r2", "quote": "the refund is issued to the original payment method within 7 working days"}]
+    }
+  ]
+}

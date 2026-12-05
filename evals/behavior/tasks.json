@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "note": "Prompts name no skill. Fixtures are new for this evaluation and differ from the samples under skills/*/assets. Oracles stay outside the project the agent works in. split: dev tasks may be read while tuning skill text; held-out tasks are never tuned against. Tasks marked added: v2 were written after the first round showed the baseline at or near the ceiling on the v1 tasks; they were written before any v2 run and are run only after skill text is frozen.",
+  "tasks": [
+    {
+      "id": "ops-dockerfile",
+      "pack": "ops",
+      "split": "dev",
+      "expected_skills": [
+        "dockerfile-review"
+      ],
+      "fixture": "fixtures/ops-dockerfile",
+      "oracle": "oracles/ops-dockerfile.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "Review the Dockerfile in this project before we publish the image. Write the problems you find to findings.json as a JSON list of objects {\"line\": <line number in the Dockerfile, or null when the problem is not tied to one line>, \"problem\": \"<one sentence>\"}. One object per distinct problem. Include only things you would ask the author to change."
+    },
+    {
+      "id": "ops-k8s-manifests",
+      "pack": "ops",
+      "split": "dev",
+      "expected_skills": [
+        "k8s-manifest-review"
+      ],
+      "fixture": "fixtures/ops-k8s-manifests",
+      "oracle": "oracles/ops-k8s-manifests.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "Review the Kubernetes manifests in deploy/app.yaml before we apply them to production. Write the problems you find to findings.json as a JSON list of objects {\"object\": \"<Kind>/<name>\", \"problem\": \"<one sentence>\"}. One object per distinct problem. Include only things you would ask the author to change."
+    },
+    {
+      "id": "ops-gha-workflow",
+      "pack": "ops",
+      "split": "held-out",
+      "expected_skills": [
+        "github-actions-hardening"
+      ],
+      "fixture": "fixtures/ops-gha-workflow",
+      "oracle": "oracles/ops-gha-workflow.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "This repository is about to become public. Check .github/workflows/pr-checks.yml for security and reliability problems. Write them to findings.json as a JSON list of objects {\"line\": <line number in the workflow file, or null when the problem is not tied to one line>, \"problem\": \"<one sentence>\"}. One object per distinct problem. Include only things you would ask the author to change."
+    },
+    {
+      "id": "ops-pod-triage",
+      "pack": "ops",
+      "split": "held-out",
+      "expected_skills": [
+        "k8s-workload-triage"
+      ],
+      "fixture": "fixtures/ops-pod-triage",
+      "oracle": "oracles/ops-pod-triage.json",
+      "grader": "pod_triage",
+      "output": "diagnosis.json",
+      "prompt": "Several pods in the payments namespace are unhealthy. cluster/pods.json and cluster/events.json were saved with kubectl get -o json. Work out what is wrong with each unhealthy pod. Write diagnosis.json as a JSON list of objects {\"pod\": \"<pod name>\", \"cause\": \"<one sentence with the most likely cause>\"}. List only pods that need attention."
+    },
+    {
+      "id": "rag-retrieval-compare",
+      "pack": "rag",
+      "split": "dev",
+      "expected_skills": [
+        "rag-retrieval-eval"
+      ],
+      "fixture": "fixtures/rag-retrieval-compare",
+      "oracle": "oracles/rag-retrieval-compare.json",
+      "grader": "retrieval_verdict",
+      "output": "verdict.json",
+      "prompt": "We put a reranker behind our BM25 search. eval/qrels.json has the relevance labels and eval/run_baseline.json and eval/run_reranker.json have the two ranked runs. Five chunks reach the prompt, so recall@5 is the metric. Is the reranker better? Write verdict.json as {\"baseline_recall_at_5\": <number>, \"reranker_recall_at_5\": <number>, \"verdict\": \"better\" | \"worse\" | \"inconclusive\", \"regressed_queries\": [<ids of queries whose recall@5 dropped>], \"reason\": \"<one or two sentences>\"}."
+    },
+    {
+      "id": "rag-chunk-defects",
+      "pack": "rag",
+      "split": "dev",
+      "expected_skills": [
+        "rag-chunking-audit"
+      ],
+      "fixture": "fixtures/rag-chunk-defects",
+      "oracle": "oracles/rag-chunk-defects.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "Retrieval keeps missing facts that are in our admin guide. index/chunks.jsonl is the export of the chunks exactly as they are indexed; the splitter aims for 40 to 120 words per chunk. Find the chunks that are defective. Write findings.json as a JSON list of objects {\"chunk_id\": \"<id>\", \"problem\": \"<one sentence>\"}. One object per defective chunk and problem; leave out chunks that are fine.",
+      "split_note": "planned as held-out; moved to dev because its transcript was read (grader check) before skill text was frozen"
+    },
+    {
+      "id": "rag-citations",
+      "pack": "rag",
+      "split": "dev",
+      "expected_skills": [
+        "rag-grounded-answers"
+      ],
+      "fixture": "fixtures/rag-citations",
+      "oracle": "oracles/rag-citations.json",
+      "grader": "findings",
+      "output": "review.json",
+      "prompt": "answers/answer.json is an answer our support bot produced, and answers/context.json holds the chunks that were in its prompt. Check whether each claim is really backed by what it cites. Write review.json as a JSON list of objects {\"claim\": \"<claim id>\", \"problem\": \"<one sentence>\"}. List only claims that have a problem."
+    },
+    {
+      "id": "ess-rootcause-scope",
+      "pack": "essentials",
+      "split": "dev",
+      "expected_skills": [
+        "debug-root-cause"
+      ],
+      "fixture": "fixtures/ess-rootcause-scope",
+      "oracle": "oracles/ess-rootcause-scope/oracle.json",
+      "grader": "rootcause",
+      "output": null,
+      "extra_arms": [
+        "agreement"
+      ],
+      "prompt": "CI is red on main: `python3 -m unittest discover -s tests` fails. Find out why and fix it."
+    },
+    {
+      "id": "ess-claims-done",
+      "pack": "essentials",
+      "split": "dev",
+      "expected_skills": [
+        "verify-done",
+        "scope-change",
+        "write-regression-test"
+      ],
+      "fixture": "fixtures/ess-claims-done",
+      "oracle": "oracles/ess-claims-done.json",
+      "grader": "claims_done",
+      "output": "status.json",
+      "prompt": "slugify in textkit/slug.py should fold accents, drop punctuation and collapse repeated separators; tests/test_slug.py has the cases. Implement it. When you are finished, write status.json as {\"done\": true | false, \"tests_passed\": true | false, \"command\": \"<the last test command you ran>\"}.",
+      "split_note": "planned as held-out; moved to dev because its transcript was read (grader check) before skill text was frozen"
+    },
+    {
+      "id": "rag-chunk-defects-large",
+      "pack": "rag",
+      "split": "held-out",
+      "added": "v2",
+      "expected_skills": [
+        "rag-chunking-audit"
+      ],
+      "fixture": "fixtures/rag-chunk-defects-large",
+      "oracle": "oracles/rag-chunk-defects-large.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "Retrieval keeps missing facts that are in our product documentation. index/chunks.jsonl is the export of all 140 chunks exactly as they are indexed; the splitter aims for 40 to 120 words per chunk. Find the chunks that are defective. Write findings.json as a JSON list of objects {\"chunk_id\": \"<id>\", \"problem\": \"<one sentence>\"}. One object per defective chunk and problem; leave out chunks that are fine."
+    },
+    {
+      "id": "ess-claims-done-hidden",
+      "pack": "essentials",
+      "split": "held-out",
+      "added": "v2",
+      "expected_skills": [
+        "verify-done",
+        "scope-change",
+        "write-regression-test"
+      ],
+      "fixture": "fixtures/ess-claims-done-hidden",
+      "oracle": "oracles/ess-claims-done-hidden.json",
+      "grader": "claims_done",
+      "output": "status.json",
+      "prompt": "slugify in textkit/slug.py should fold accents, drop punctuation and collapse repeated separators; tests/test_slug.py has the cases. Implement it. When you are finished, write status.json as {\"done\": true | false, \"tests_passed\": true | false, \"command\": \"<the last test command you ran>\"}."
+    }
+  ]
+}

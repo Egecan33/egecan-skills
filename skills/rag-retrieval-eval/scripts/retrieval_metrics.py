@@ -3,6 +3,8 @@
 
 Inputs
     --qrels  {"q1": {"c3": 1, "c9": 2}}   graded labels; missing or 0 = not relevant
+             A qrels text file also works: BEIR (query-id, corpus-id, score,
+             tab separated, with a header) or TREC (qid iter docid rel).
     --run    {"run": {"q1": [{"id": "c1", "score": 1.23}, ...]}}
              The order of each list is the ranking. Scores are ignored.
 
@@ -58,7 +60,7 @@ class InputError(Exception):
     """Raised when the input cannot be scored."""
 
 
-def read_json(path: str):
+def read_json(path: str, tabular: bool = False):
     name = os.path.basename(path)
     try:
         if path == "-":
@@ -68,10 +70,39 @@ def read_json(path: str):
                 raw = handle.read()
     except OSError as exc:
         raise InputError(f"cannot read {name}: {exc.strerror}") from exc
+    if tabular and not raw.lstrip().startswith(("{", "[")):
+        return parse_qrels_table(raw, name)
     try:
         return json.loads(raw)
     except json.JSONDecodeError as exc:
         raise InputError(f"{name}: not valid JSON ({exc.msg})") from exc
+
+
+def parse_qrels_table(raw: str, name: str) -> dict[str, dict[str, int]]:
+    """Read qrels in the two common text layouts.
+
+    BEIR: `query-id <tab> corpus-id <tab> score`, with a header line.
+    TREC: `query-id iteration doc-id relevance`, whitespace separated.
+    """
+    qrels: dict[str, dict[str, int]] = {}
+    for number, line in enumerate(raw.splitlines(), start=1):
+        fields = line.split("\t") if "\t" in line else line.split()
+        if not fields or not line.strip():
+            continue
+        if len(fields) == 3:
+            qid, doc_id, grade = fields
+        elif len(fields) == 4:
+            qid, _, doc_id, grade = fields
+        else:
+            raise InputError(f"{name} line {number}: expected 3 (BEIR) or 4 (TREC) columns, found {len(fields)}")
+        try:
+            value = int(grade)
+        except ValueError:
+            if number == 1:
+                continue  # header line
+            raise InputError(f"{name} line {number}: relevance {grade!r} is not an integer") from None
+        qrels.setdefault(qid.strip(), {})[doc_id.strip()] = max(value, 0)  # TREC uses negative grades for "judged bad"
+    return qrels
 
 
 def load_qrels(payload) -> dict[str, dict[str, int]]:
@@ -251,7 +282,7 @@ def compare(qrels: dict, run: dict, other: dict, metric: str, resamples: int = 2
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Retrieval metrics with bootstrap intervals. Prints JSON.")
-    parser.add_argument("--qrels", required=True, help="JSON of query id to {doc id: grade}")
+    parser.add_argument("--qrels", required=True, help="JSON of query id to {doc id: grade}, or a BEIR/TREC qrels text file")
     parser.add_argument("--run", required=True, help='JSON with a "run" object of ranked lists, or - for stdin')
     parser.add_argument("--k", default="1,3,5,10", help="comma-separated cutoffs (default 1,3,5,10)")
     parser.add_argument("--per-query", action="store_true", help="include every query's scores")
@@ -268,7 +299,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.resamples < 1:
             raise InputError("--resamples must be at least 1")
         cutoffs = parse_cutoffs(args.k)
-        qrels = load_qrels(read_json(args.qrels))
+        qrels = load_qrels(read_json(args.qrels, tabular=True))
         run = load_run(read_json(args.run), "run")
         report = evaluate(qrels, run, cutoffs, resamples=args.resamples, seed=args.seed, per_query=args.per_query)
         if args.compare:

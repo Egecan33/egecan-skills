@@ -488,7 +488,7 @@ def main() -> int:
     catalog, _ = load_catalog(args.root.absolute())
     result = {"status": "passed", "skills": len(catalog["skills"]),
               "packs": {pack: len(names) for pack, names in catalog["packs"].items()},
-              "files_checked": len(files), "behavioral_evaluations": "not run", "host_smoke_tests": "not run"}
+              "files_checked": len(files), "model_evaluations": "separate: scripts/eval_behavior.py"}
     if args.inventory:
         result["inventory"] = [{"path": str(p.relative_to(args.root.absolute())),
                                 "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]

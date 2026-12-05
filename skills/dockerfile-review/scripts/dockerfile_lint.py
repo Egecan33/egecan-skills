@@ -16,6 +16,7 @@ Checks
   OPS-DKR-012  curl or wget output piped into a shell
   OPS-DKR-013  shell-form CMD or ENTRYPOINT
   OPS-DKR-014  single-stage build that installs compilers or runs a build
+               (not when the same RUN removes the packages again)
   OPS-DKR-015  no HEALTHCHECK (info; Kubernetes ignores it)
   OPS-DKR-016  sudo in a RUN
 
@@ -54,7 +55,10 @@ HEREDOC = re.compile(r"(?<!<)<<-?\s*([\"']?)([A-Za-z_][A-Za-z0-9_]*)\1")
 APT_UPDATE = re.compile(r"\bapt(?:-get)?\s+(?:-\S+\s+)*update\b")
 APT_INSTALL = re.compile(r"\bapt(?:-get)?\s+(?:-\S+\s+)*install\b")
 APT_USE = re.compile(r"\bapt(?:-get)?\s+(?:-\S+\s+)*(?:install|upgrade|dist-upgrade|full-upgrade|build-dep)\b")
-PIP_INSTALL = re.compile(r"\bpip(?:3(?:\.\d+)?)?\s+(?:-\S+\s+)*install\b")
+PIP_INSTALL = re.compile(r"(?<!\buv )\bpip(?:3(?:\.\d+)?)?\s+(?:-\S+\s+)*install\b")  # `uv pip` is not pip
+PACKAGE_REMOVAL = re.compile(
+    r"\bapk\s+(?:-\S+\s+)*del\b|\bapt(?:-get)?\s+(?:-\S+\s+)*(?:purge|remove|autoremove)\b|--auto-remove\b"
+    r"|\b(?:yum|dnf|microdnf)\s+(?:-\S+\s+)*(?:remove|erase|autoremove)\b")
 CACHE_MOUNT = re.compile(r"--mount=[^\s]*type=cache")
 DEP_INSTALL = re.compile(
     r"\b(?:pip(?:3(?:\.\d+)?)?\s+(?:-\S+\s+)*install|poetry\s+install|pipenv\s+(?:install|sync)|uv\s+sync"
@@ -352,6 +356,8 @@ def lint(text):
         for item in last["items"]:
             flat = item["args"].replace("\n", " ; ")
             if item["cmd"] == "RUN" and (COMPILER.search(flat) or BUILD_STEP.search(flat)):
+                if COMPILER.search(flat) and PACKAGE_REMOVAL.search(flat):
+                    continue  # toolchain installed, used and removed in one layer: nothing to leave behind
                 results.append(finding(
                     "OPS-DKR-014", "low", item["line"], "single-stage build installs compilers or runs a build",
                     "Build in one stage and COPY --from only the artifacts into a small runtime stage."))

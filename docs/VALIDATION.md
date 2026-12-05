@@ -1,46 +1,104 @@
 # Validation record
 
-Checked 2026-12-05 on macOS with Python 3.11.5 and Claude Code 2.1.331. Everything in the first table was run locally from the repository root. The second table lists what was not run.
+Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.169.0. Every number below was produced by a command in this repository; the results files hold the full detail.
 
-## What ran
+## Checks that run in CI
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Package contract | `python3 scripts/validate_package.py` | Passed: 24 skills in 5 packs. Covers frontmatter, word and character budgets, catalog membership, routing hints, links that stay inside a skill folder, source pins, the working-agreement copy, the plugin manifest, and an AST check that bundled scripts import only the standard library and make no network, subprocess or write calls |
-| Evidence-pack fixtures | `python3 scripts/check_fixture.py` | Passed: 7 synthetic teaching cases, offline invariants only |
-| Context budget | `python3 scripts/context_budget.py --check` | README table matches the files. Token figures are characters divided by four, not a tokenizer count |
-| Routing eval | `python3 scripts/eval_routing.py --check` | At or above every floor in `evals/routing/thresholds.json`; README table current |
-| Unit tests | `python3 -m unittest discover -s tests` | 210 passed: package 38, tooling 43, RAG scripts 69, ops scripts 60 |
-| Bundled scripts on their sample data | part of the unit tests | Every script in the RAG and ops packs runs against its `assets/` files; the "bad" samples exit 1 and the "good" samples exit 0 |
-| Workflow self-check | `python3 skills/github-actions-hardening/scripts/workflow_lint.py .github/workflows/validate.yml` | 0 findings |
-| Plugin manifest | `claude plugin validate .` | Passed |
-| Plugin install from a local checkout | `claude plugin marketplace add <checkout>`, then `claude plugin install router@egecan-skills` and `rag@egecan-skills`, in an empty configuration folder | Both installed. `route.py` run from the plugin cache found the catalog and returned `k8s-workload-triage` first for a CrashLoopBackOff query |
-| Plugin install from GitHub | `claude plugin marketplace add Egecan33/egecan-skills`, then `claude plugin install ops@egecan-skills` and `router@egecan-skills`, in an empty configuration folder, against commit 36b4c04 | Both installed; `route.py` from the plugin cache returned `dockerfile-review` first for a Dockerfile query |
-| GitHub Actions | `.github/workflows/validate.yml` on commit 36b4c04 | Passed on Python 3.10 and 3.13 |
+| Package contract | `python3 scripts/validate_package.py` | Passed: 24 skills in 5 packs. Frontmatter, word and character budgets, catalog membership, routing hints, links, source pins, the working-agreement copy, the plugin manifest, and an AST check that bundled scripts use only the standard library with no network, subprocess or write calls |
+| Evidence-pack fixtures | `python3 scripts/check_fixture.py` | Passed: 7 synthetic teaching cases |
+| Context budget | `python3 scripts/context_budget.py --check` | README table matches the files. Token figures are characters divided by four |
+| Routing eval | `python3 scripts/eval_routing.py --check` | At or above every floor in `evals/routing/thresholds.json` |
+| Unit tests | `python3 -m unittest discover -s tests` | 250 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, behavior graders 19 |
+| Workflow self-check | `workflow_lint.py .github/workflows/validate.yml` | 0 findings |
+| GitHub Actions | `.github/workflows/validate.yml` | Passes on Python 3.10 and 3.13 |
 
-## Routing numbers
+## Installation paths
 
-188 queries over 23 routable skills: 160 written for this eval (four English and two Turkish per skill, plus 22 that no skill should answer) and 28 older prompts from the evidence pack. The 160 were written from one-line statements of each skill's purpose, without access to the skills, the hints or the router. Queries are split in half by a hash of their id. Weights and the confidence threshold were chosen on the dev half; the test half was looked at once and nothing was tuned afterwards.
-
-Test half, 80 in-scope queries: the right skill was first for 79%, in the top three for 92%, MRR 0.85. English 76% and 98%, Turkish 83% and 83%. 52 of 80 were marked confident. 11 of 12 out-of-scope queries were flagged as not confident.
-
-Two results that do not flatter the design, kept on purpose:
-
-- On the test half the character 4-gram ranker alone (84% first, 96% top three) beat the fused ranking. On the dev half the fusion was ahead (85% and 96% against 83% and 92%). The sample is too small to call either one better, so the configuration chosen on dev was kept.
-- On 7 near-miss prompts written to resemble a skill without needing it, that skill was still ranked first 5 times. The script returns candidates; the agent has to read the descriptions and decline. That step was not measured.
-
-`python3 scripts/eval_routing.py --json` prints every measurement and `--misses` lists the test queries that fell outside the top three.
-
-## What did not run
-
-| Not run | What that leaves unknown |
+| Path | Result |
 | --- | --- |
-| Any evaluation with a model | Whether an agent follows these skills better than it works without them, and whether the working agreement changes behavior. No such claim is made |
-| Host discovery and trigger tests | Whether Claude Code or Codex picks the right skill from its description in a live session. The 28 trigger prompts and 7 behavior tasks in `evals/` are prepared, not executed |
-| `npx skills add` and other third-party installers | Documented as untested |
-| The ops scripts against a real cluster, registry or image build | They were run on the sample JSON, Dockerfiles and workflows in `assets/` only |
-| The RAG scripts against a real corpus or retriever | Sample data only. The metric code is unit-tested against hand-computed values |
-| Upstream tools of the evidence pack | No SQL, HTTP fuzzing, trace instrumentation, replay or PDF extraction was executed |
+| `claude plugin validate .` | Passed |
+| Plugin install from GitHub (`claude plugin marketplace add Egecan33/egecan-skills`, then `ops@egecan-skills` and `router@egecan-skills`) in an empty configuration folder | Installed; the router found the catalog from the plugin cache |
+| Fresh clone from GitHub | All CI checks pass; `install.py` linked the router, copied the RAG and ops packs, added the working agreement once and refused to add it twice |
+| `install.py router --project <dir>` | Installs into the project's own skills folder (fixed on this date: the flag used to be ignored for skills) |
+
+## Routing
+
+188 queries over 23 routable skills: 160 written for this eval from one-line statements of each skill's purpose, without access to the skills, the hints or the router (four English and two Turkish per skill, plus 22 that no skill should answer), and 28 older prompts from the evidence pack. Queries are split in half by a hash of their id; weights and the confidence threshold were chosen on the dev half.
+
+Test half, 80 in-scope queries: right skill first 79%, in the top three 94%, MRR 0.86. English 76% and 98%, Turkish 83% and 87%. 52 of 80 marked confident; 11 of 12 out-of-scope queries flagged.
+
+Scope notes:
+
+- On the test half the character 4-gram ranker alone (84% first, 96% top three) is ahead of the fusion; on the dev half the fusion is ahead (85% and 96% against 83% and 92%). The configuration chosen on dev was kept.
+- On 7 near-miss prompts written to resemble a skill, the search still ranks that skill first 5 times. Declining a near miss is the agent's step, measured under "Agent sessions" below.
+
+## Real data (`evals/realworld/results.json`, `scripts/eval_realworld.py`)
+
+**Retrieval.** BEIR SciFact (5,183 documents, 300 test queries) and NFCorpus (3,633 documents, 323 test queries), read unconverted.
+
+| | SciFact | NFCorpus |
+| --- | ---: | ---: |
+| BM25 nDCG@10 | 0.6665 (95% interval 0.621 to 0.711) | 0.3050 |
+| Published BEIR BM25 nDCG@10 | 0.665 | 0.325 |
+| Recall@100 (published) | 0.889 (0.908) | 0.237 (0.250) |
+| BM25 with stemming | 0.667 | 0.318 |
+| Fusion of the two, gain over BM25 | +0.0099, interval [0.00007, 0.0195] | +0.0075, interval [0.0036, 0.0118] |
+| Runtime | 2.5 s (13.5 s before the inverted index) | 1.0 s (3.4 s) |
+
+Fusing BM25 with a title-only ranker on SciFact lowered nDCG@10 by 0.137 (interval −0.178 to −0.099).
+
+**Citation checker** on SciFact claims against their gold abstracts: planted errors caught 300/300 (quote from another document), 300/300 (one word changed), 300/300 (missing citation), 300/300 (unknown citation), 266/266 (changed number). On 300 faithful answers, 31 were flagged for a number that is in fact absent from the cited abstract. Retyped quotes with typographic characters were wrongly flagged 13 of 13 times before a fix and 0 of 13 after.
+
+**Chunk audit** on the Prometheus documentation (30 documents, 80,658 words): code blocks cut across chunks found 484 of 484 (236 before a fix) with no false reports; 31 of 31 planted duplicates found.
+
+**Failure triage** on 300 SciFact records from the real retrieval run matched an independent computation. No generator model ran, so the reader-side stages were exercised only by unit tests.
+
+**Linters** on 26 public repositories at pinned commits (`evals/realworld/repos.json`): 77 Dockerfiles, 84 workflows plus 95 found by code search, 49 manifests. No crashes. 247 findings were reviewed by hand against the source (`evals/realworld/review-labels.json`): 11 were wrong (6 Dockerfile, 5 manifest), each was fixed with a regression test, and the samples checked afterwards were 40/40, 40/40, 40/40 and 48/48 correct.
+
+- Against a YAML parser: structural workflow rule counts match on every file.
+- Against actionlint 1.7.12 on script injection: the same 14 of 95 files flagged by both, none by only one. The corpus held no examples of rules OPS-GHA-004 and OPS-GHA-010.
+- Against hadolint 2.15.1 on 73 Dockerfiles: 21 findings in common, 3 only here, 3 only in hadolint, across seven overlapping rules.
+
+**Live cluster.** kind v0.33.0, Kubernetes v1.37.0, twelve planted failures and two healthy controls, five snapshots: 12 of 12 identified in every snapshot with events, 10 of 12 without events. The script as first released identified 8 to 10; the gaps (containers caught between restarts, start errors, a missing ConfigMap volume) were fixed with regression tests. The cluster was deleted afterwards.
+
+## Upstream tools of the evidence pack (`evals/upstream/results.json`)
+
+All seven were installed at the commits pinned in `docs/SOURCES.md` and run on synthetic data on the loopback interface.
+
+| Skill | Version run | Outcome |
+| --- | --- | --- |
+| agent-trajectory-regression | AgentEvals 0.0.9 | Swapped order, changed amount and duplicate call fail the strict match |
+| postgres-tenant-isolation | pgTAP 1.3.5, PostgreSQL 16.16, pg_prove 3.37 | 17 assertions; two of three planted policy defects caught. The third, a permissive `WITH CHECK` on UPDATE alone, is not exploitable in that schema because the SELECT policy still rejects the row; the skill now explains this |
+| openapi-contract-probes | Schemathesis 4.31.1 | Planted violation found, replayed and reproduced |
+| trace-failure-diagnosis | OpenInference semconv 0.1.41, OpenTelemetry SDK 1.46.1 | Overlap, error and recovered retry diagnosed |
+| masked-session-to-sop | rrweb 2.1.7 (npm release matching the pin), Playwright 1.65.2 | Leak through a DOM mutation caught when only inputs are masked |
+| grounded-synthetic-datasets | Curator 0.1.29 | Unsupported answer and invalid locator rejected. Curator ran against a local stub that returns fixed text, so no model generated data |
+| pdf-table-evidence | pdfplumber 0.11.10 | 15 of 15 cells traced to coordinates; the shifted-box control fails as intended |
+
+Sixteen statements in the skills were corrected from what the tools actually did.
+
+## Agent sessions (`evals/behavior/results.json`, `scripts/eval_behavior.py`)
+
+Round one: 84 sessions. Claude Code 2.1.331 with `claude-haiku-5-5`, run with `--setting-sources project,local --strict-mcp-config`, so no user-level skills, plugins or instructions were loaded. Codex 0.169.0 with `gpt-6.1-sol` ran in its normal user setup, which includes many user-level skills; its result is not isolated.
+
+**Discovery**, 10 prompts that fit a skill and 2 that fit none:
+
+| Setup | First measurement | After description edits |
+| --- | --- | --- |
+| Claude Code, all packs | 7/10; none loaded on the 2 unrelated | 8/10 |
+| Claude Code, router only | 2/10; none loaded on the 2 unrelated | 7/10 (unrelated prompts not rerun) |
+| Codex, all packs | 10/10; none loaded on the 2 unrelated | not rerun |
+
+**Behavior**, score = share of planted problems found or checks passed. Mean over the nine original tasks: 0.964 without skills, 0.927 with the skills as first written, 0.986 after the edits (unchanged tasks carried over). Most cells are single runs.
+
+- `debug-root-cause`: 0.8 and 0.8 without, 1.0 and 1.0 with the edited skill. This task was used while editing the skill.
+- Held-out tasks: a tie. On a 140-chunk audit the skill arm scored 0.89 and 0.84 against 0.84 and 0.84, with fewer turns (9.5 against 12).
+- On small tasks the skill arm usually takes more turns.
+- The working agreement alone showed no difference from baseline on the one task and one run where it was tried.
+
+The per-task table is in `evals/behavior/README.md`.
 
 ## Reproduce
 
@@ -50,10 +108,12 @@ python3 scripts/check_fixture.py
 python3 scripts/context_budget.py --check
 python3 scripts/eval_routing.py --check
 python3 -m unittest discover -s tests
+python3 scripts/eval_realworld.py --workdir <folder outside the repo> rag collect lint cluster
+python3 scripts/eval_behavior.py report
 ```
 
-Python 3.10 or newer, no packages to install.
+The first five need Python 3.10 or newer and nothing else. The real-data run needs `gh`, `uv`, Docker, `actionlint`, `kind` and `kubectl`; the behavior run needs Claude Code or Codex and spends model usage.
 
 ## Earlier record
 
-Version 0.1.0 (2026-10-16) shipped the seven evidence skills with 38 tests and 33 fixture expectations. Its review found two defects, both fixed with a failing test first: behavior tasks pointed at teaching cases that contained their answers, and dataset evidence accepted any non-empty locator. Evaluator-side answers and locator checks date from that fix.
+Version 0.1.0 (2026-10-16) shipped the seven evidence skills with 38 tests. Its review found two defects, both fixed with a failing test first: behavior tasks pointed at teaching cases that contained their answers, and dataset evidence accepted any non-empty locator.

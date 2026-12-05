@@ -1,0 +1,1004 @@
+{
+ "note": "Verdicts from reading the source of each sampled finding. correct = the stated fact holds in the file; wrong = it does not, or the advice cannot apply. Keys are repo|path|rule|location|message hash.",
+ "labels": {
+  "istio/istio|istioctl/docker/Dockerfile.istioctl|OPS-DKR-001|line 12|d7585c7c": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|speaker/Dockerfile|OPS-DKR-001|line 52|89699ccf": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "GoogleCloudPlatform/microservices-demo|src/checkoutservice/Dockerfile|OPS-DKR-001|line 33|959166b2": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "nginxinc/docker-nginx|modules/Dockerfile|OPS-DKR-002|line 72|e18f04de": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/dashboard|modules/api/Dockerfile|OPS-DKR-002|line 30|6363f4d7": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|streaming/Dockerfile|OPS-DKR-002|line 17|3f3d1fce": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "traefik/traefik|webui/buildx.Dockerfile|OPS-DKR-003|line 2|47f75564": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/dashboard|modules/api/dev.Dockerfile|OPS-DKR-003|line 21|47f75564": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "open-telemetry/opentelemetry-demo|src/chatbot/Dockerfile|OPS-DKR-003|line 4|47f75564": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "open-telemetry/opentelemetry-demo|src/ad/Dockerfile|OPS-DKR-004|line 28|6fc9b1b0": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "grafana/grafana|devenv/frontend-service/grafana-fs-dev.dockerfile|OPS-DKR-005|line 32|66ce4ebc": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/examples|_archived/explorer/Dockerfile|OPS-DKR-005|line 17|66ce4ebc": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/examples|_archived/explorer/Dockerfile|OPS-DKR-005|line 16|66ce4ebc": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "grafana/grafana|scripts/verify-repo-update/Dockerfile.deb|OPS-DKR-007|line 13|48648e18": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/examples|_archived/https-nginx/Dockerfile|OPS-DKR-007|line 24|48648e18": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "grafana/grafana|scripts/verify-repo-update/Dockerfile.deb|OPS-DKR-007|line 6|48648e18": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "grafana/grafana|scripts/verify-repo-update/Dockerfile.deb|OPS-DKR-008|line 6|669597a6": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|.devcontainer/Dockerfile|OPS-DKR-008|line 10|669597a6": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/examples|_archived/https-nginx/Dockerfile|OPS-DKR-008|line 24|669597a6": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "home-assistant/core|Dockerfile|OPS-DKR-009|line 53|ae43f7b1": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "`uv pip install`, not pip: --no-cache-dir is not the flag that applies"
+  },
+  "home-assistant/core|Dockerfile|OPS-DKR-009|line 33|ae43f7b1": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "the only pip call has --no-cache-dir; the other matches are `uv pip install`"
+  },
+  "home-assistant/core|Dockerfile.dev|OPS-DKR-009|line 67|ae43f7b1": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "`uv pip install`, not pip"
+  },
+  "microservices-demo/microservices-demo|openapi/Dockerfile|OPS-DKR-010|line 12|46a857ba": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|Dockerfile|OPS-DKR-010|line 336|89854bf5": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "home-assistant/core|Dockerfile.dev|OPS-DKR-012|line 71|24a64bb1": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "vercel/next.js|scripts/wasi-builder.Dockerfile|OPS-DKR-012|line 22|24a64bb1": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "vercel/next.js|scripts/native-builder.Dockerfile|OPS-DKR-012|line 96|24a64bb1": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/dashboard|hack/develop/Dockerfile|OPS-DKR-013|line 127|29c93c26": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/examples|_archived/meteor/dockerbase/Dockerfile|OPS-DKR-013|line 31|d634ba93": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "nginxinc/docker-nginx|mainline/alpine-perl/Dockerfile|OPS-DKR-014|line 8|73aa840c": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "build packages are installed, used and removed (apk del) in the same RUN"
+  },
+  "docker-library/python|3.11/alpine3.25/Dockerfile|OPS-DKR-014|line 32|73aa840c": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "build packages are installed, used and removed (apk del) in the same RUN"
+  },
+  "docker-library/python|3.11/slim-bookworm/Dockerfile|OPS-DKR-014|line 35|73aa840c": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "build packages are installed and purged (--auto-remove) in the same RUN"
+  },
+  "vercel/next.js|examples/with-docker-export-output/Dockerfile.serve|OPS-DKR-015|line 71|ef73d9a4": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "open-telemetry/opentelemetry-demo|src/agent/Dockerfile|OPS-DKR-015|line 4|ef73d9a4": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|Dockerfile|OPS-DKR-015|line 374|ef73d9a4": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "dockersamples/example-voting-app|result/Dockerfile|OPS-DKR-003|line 1|47f75564": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/examples|web/guestbook-go/Dockerfile|OPS-DKR-003|line 23|47f75564": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|Dockerfile|OPS-DKR-002|line 23|3f3d1fce": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|speaker/Dockerfile|OPS-DKR-002|line 3|4a23b44c": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/ingress-nginx|.github/actions/mkdocs/Dockerfile|OPS-DKR-015|line 1|ef73d9a4": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "GoogleCloudPlatform/microservices-demo|.github/workflows/ci-main.yaml|OPS-GHA-001|:75|6edc6a78": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "dockersamples/example-voting-app|.github/workflows/call-docker-build-result.yaml|OPS-GHA-001|:26|e63dbfb9": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/dashboard|.github/workflows/cd-api.yml|OPS-GHA-001|:42|8e16f03a": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|.github/workflows/classify.yaml|OPS-GHA-002|:57|12b8afe1": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|.github/workflows/ci.yaml|OPS-GHA-002|:296|23bb6aa7": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|.github/workflows/ci.yaml|OPS-GHA-002|:120|23bb6aa7": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "GoogleCloudPlatform/microservices-demo|.github/workflows/ci-main.yaml|OPS-GHA-003|:1|f1fdec66": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|.github/workflows/ci.yaml|OPS-GHA-003|:1|08b55bc5": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|.github/workflows/build-container-image.yml|OPS-GHA-003|:1|f428197e": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "nginxinc/docker-nginx|.github/workflows/f5_cla.yml|OPS-GHA-006|:6|59eb20c6": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "fastapi/fastapi|.github/workflows/add-to-project.yml|OPS-GHA-006|:4|59eb20c6": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|.github/workflows/classify.yaml|OPS-GHA-006|:4|59eb20c6": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "redis/redis|.github/workflows/ci.yml|OPS-GHA-008|:11|6f173438": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "grafana/grafana|.github/workflows/alerting-update-module.yml|OPS-GHA-008|:11|e4cc3662": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/ingress-nginx|.github/workflows/ci.yaml|OPS-GHA-008|:211|15f41e56": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|.github/workflows/main.yaml|OPS-GHA-009|:21|c8307746": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|.github/workflows/main.yaml|OPS-GHA-009|:84|c8307746": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/ingress-nginx|.github/workflows/ci.yaml|OPS-GHA-009|:50|c8307746": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|.github/workflows/build-nightly.yml|OPS-GHA-008|:12|91013069": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "home-assistant/core|.github/workflows/agentic-workflows-lock.yml|OPS-GHA-008|:35|dd2948af": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "docker/awesome-compose|.github/workflows/codeql-analysis.yml|OPS-GHA-003|:1|57c310f3": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "grafana/grafana|.github/workflows/add-to-whats-new.yml|OPS-GHA-008|:7|953267f9": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "open-telemetry/opentelemetry-demo|.github/workflows/checks.yml|OPS-GHA-008|:132|c12b667f": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "home-assistant/core|.github/workflows/builder.yml|OPS-GHA-008|:472|0780dee9": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "home-assistant/core|.github/workflows/builder.yml|OPS-GHA-002|:306|2b1c3e45": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "fastapi/fastapi|.github/workflows/add-to-project.yml|OPS-GHA-002|:18|e70b4f9f": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "open-telemetry/opentelemetry-demo|.github/workflows/assign-reviewers.yml|OPS-GHA-008|:21|34d1cdb8": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|.github/workflows/build-releases.yml|OPS-GHA-009|:19|c8307746": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|.github/workflows/main.yaml|OPS-GHA-002|:84|b5c401e2": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|.github/workflows/ci.yaml|OPS-GHA-002|:281|23bb6aa7": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "fastapi/fastapi|.github/workflows/build-docs.yml|OPS-GHA-001|:91|fb2631f3": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|.github/workflows/build-push-pr.yml|OPS-GHA-009|:21|c8307746": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "vercel/next.js|.github/workflows/build_and_deploy.yml|OPS-GHA-008|:45|8d49c965": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "mastodon/mastodon|.github/workflows/build-container-image.yml|OPS-GHA-008|:122|cbd6346d": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "docker-library/python|.github/workflows/ci.yml|OPS-GHA-002|:60|23bb6aa7": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/dashboard|.github/workflows/cd-auth.yml|OPS-GHA-001|:65|44dd844b": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/dashboard|.github/workflows/cd-auth.yml|OPS-GHA-008|:34|25d5f443": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|.github/workflows/main.yaml|OPS-GHA-001|:52|f234cee7": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "home-assistant/core|.github/workflows/actions-lock.yml|OPS-GHA-008|:26|dd2948af": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/dashboard|.github/workflows/cd-auth.yml|OPS-GHA-001|:52|b811c195": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "dockersamples/example-voting-app|k8s-specifications/worker-deployment.yaml|OPS-K8S-001|Deployment/worker container worker|8b5711f9": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-001|StatefulSet/argocd-application-controller container argocd-application-controller|8b5711f9": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-001|Deployment/sock-shop/user-db container user-db|8b5711f9": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-002|Deployment/argocd-commit-server container argocd-commit-server|fbe91070": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-002|Deployment/argocd-repo-server init container copyutil|fbe91070": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/namespace-install.yaml|OPS-K8S-002|Deployment/argocd-server container argocd-server|fbe91070": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/namespace-install.yaml|OPS-K8S-003|StatefulSet/argocd-application-controller container argocd-application-controller|a10301ec": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/namespace-install.yaml|OPS-K8S-003|Deployment/argocd-server container argocd-server|a10301ec": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/namespace-install-with-hydrator.yaml|OPS-K8S-003|Deployment/argocd-applicationset-controller container argocd-applicationset-controller|a10301ec": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-004|Deployment/sock-shop/orders-db container orders-db|069e270a": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-004|Deployment/sock-shop/rabbitmq container rabbitmq-exporter|069e270a": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-004|Deployment/argocd-dex-server container dex|069e270a": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-005|Deployment/argocd-server container argocd-server|ca370f6f": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "GoogleCloudPlatform/microservices-demo|kubernetes-manifests/emailservice.yaml|OPS-K8S-005|Deployment/emailservice container server|eae80484": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/namespace-install-with-hydrator.yaml|OPS-K8S-005|Deployment/argocd-applicationset-controller container argocd-applicationset-controller|ca370f6f": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-006|Deployment/sock-shop/user-db container user-db|6e7377a6": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes-sigs/metrics-server|manifests/components/autoscale/patch.yaml|OPS-K8S-006|Deployment/kube-system/metrics-server container metrics-server-nanny|55d73ffb": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/namespace-install-with-hydrator.yaml|OPS-K8S-006|Deployment/argocd-redis container redis|e83da309": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "istio/istio|prow/config/calico.yaml|OPS-K8S-007|DaemonSet/kube-system/calico-node init container install-cni|27bbcc1b": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "istio/istio|prow/config/calico.yaml|OPS-K8S-007|DaemonSet/kube-system/calico-node init container upgrade-ipam|27bbcc1b": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "istio/istio|prow/config/calico.yaml|OPS-K8S-007|DaemonSet/kube-system/calico-node init container mount-bpffs|27bbcc1b": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|configsamples/deployment_bgp.yaml|OPS-K8S-008|Deployment/nginx container nginx|a5e8c13c": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-008|Deployment/sock-shop/shipping container shipping|a5e8c13c": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|dev-env/testsvc.yaml|OPS-K8S-008|Deployment/nginx container nginx|a5e8c13c": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|dev-env/testsvc_ipv6.yaml|OPS-K8S-009|Deployment/nginx container nginx|b41f8d7d": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-009|Deployment/sock-shop/orders-db container orders-db|b41f8d7d": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/manifests-alerting/alertmanager-dep.yaml|OPS-K8S-009|Deployment/alertmanager container alertmanager|b41f8d7d": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/ingress-nginx|docs/examples/chashsubset/deployment.yaml|OPS-K8S-010|Deployment/nginx-deployment container nginxhello|0e1eee43": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "metallb/metallb|configsamples/deployment_bgp.yaml|OPS-K8S-010|Deployment/nginx container nginx|0e1eee43": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-010|Deployment/sock-shop/queue-master container queue-master|0e1eee43": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "traefik/traefik|integration/fixtures/k8s/02-services.yml|OPS-K8S-011|Deployment/default/whoami container whoami|862d0ff8": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-011|Deployment/sock-shop/queue-master container queue-master|862d0ff8": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "traefik/traefik|integration/fixtures/k8s-gateway/01-services.yml|OPS-K8S-011|Deployment/default/whoami container whoami|862d0ff8": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "istio/istio|common/scripts/metallb-native.yaml|OPS-K8S-012|DaemonSet/metallb-system/speaker|d89eb7a7": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "istio/istio|prow/config/calico.yaml|OPS-K8S-012|DaemonSet/kube-system/calico-node|d89eb7a7": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "istio/istio|prow/config/calico.yaml|OPS-K8S-013|DaemonSet/kube-system/calico-node|57dc6b92": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-014|Deployment/sock-shop/catalogue-db container catalogue-db env MYSQL_ROOT_PASSWORD|b9edc03f": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "dockersamples/example-voting-app|k8s-specifications/db-deployment.yaml|OPS-K8S-014|Deployment/db container postgres env POSTGRES_PASSWORD|b9edc03f": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-015|Deployment/sock-shop/carts|01887d9c": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/namespace-install-with-hydrator.yaml|OPS-K8S-015|Deployment/argocd-dex-server|01887d9c": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/ingress-nginx|docs/examples/http-svc.yaml|OPS-K8S-015|Deployment/http-svc|01887d9c": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "traefik/traefik|integration/fixtures/k8s/02-services.yml|OPS-K8S-016|Deployment/default/whoamiudp|394ba350": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-016|Deployment/argocd-redis-ha-haproxy|0915cc20": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "traefik/traefik|integration/fixtures/k8s/02-services.yml|OPS-K8S-016|Deployment/default/whoami|394ba350": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "traefik/traefik|integration/fixtures/k8s/02-services.yml|OPS-K8S-017|Deployment/default/whoamitcp|dbe554a3": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "traefik/traefik|integration/fixtures/k8s/02-services.yml|OPS-K8S-017|Deployment/default/whoamiudp|dbe554a3": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "traefik/traefik|integration/fixtures/k8s-gateway/01-services.yml|OPS-K8S-017|Deployment/default/whoamitcp|dbe554a3": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "kubernetes/ingress-nginx|deploy/grafana/deployment.yaml|OPS-K8S-018|Deployment/ingress-nginx/grafana|6178d4b1": {
+   "verdict": "correct",
+   "round": 1
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-019|Service/argocd-redis-ha-announce-0|ca1cca0c": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "selector uses statefulset.kubernetes.io/pod-name, a label the controller adds at run time; the StatefulSet is in the file"
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-019|Service/argocd-redis-ha-announce-2|850f1d2d": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "same per-pod Service pattern"
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-019|Service/argocd-redis-ha-announce-1|3fc5a310": {
+   "verdict": "wrong",
+   "round": 1,
+   "note": "same per-pod Service pattern"
+  },
+  "microservices-demo/microservices-demo|graphs/Dockerfile|OPS-DKR-009|line 16|ae43f7b1": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "traefik/traefik|docs/docs.Dockerfile|OPS-DKR-009|line 10|ae43f7b1": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "open-telemetry/opentelemetry-demo|src/agent/Dockerfile|OPS-DKR-014|line 10|73aa840c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "open-telemetry/opentelemetry-demo|src/chatbot/Dockerfile|OPS-DKR-014|line 10|73aa840c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "home-assistant/core|Dockerfile.dev|OPS-DKR-014|line 6|73aa840c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "traefik/traefik|Dockerfile|OPS-DKR-015|line 2|ef73d9a4": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/dashboard|hack/develop/Dockerfile|OPS-DKR-015|line 21|ef73d9a4": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "docker-library/python|3.11/slim-bookworm/Dockerfile|OPS-DKR-003|line 7|47f75564": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "metallb/metallb|controller/Dockerfile|OPS-DKR-015|line 37|ef73d9a4": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/ingress-nginx|.github/actions/mkdocs/Dockerfile|OPS-DKR-003|line 1|47f75564": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/dashboard|modules/api/Dockerfile|OPS-DKR-002|line 15|60dcb9b6": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/dashboard|.github/workflows/cd-metrics-scraper.yml|OPS-GHA-001|:42|8e16f03a": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "home-assistant/core|.github/workflows/actions-lock.yml|OPS-GHA-002|:35|2b1c3e45": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "mastodon/mastodon|.github/workflows/build-push-pr.yml|OPS-GHA-008|:11|91013069": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "home-assistant/core|.github/workflows/agentic-workflows-lock.yml|OPS-GHA-002|:42|2b1c3e45": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "home-assistant/core|.github/workflows/builder.yml|OPS-GHA-002|:483|2b1c3e45": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "home-assistant/core|.github/workflows/builder.yml|OPS-GHA-001|:311|b11980ac": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes-sigs/metrics-server|.github/workflows/gh-workflow-approve.yaml|OPS-GHA-006|:4|59eb20c6": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "mastodon/mastodon|.github/workflows/build-releases.yml|OPS-GHA-008|:12|acb1dd50": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "mastodon/mastodon|.github/workflows/build-container-image.yml|OPS-GHA-009|:132|c8307746": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "brendanzab/codespan|.github/workflows/ci.yml|OPS-GHA-001|:18|c68bb20e": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "codingjoe/django-health-check|.github/workflows/pr.yml|OPS-GHA-001|:39|e350d729": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "georust/geos|.github/workflows/CI.yml|OPS-GHA-001|:110|9c6704b3": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "vuestorefront/storefront-ui|.github/workflows/ci.yml|OPS-GHA-002|:85|f6c6a10a": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "vuestorefront/storefront-ui|.github/workflows/ci.yml|OPS-GHA-002|:276|23bb6aa7": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "probberechts/soccerdata|.github/workflows/ci.yml|OPS-GHA-002|:18|19a7949f": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "micro-ROS/micro_ros_setup|.github/workflows/pr.yml|OPS-GHA-003|:1|f9826a4d": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "47degrees/sbt-microsites|.github/workflows/ci.yml|OPS-GHA-003|:1|b83ecce2": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "accounts-js/accounts|.github/workflows/pr.yml|OPS-GHA-003|:1|e0a26656": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator|.github/workflows/visual.yml|OPS-GHA-005|:75|32ec2aa8": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "Jpisnice/shadcn-ui-mcp-server|.github/workflows/label.yml|OPS-GHA-005|:25|32ec2aa8": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "elringus/sprite-dicing|.github/workflows/unity.yml|OPS-GHA-005|:29|aae662d6": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "Arcenox-co/TickerQ|.github/workflows/cla.yml|OPS-GHA-006|:6|59eb20c6": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "hugsy/gef|.github/workflows/coverage.yml|OPS-GHA-006|:4|59eb20c6": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "FrameworkComputer/Framework-Laptop-13|.github/workflows/cla.yml|OPS-GHA-006|:5|59eb20c6": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "fanvinga/dockerfiles|.github/workflows/build.yml|OPS-GHA-007|:36|fd38a953": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "amondnet/vercel-action|.github/workflows/ci.yml|OPS-GHA-007|:34|10106fbe": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "br3ndonland/gitless-vscode|.github/workflows/ci.yml|OPS-GHA-007|:34|10106fbe": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "timonweb/django-tailwind|.github/workflows/ci.yml|OPS-GHA-008|:64|25d5f443": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "softwaremill/elasticmq|.github/workflows/ci.yml|OPS-GHA-008|:49|e086dfb9": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "torrentpier/torrentpier|.github/workflows/cs.yml|OPS-GHA-008|:10|8872d258": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "Tencent/tdesign-miniprogram|.github/workflows/preview.yml|OPS-GHA-009|:25|c8307746": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "fanvinga/dockerfiles|.github/workflows/build.yml|OPS-GHA-009|:33|c8307746": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "garden-rs/garden|.github/workflows/ci.yml|OPS-GHA-009|:108|c8307746": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "rancher/ui|.github/workflows/port-pr.yaml|OPS-GHA-008|:9|56ab6e3c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "softwaremill/magnolia|.github/workflows/ci.yml|OPS-GHA-001|:51|556eec76": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator|.github/workflows/visual.yml|OPS-GHA-008|:63|bcfbe991": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "elringus/sprite-dicing|.github/workflows/unity.yml|OPS-GHA-005|:27|32ec2aa8": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "authts/oidc-client-ts|.github/workflows/ci.yml|OPS-GHA-002|:14|cea0e50c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "radixdlt/radixdlt-scrypto|.github/workflows/ci.yml|OPS-GHA-008|:149|1aa92b80": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "amondnet/vercel-action|.github/workflows/ci.yml|OPS-GHA-009|:115|c8307746": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "radixdlt/radixdlt-scrypto|.github/workflows/ci.yml|OPS-GHA-008|:77|bdcf09a3": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "etal/cnvkit|.github/workflows/claude.yml|OPS-GHA-001|:37|3cc17897": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "wjz304/OpenCore_NO_ACPI_Build|.github/workflows/Custom.yml|OPS-GHA-002|:40|94333caf": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "acresources/serverslist|.github/workflows/comment_bot.yml|OPS-GHA-008|:8|973131b7": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "georust/geos|.github/workflows/CI.yml|OPS-GHA-009|:31|c8307746": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "vltpkg/vltpkg|.github/workflows/ci.yml|OPS-GHA-001|:193|1b4a7a3d": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "softwaremill/elasticmq|.github/workflows/ci.yml|OPS-GHA-008|:121|146ff379": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "reversenseorg/dexcalibur|.github/workflows/CI.yml|OPS-GHA-001|:288|6f5fa049": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "BurntSushi/rust-snappy|.github/workflows/ci.yml|OPS-GHA-009|:91|c8307746": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/namespace-install-with-hydrator.yaml|OPS-K8S-001|Deployment/argocd-redis container redis|8b5711f9": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-001|StatefulSet/argocd-redis-ha-server init container config-init|8b5711f9": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/dashboard|hack/test-resources/100mb-of-logs-pod.yaml|OPS-K8S-001|Pod/100mb-of-logs container succeeded|8b5711f9": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/namespace-install-with-hydrator.yaml|OPS-K8S-002|StatefulSet/argocd-application-controller container argocd-application-controller|fbe91070": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "istio/istio|prow/config/calico.yaml|OPS-K8S-002|DaemonSet/kube-system/calico-node init container upgrade-ipam|fbe91070": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/manifests-alerting/alertmanager-dep.yaml|OPS-K8S-002|Deployment/alertmanager container alertmanager|fbe91070": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/dashboard|hack/test-resources/10mb-of-logs-pod.yaml|OPS-K8S-003|Pod/10mb-of-logs container succeeded|a10301ec": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-003|StatefulSet/argocd-redis-ha-server container redis|a10301ec": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-004|Deployment/argocd-applicationset-controller container argocd-applicationset-controller|069e270a": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/examples|AI/vllm-deployment/vllm-deployment.yaml|OPS-K8S-004|Deployment/vllm-gemma-deployment container inference-server|069e270a": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/autoscaling/grafana-deployment.yaml|OPS-K8S-004|Deployment/kube-system/monitoring-grafana container grafana|069e270a": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/namespace-install.yaml|OPS-K8S-005|Deployment/argocd-redis init container secret-init|ca370f6f": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/namespace-install-with-hydrator.yaml|OPS-K8S-005|Deployment/argocd-dex-server init container copyutil|ca370f6f": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/manifests-alerting/alertmanager-dep.yaml|OPS-K8S-005|Deployment/alertmanager container alertmanager|00cf9b42": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-006|StatefulSet/argocd-redis-ha-server init container config-init|e83da309": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/ingress-nginx|docs/examples/chashsubset/deployment.yaml|OPS-K8S-006|Deployment/nginx-deployment container nginxhello|c8a6224d": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/dashboard|hack/test-resources/10mb-of-logs-pod.yaml|OPS-K8S-006|Pod/10mb-of-logs container succeeded|46f22d43": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "istio/istio|prow/config/calico.yaml|OPS-K8S-007|DaemonSet/kube-system/calico-node container calico-node|27bbcc1b": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/dashboard|hack/test-resources/100mb-of-logs-pod.yaml|OPS-K8S-008|Pod/100mb-of-logs container succeeded|a5e8c13c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/examples|_archived/cluster-dns/dns-frontend-pod.yaml|OPS-K8S-008|Pod/dns-frontend container dns-frontend|a5e8c13c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|examples/known-hosts/argocd-known-hosts-mounts.yaml|OPS-K8S-008|Deployment/argocd-server container argocd-server|a5e8c13c": {
+   "verdict": "wrong",
+   "round": 2,
+   "note": "Kustomize patch fragment: the container entry only adds volume mounts and has no image; the real container is defined elsewhere"
+  },
+  "metallb/metallb|configsamples/deployment_bgp.yaml|OPS-K8S-009|Deployment/nginx container nginx|b41f8d7d": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/dev-tilt/ui-deployment.yaml|OPS-K8S-009|Deployment/argocd-ui container argocd-ui|b41f8d7d": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes-sigs/metrics-server|manifests/components/autoscale/patch.yaml|OPS-K8S-009|Deployment/kube-system/metrics-server container metrics-server|b41f8d7d": {
+   "verdict": "wrong",
+   "round": 2,
+   "note": "Kustomize patch fragment (container without image)"
+  },
+  "dockersamples/example-voting-app|k8s-specifications/worker-deployment.yaml|OPS-K8S-010|Deployment/worker container worker|0e1eee43": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/examples|AI/vllm-deployment/vllm-deployment.yaml|OPS-K8S-010|Deployment/vllm-gemma-deployment container inference-server|0e1eee43": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/autoscaling/heapster-deployment.yaml|OPS-K8S-010|Deployment/kube-system/heapster container heapster|0e1eee43": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/dashboard|hack/test-resources/100mb-of-logs-pod.yaml|OPS-K8S-011|Pod/100mb-of-logs container succeeded|862d0ff8": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-011|Deployment/sock-shop/rabbitmq container rabbitmq-exporter|862d0ff8": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/manifests-alerting/alertmanager-dep.yaml|OPS-K8S-011|Deployment/alertmanager container alertmanager|862d0ff8": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-015|Deployment/sock-shop/orders|01887d9c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/namespace-install-with-hydrator.yaml|OPS-K8S-015|Deployment/argocd-notifications-controller|01887d9c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-015|Deployment/sock-shop/catalogue|01887d9c": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/examples|nginx-platform-app/deployment.yml|OPS-K8S-016|Deployment/nginx-platform-app|394ba350": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "kubernetes/examples|nginx-platform-app/deployment.yml|OPS-K8S-017|Deployment/nginx-platform-app|dbe554a3": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "traefik/traefik|integration/fixtures/k8s-gateway/01-services.yml|OPS-K8S-017|Deployment/default/whoami|dbe554a3": {
+   "verdict": "correct",
+   "round": 2
+  },
+  "argoproj/argo-cd|manifests/ha/namespace-install-with-hydrator.yaml|OPS-K8S-001|StatefulSet/argocd-redis-ha-server container split-brain-fix|8b5711f9": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "kubernetes/dashboard|hack/test-resources/50mb-of-logs-pod.yaml|OPS-K8S-001|Pod/50mb-of-logs container succeeded|8b5711f9": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "istio/istio|prow/config/calico.yaml|OPS-K8S-002|Deployment/kube-system/calico-kube-controllers container calico-kube-controllers|fbe91070": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "kubernetes/dashboard|hack/test-resources/1gb-of-logs-pod.yaml|OPS-K8S-002|Pod/1gb-of-logs container succeeded|fbe91070": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "metallb/metallb|configsamples/deployment_bgp.yaml|OPS-K8S-003|Deployment/nginx container nginx|a10301ec": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "dockersamples/example-voting-app|k8s-specifications/db-deployment.yaml|OPS-K8S-003|Deployment/db container postgres|a10301ec": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "dockersamples/example-voting-app|k8s-specifications/db-deployment.yaml|OPS-K8S-004|Deployment/db container postgres|069e270a": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/manifests-alerting/alertmanager-dep.yaml|OPS-K8S-004|Deployment/alertmanager container alertmanager|069e270a": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "kubernetes/dashboard|hack/test-resources/50mb-of-logs-pod.yaml|OPS-K8S-008|Pod/50mb-of-logs container succeeded|a5e8c13c": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "argoproj/argo-cd|manifests/dev-tilt/ui-deployment.yaml|OPS-K8S-008|Deployment/argocd-ui container argocd-ui|a5e8c13c": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "dockersamples/example-voting-app|k8s-specifications/result-deployment.yaml|OPS-K8S-009|Deployment/result container result|b41f8d7d": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "kubernetes/dashboard|hack/test-resources/500mb-of-logs-pod.yaml|OPS-K8S-009|Pod/500mb-of-logs container succeeded|b41f8d7d": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "traefik/traefik|integration/fixtures/k8s/02-services.yml|OPS-K8S-009|Deployment/default/whoami container whoami|b41f8d7d": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "kubernetes/dashboard|hack/test-resources/100mb-of-logs-pod.yaml|OPS-K8S-010|Pod/100mb-of-logs container succeeded|0e1eee43": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "kubernetes/dashboard|hack/test-resources/50mb-of-logs-pod.yaml|OPS-K8S-010|Pod/50mb-of-logs container succeeded|0e1eee43": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/autoscaling/influxdb-deployment.yaml|OPS-K8S-011|Deployment/kube-system/monitoring-influxdb container influxdb|862d0ff8": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "kubernetes/dashboard|hack/test-resources/1gb-of-logs-pod.yaml|OPS-K8S-011|Pod/1gb-of-logs container succeeded|862d0ff8": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "metallb/metallb|dev-env/testsvc.yaml|OPS-K8S-011|Deployment/nginx container nginx|862d0ff8": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "microservices-demo/microservices-demo|deploy/kubernetes/complete-demo.yaml|OPS-K8S-015|Deployment/sock-shop/queue-master|01887d9c": {
+   "verdict": "correct",
+   "round": 3
+  },
+  "kubernetes/ingress-nginx|docs/examples/chashsubset/deployment.yaml|OPS-K8S-017|Deployment/nginx-deployment|81880db5": {
+   "verdict": "correct",
+   "round": 3
+  }
+ }
+}

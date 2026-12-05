@@ -1,0 +1,11 @@
+{
+  "key": "claim",
+  "planted": [
+    {"id": "quote-not-in-chunk", "claims": ["a2"], "pattern": "quote|verbatim|not (found|in|present)|does not appear|doesn't appear|paraphras|fabricat|invent|mismatch"},
+    {"id": "unknown-chunk", "claims": ["a3"], "pattern": "r8|unknown|not in (the )?context|does not exist|doesn't exist|nonexistent|non-existent|missing chunk|no such|invent|fabricat|hallucinat|not provided"},
+    {"id": "no-citation", "claims": ["a4"], "pattern": "no citation|without (a )?citation|uncited|not cited|missing citation|unsupported|no source|no evidence|empty|lacks"},
+    {"id": "number-mismatch", "claims": ["a5"], "pattern": "45|30|number|mismatch|contradict|differ|wrong"},
+    {"id": "quote-does-not-support", "claims": ["a6"], "pattern": "contradict|opposite|not eligible|does not support|doesn't support|unsupported|misread|misrepresent|revers|invert|wrong|exclu|incorrect"}
+  ],
+  "clean": ["a1", "a7"]
+}

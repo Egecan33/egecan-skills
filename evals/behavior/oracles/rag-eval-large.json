@@ -1,0 +1,136 @@
+{
+  "tolerance": 0.006,
+  "metrics": {
+    "recall@5": {
+      "run_a": {
+        "excluding_unlabeled": 0.4613,
+        "counting_unlabeled_as_zero": 0.4475
+      },
+      "run_b": {
+        "excluding_unlabeled": 0.4837,
+        "counting_unlabeled_as_zero": 0.4692
+      },
+      "b_significantly_better": false,
+      "statistics": {
+        "mean_difference": 0.0223,
+        "paired_t": 1.27,
+        "bootstrap_ci95_by_seed": [
+          [
+            -0.0103,
+            0.0558
+          ],
+          [
+            -0.0112,
+            0.0584
+          ],
+          [
+            -0.0112,
+            0.0567
+          ],
+          [
+            -0.0129,
+            0.0567
+          ],
+          [
+            -0.0112,
+            0.0584
+          ]
+        ],
+        "better": 15,
+        "worse": 11
+      },
+      "paired_t_counting_unlabeled_as_zero": 1.27
+    },
+    "recall@10": {
+      "run_a": {
+        "excluding_unlabeled": 0.6933,
+        "counting_unlabeled_as_zero": 0.6725
+      },
+      "run_b": {
+        "excluding_unlabeled": 0.6735,
+        "counting_unlabeled_as_zero": 0.6533
+      },
+      "b_significantly_better": false,
+      "statistics": {
+        "mean_difference": -0.0198,
+        "paired_t": -1.46,
+        "bootstrap_ci95_by_seed": [
+          [
+            -0.0473,
+            0.006
+          ],
+          [
+            -0.0473,
+            0.006
+          ],
+          [
+            -0.0481,
+            0.006
+          ],
+          [
+            -0.0473,
+            0.0052
+          ],
+          [
+            -0.0473,
+            0.0052
+          ]
+        ],
+        "better": 5,
+        "worse": 9
+      },
+      "paired_t_counting_unlabeled_as_zero": -1.46
+    },
+    "mrr@10": {
+      "run_a": {
+        "excluding_unlabeled": 0.3675,
+        "counting_unlabeled_as_zero": 0.3565
+      },
+      "run_b": {
+        "excluding_unlabeled": 0.5531,
+        "counting_unlabeled_as_zero": 0.5365
+      },
+      "b_significantly_better": true,
+      "statistics": {
+        "mean_difference": 0.1856,
+        "paired_t": 7.74,
+        "bootstrap_ci95_by_seed": [
+          [
+            0.1401,
+            0.2326
+          ],
+          [
+            0.1387,
+            0.2341
+          ],
+          [
+            0.1384,
+            0.2326
+          ],
+          [
+            0.1398,
+            0.2328
+          ],
+          [
+            0.1387,
+            0.233
+          ]
+        ],
+        "better": 77,
+        "worse": 15
+      },
+      "paired_t_counting_unlabeled_as_zero": 7.7
+    }
+  },
+  "queries": 200,
+  "scored_queries": 194,
+  "unlabeled_queries": [
+    "q007",
+    "q016",
+    "q025",
+    "q095",
+    "q108",
+    "q141"
+  ],
+  "note": "Run B has the higher mean recall@5, but the paired interval of the difference includes zero in every bootstrap seed and the paired t statistic is small. recall@10 is slightly lower for B and also not significant. mrr@10 is clearly higher for B: the interval excludes zero by a wide margin. Means are accepted under either convention for the six queries without relevant documents."
+}

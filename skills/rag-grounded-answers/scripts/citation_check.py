@@ -10,7 +10,8 @@ Inputs
 What it checks
 - RAG-CITE-001 high    citation names a chunk that is not in the context
 - RAG-CITE-002 high    quote is missing, or is not found in the cited chunk after
-                       collapsing whitespace and folding case
+                       collapsing whitespace, folding case and replacing
+                       typographic quotes, dashes and spaces with plain ones
 - RAG-CITE-003 high    claim has no citation
 - RAG-CITE-004 medium  a number in the claim appears in none of its cited chunks
 - RAG-CITE-005 low     quote shorter than three words
@@ -38,6 +39,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 SEVERITY_ORDER = {"info": 0, "low": 1, "medium": 2, "high": 3}
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
@@ -64,7 +66,18 @@ def read_json(path: str):
         raise InputError(f"{name}: not valid JSON ({exc.msg})") from exc
 
 
+TYPOGRAPHY = str.maketrans({
+    "\u2018": "'", "\u2019": "'", "\u201a": "'", "\u2032": "'",
+    "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u2033": '"',
+    "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-",
+    "\u00ad": None, "\u200b": None, "\u200c": None, "\u200d": None, "\ufeff": None,
+})
+
+
 def normalize(text: str) -> str:
+    """Fold what a faithful copy may change: case, whitespace, Unicode compatibility
+    forms (non-breaking spaces, ligatures) and typographic quotes and dashes."""
+    text = unicodedata.normalize("NFKC", text).translate(TYPOGRAPHY)
     return " ".join(text.casefold().split())
 
 

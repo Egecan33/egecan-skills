@@ -1,0 +1,46 @@
+name: Issue triage
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+jobs:
+  classify:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Detect bug reports
+        id: detect
+        run: |
+          title="${{ github.event.issue.title }}"
+          if echo "$title" | grep -qi "bug"; then
+            echo "kind=bug" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Add the bug label
+        if: steps.detect.outputs.kind == 'bug'
+        uses: actions/github-script@e64f589a2c6a4f395b7c431ef9456c7538167399 # v7.0.1
+        with:
+          script: |
+            await github.rest.issues.addLabels({
+              ...context.repo,
+              issue_number: context.issue.number,
+              labels: ['bug'],
+            });
+  commands:
+    if: github.event_name == 'issue_comment'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Handle slash commands
+        uses: actions/github-script@e64f589a2c6a4f395b7c431ef9456c7538167399 # v7.0.1
+        with:
+          script: |
+            const body = `${{ github.event.comment.body }}`;
+            if (body.trim().startsWith('/assign')) {
+              await github.rest.issues.addAssignees({
+                ...context.repo,
+                issue_number: context.issue.number,
+                assignees: [context.actor],
+              });
+            }

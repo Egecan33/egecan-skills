@@ -16,7 +16,7 @@ Request an authorized, sanitized trace export with trace/span/parent IDs, timest
 1. Validate timestamp units, parent links, missing spans, duplicate IDs, and clock skew. Normalize a copy; retain a safe provenance link/hash for the source export.
 2. Group by trace and operation kinds such as AGENT, RETRIEVER, LLM, and TOOL. Inspect retries, error events and status propagation; unset status is not necessarily success, and error events may exist on a recovered request.
 3. Measure root wall time and overlapping child intervals. Do not sum inclusive child durations into end-to-end latency. Report critical-path evidence and uninstrumented gaps separately; incomplete parentage makes causal conclusions conditional.
-4. Identify the earliest evidenced failure, its downstream propagation, and competing explanations. A slow retriever span does not reveal whether the cause is network, index, or queueing without additional evidence.
+4. Identify the earliest evidenced failure, its downstream propagation, and competing explanations. Order errors by when they were recorded (exception event or span end), not by span start; an enclosing span starts first but receives its status last. A slow retriever span does not reveal whether the cause is network, index, or queueing without additional evidence.
 5. Compare like-for-like traces only when workload, version, and sampling permit it. Do not compute population p95 from one trace, cost without a pricing/token basis, or answer groundedness from retrieval scores alone.
 6. Propose the next discriminating check and any targeted instrumentation change. Do not change exporters or send data to a new backend as an incidental fix.
 

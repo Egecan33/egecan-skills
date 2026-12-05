@@ -37,7 +37,7 @@ Output is JSON: `summary.by_severity` and `findings` (id `OPS-DKR-001` to `016`,
 - **HEALTHCHECK** (015, info) helps under Docker and Compose. Kubernetes health checking is defined by probes in the pod spec, not by the image, so do not add one for a Kubernetes-only image.
 - **Digest pins** freeze security patches too; recommend them only with automated updates.
 - **003** cannot see a `USER` set inside the base image; check the base before insisting.
-- **007** to **009** are reported only for stages that reach the final image.
+- **007** to **009** are reported only for stages that reach the final image. **014** is not reported when the same `RUN` removes the toolchain it installed.
 - **010** is expected when the install step needs the source tree, as with `pip install .`.
 
 ## Deliver
