@@ -40,6 +40,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 BEHAVIOR = ROOT / "evals" / "behavior"
@@ -65,6 +66,43 @@ def catalog_skills() -> set[str]:
 
 def load_tasks() -> list[dict]:
     return json.loads((BEHAVIOR / "tasks.json").read_text(encoding="utf-8"))["tasks"]
+
+
+def task_round(task: dict) -> int:
+    return int(task.get("round", 1))
+
+
+def skill_script_names(skills: list[str]) -> list[str]:
+    """File names of the scripts bundled with these skills, e.g. pod_triage.py."""
+    return sorted(path.name for skill in skills for path in (ROOT / "skills" / skill / "scripts").glob("*.py"))
+
+
+def tree_digest(paths: list[Path]) -> str:
+    """One sha256 over the relative names and bytes of every file under the given paths."""
+    digest = hashlib.sha256()
+    for base in paths:
+        files = [base] if base.is_file() else sorted(item for item in base.rglob("*")
+                                                     if item.is_file() and "__pycache__" not in item.parts)
+        for item in files:
+            digest.update(item.relative_to(ROOT).as_posix().encode())
+            digest.update(b"\0")
+            digest.update(item.read_bytes())
+            digest.update(b"\0")
+    return digest.hexdigest()
+
+
+def frozen_inputs() -> dict:
+    """Digests of everything round two may not change after its first run."""
+    tasks = [task for task in load_tasks() if task_round(task) == 2]
+    return {
+        "skills_tree": tree_digest([ROOT / "skills"]),
+        "installer": tree_digest([ROOT / "scripts" / "install.py"]),
+        "tasks": {task["id"]: {
+            "fixture": tree_digest([BEHAVIOR / task["fixture"]]),
+            "oracle": tree_digest([BEHAVIOR / task["oracle"]]),
+            "prompt": hashlib.sha256(task["prompt"].encode()).hexdigest(),
+        } for task in tasks},
+    }
 
 
 # --------------------------------------------------------------------------- project setup
@@ -225,10 +263,20 @@ def grade_task(task: dict, project: Path, events: list[dict], files_before: dict
     fixture = BEHAVIOR / task["fixture"]
     value, valid = read_output(project, task["output"])
     kind = task["grader"]
+    if kind == "findings" and task_round(task) == 2:
+        amended = amended_oracle(task["id"], oracle)
+        grade = graders.grade_findings(value, amended, valid)
+        if amended is not oracle:
+            grade["grade_preregistered"] = graders.grade_findings(value, oracle, valid)
+        return grade
     if kind == "findings":
         return graders.grade_findings(value, oracle, valid)
     if kind == "pod_triage":
         return graders.grade_pod_triage(value, oracle, valid)
+    if kind == "pod_list":
+        return graders.grade_pod_list(value, oracle, valid)
+    if kind == "metric_verdicts":
+        return graders.grade_metric_verdicts(value, oracle, valid)
     if kind == "retrieval_verdict":
         return graders.grade_retrieval_verdict(value, oracle, valid)
     if kind == "rootcause":
@@ -262,9 +310,12 @@ def run_behavior_trial(task: dict, arm: str, rep: int, args) -> dict:
     prepare_behavior_project(task, arm, project)
     files_before = file_digests(project)
     (base / "files_before.json").write_text(json.dumps(files_before), encoding="utf-8")
+    started = time.monotonic()
     run = run_agent(claude_command(task["prompt"], args.model), project, base / "transcript.jsonl", args.timeout)
-    return behavior_record(task, arm, rep, args.label, project, run["events"], files_before,
-                           {"stopped": run["stopped"], "exit_code": run["exit_code"]})
+    extra = {"stopped": run["stopped"], "exit_code": run["exit_code"]}
+    if task_round(task) == 2:
+        extra["wall_seconds"] = round(time.monotonic() - started, 1)
+    return behavior_record(task, arm, rep, args.label, project, run["events"], files_before, extra)
 
 
 def behavior_record(task, arm, rep, label, project, events, files_before, extra) -> dict:
@@ -289,12 +340,25 @@ def behavior_record(task, arm, rep, label, project, events, files_before, extra)
     }
     record.update(graders.run_facts(events))
     record.update(extra)
+    if task_round(task) == 2:
+        commands = [str(call["input"].get("command", "")) for call in calls if call["name"] == "Bash"]
+        names = skill_script_names(task["expected_skills"])
+        result = next((event for event in events if event.get("type") == "result"), {})
+        record.update({
+            "round": 2,
+            "expected_script_run": any(name in command for name in names for command in commands),
+            "result_subtype": result.get("subtype"),
+            "result_text_head": str(result.get("result") or "")[:160] if result.get("is_error") else None,
+        })
     return record
 
 
 def command_behavior(args) -> None:
-    tasks = [task for task in load_tasks() if not args.tasks or task["id"] in args.tasks.split(",")]
+    tasks = [task for task in load_tasks() if task_round(task) == args.round
+             and (not args.tasks or task["id"] in args.tasks.split(","))]
     arms = args.arms.split(",")
+    if args.round == 2:
+        check_frozen()
     trials = []
     for task in tasks:
         for arm in arms:
@@ -309,11 +373,14 @@ def command_behavior(args) -> None:
         for future in concurrent.futures.as_completed(futures):
             record = future.result()
             records.append(record)
+            if args.round == 2:
+                save_round2([record], attempt=True)
             print(json.dumps({key: record.get(key) for key in ("task", "arm", "rep", "skills_loaded", "num_turns",
                                                                "cost_usd", "stopped")}
                              | {"score": record["grade"]["score"], "wrong": record["grade"].get("wrong_claims")}),
                   file=sys.stderr, flush=True)
-    save_records(records)
+    if args.round != 2:
+        save_records(records)
 
 
 # --------------------------------------------------------------------------- discovery command
@@ -392,6 +459,124 @@ def save_records(new: list[dict]) -> None:
     RESULTS.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+# --------------------------------------------------------------------------- round two
+
+ROUND2 = "round2"
+
+
+def amended_oracle(task_id: str, oracle: dict) -> dict:
+    """The answer key with post-run pattern amendments applied; the same object when none applies."""
+    path = BEHAVIOR / "round2_grader_amendments.json"
+    listed = json.loads(path.read_text(encoding="utf-8"))["amendments"] if path.is_file() else []
+    mine = [item for item in listed if item["task"] == task_id]
+    if not mine:
+        return oracle
+    result = json.loads(json.dumps(oracle))
+    for item in mine:
+        for entry in result["planted"]:
+            if entry["id"].startswith(item["planted_id_prefix"]):
+                entry["pattern"] = f'{entry["pattern"]}|{item["add_pattern"]}'
+    return result
+
+
+def check_frozen() -> None:
+    """Refuse to run round two unless it was pre-registered and its inputs still match."""
+    data = json.loads(RESULTS.read_text(encoding="utf-8"))
+    registered = (data.get(ROUND2) or {}).get("preregistration")
+    if not registered:
+        raise SystemExit("round two is not pre-registered: run `eval_behavior.py preregister` first")
+    if registered["frozen_inputs"] != frozen_inputs():
+        raise SystemExit("round-two inputs (skills, installer, fixtures, oracles or prompts) changed after "
+                         "pre-registration; refusing to run")
+
+
+def command_preregister(args) -> None:
+    """Record digests of the round-two inputs before the first model run. Run once."""
+    data = json.loads(RESULTS.read_text(encoding="utf-8"))
+    block = data.setdefault(ROUND2, {})
+    if block.get("runs"):
+        raise SystemExit("round two already has runs; its pre-registration cannot be rewritten")
+    tasks = [task for task in load_tasks() if task_round(task) == 2]
+    block["preregistration"] = {
+        "written": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "tasks": [task["id"] for task in tasks],
+        "design": args.design,
+        "frozen_inputs": frozen_inputs(),
+    }
+    block.setdefault("attempts", [])
+    block.setdefault("runs", [])
+    RESULTS.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"pre-registered {len(tasks)} tasks", file=sys.stderr)
+
+
+def save_round2(new: list[dict], attempt: bool = False) -> None:
+    """Round-two records live under their own key; round-one runs and summary are not touched."""
+    data = json.loads(RESULTS.read_text(encoding="utf-8"))
+    block = data.setdefault(ROUND2, {})
+    merged = {record_key(record): record for record in block.get("runs", [])}
+    merged.update({record_key(record): record for record in new})
+    block["runs"] = [merged[key] for key in sorted(merged, key=lambda item: tuple(str(part) for part in item))]
+    if attempt:
+        block.setdefault("attempts", []).extend(
+            {"task": record["task"], "arm": record["arm"], "rep": record["rep"], "stopped": record.get("stopped"),
+             "is_error": record.get("is_error"), "num_turns": record.get("num_turns"),
+             "wall_seconds": record.get("wall_seconds")} for record in new)
+    block["summary"] = summarize_round2(block["runs"])
+    registered = (block.get("preregistration") or {}).get("frozen_inputs")
+    block["frozen_inputs_unchanged"] = registered == frozen_inputs() if registered else None
+    RESULTS.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def summarize_round2(runs: list[dict]) -> dict:
+    """Per task and arm: every run's numbers and their means; then the means over tasks."""
+    cells = {}
+    for record in runs:
+        cells.setdefault(record["task"], {}).setdefault(record["arm"], []).append(record)
+    tasks, overall = {}, {}
+    for task, arms in cells.items():
+        for arm, records in arms.items():
+            records = sorted(records, key=lambda record: record["rep"])
+            cell = {
+                "runs": len(records),
+                "recall": [record["grade"]["score"] for record in records],
+                "wrong_claims": [record["grade"].get("wrong_claims") for record in records],
+                "turns": [record.get("num_turns") for record in records],
+                "cost_usd": [round(record["cost_usd"], 4) if isinstance(record.get("cost_usd"), float) else None
+                             for record in records],
+                "wall_seconds": [record.get("wall_seconds") for record in records],
+                "skill_loaded": sum(1 for record in records if record["expected_skill_loaded"]),
+                "script_run": sum(1 for record in records if record.get("expected_script_run")),
+                "not_completed": sum(1 for record in records if record.get("stopped") or record.get("is_error")
+                                     or record.get("num_turns") is None),
+            }
+            if any("grade_preregistered" in record["grade"] for record in records):
+                frozen = [record["grade"].get("grade_preregistered", record["grade"]) for record in records]
+                cell["recall_preregistered"] = [grade["score"] for grade in frozen]
+                cell["wrong_claims_preregistered"] = [grade.get("wrong_claims") for grade in frozen]
+                cell["mean_recall_preregistered"] = mean(cell["recall_preregistered"])
+                cell["mean_wrong_claims_preregistered"] = mean(cell["wrong_claims_preregistered"])
+            if any("verdicts_correct" in record["grade"] for record in records):
+                cell["verdicts_correct"] = [record["grade"].get("verdicts_correct") for record in records]
+            for key in ("recall", "wrong_claims", "turns", "cost_usd", "wall_seconds"):
+                cell[f"mean_{key}"] = mean(cell[key])
+            tasks.setdefault(task, {})[arm] = cell
+            overall.setdefault(arm, []).append(cell)
+    summary = {"tasks": tasks, "overall": {}}
+    for arm, group in overall.items():
+        summary["overall"][arm] = {
+            "tasks": len(group), "runs": sum(cell["runs"] for cell in group),
+            "skill_loaded": sum(cell["skill_loaded"] for cell in group),
+            "script_run": sum(cell["script_run"] for cell in group),
+            "not_completed": sum(cell["not_completed"] for cell in group),
+        }
+        for key in ("recall", "wrong_claims", "turns", "cost_usd", "wall_seconds"):
+            summary["overall"][arm][f"mean_of_task_means_{key}"] = mean([cell[f"mean_{key}"] for cell in group])
+        for key in ("recall", "wrong_claims"):
+            summary["overall"][arm][f"mean_of_task_means_{key}_preregistered"] = mean(
+                [cell.get(f"mean_{key}_preregistered", cell[f"mean_{key}"]) for cell in group])
+    return summary
+
+
 def mean(values: list) -> float | None:
     values = [value for value in values if isinstance(value, (int, float)) and not isinstance(value, bool)]
     return round(sum(values) / len(values), 4) if values else None
@@ -437,6 +622,10 @@ def summarize(runs: list[dict]) -> dict:
 
 
 def command_report(args) -> None:
+    if args.round == 2:
+        save_round2([])
+        print(json.dumps(json.loads(RESULTS.read_text(encoding="utf-8"))[ROUND2]["summary"], indent=1))
+        return
     data = json.loads(RESULTS.read_text(encoding="utf-8"))
     data["summary"] = summarize(data["runs"])
     RESULTS.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -449,7 +638,8 @@ def command_regrade(args) -> None:
     tasks = {task["id"]: task for task in load_tasks()}
     prompts = {item["id"]: item for item in json.loads((BEHAVIOR / "discovery.json").read_text(encoding="utf-8"))["prompts"]}
     updated = []
-    for record in data["runs"]:
+    source = data[ROUND2]["runs"] if args.round == 2 else data["runs"]
+    for record in source:
         if record["kind"] == "behavior":
             base = Path(args.workdir) / record["label"] / record["task"] / f'{record["arm"]}-{record["rep"]}'
         else:
@@ -465,17 +655,22 @@ def command_regrade(args) -> None:
                 pass
         if record["kind"] == "behavior":
             files_before = json.loads((base / "files_before.json").read_text(encoding="utf-8"))
+            extra = {"stopped": record.get("stopped"), "exit_code": record.get("exit_code")}
+            if args.round == 2:
+                extra["wall_seconds"] = record.get("wall_seconds")
             fresh = behavior_record(tasks[record["task"]], record["arm"], record["rep"], record["label"],
-                                    base / "project", events, files_before,
-                                    {"stopped": record.get("stopped"), "exit_code": record.get("exit_code")})
+                                    base / "project", events, files_before, extra)
             fresh["date"] = record["date"]
         else:
             fresh = discovery_record(prompts[record["prompt_id"]], host, record["mode"], record["label"],
                                      record.get("model"), events, record.get("stopped"))
             fresh["date"] = record["date"]
         updated.append(fresh)
-    save_records(updated)
-    print(f"regraded {len(updated)} of {len(data['runs'])} runs", file=sys.stderr)
+    if args.round == 2:
+        save_round2(updated)
+    else:
+        save_records(updated)
+    print(f"regraded {len(updated)} of {len(source)} runs", file=sys.stderr)
 
 
 def main() -> None:
@@ -495,6 +690,8 @@ def main() -> None:
     behavior.add_argument("--arms", default="baseline,skill,agreement")
     behavior.add_argument("--reps", type=int, default=2)
     behavior.add_argument("--first-rep", type=int, default=1, help="number of the first repetition (to add runs later)")
+    behavior.add_argument("--round", type=int, default=1, choices=(1, 2),
+                          help="2 runs the pre-registered large tasks and stores them under the round2 key")
     behavior.set_defaults(run=command_behavior)
 
     discovery = commands.add_parser("discovery")
@@ -507,10 +704,16 @@ def main() -> None:
 
     regrade = commands.add_parser("regrade")
     regrade.add_argument("--workdir", required=True)
+    regrade.add_argument("--round", type=int, default=1, choices=(1, 2))
     regrade.set_defaults(run=command_regrade)
 
     report = commands.add_parser("report")
+    report.add_argument("--round", type=int, default=1, choices=(1, 2))
     report.set_defaults(run=command_report)
+
+    preregister = commands.add_parser("preregister", help="freeze the round-two inputs before the first run")
+    preregister.add_argument("--design", required=True, help="one paragraph: arms, repetitions, retry rule")
+    preregister.set_defaults(run=command_preregister)
 
     args = parser.parse_args()
     if getattr(args, "model", "") is None:

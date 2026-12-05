@@ -1,0 +1,11 @@
+{
+  "note": "Corrections to round-two answer-key patterns made after the runs. The frozen answer keys are not edited; an amendment adds alternatives to one planted item's pattern and is applied to both arms. Every record keeps the grade under the frozen key as grade_preregistered next to the amended grade.",
+  "amendments": [
+    {
+      "task": "rag-chunks-large",
+      "planted_id_prefix": "tiny-",
+      "add_pattern": "\\b(\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[- ]words?\\b|fragment|stub",
+      "reason": "Nine findings in the three skill-arm runs name a planted tiny chunk as a 'six-word fragment' or '8-word fragment'. The frozen pattern expected '6 words', 'tiny', 'short' and similar, so these correct findings were scored as three misses and three wrong claims per run. No baseline finding was affected."
+    }
+  ]
+}

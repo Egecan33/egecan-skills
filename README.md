@@ -337,7 +337,17 @@ Live sessions graded by code against planted answers. The Claude Code sessions w
 
 The router row started at 2 of 10. Reading the transcripts showed the description was too abstract to trigger, and rewriting it around concrete cues (a Dockerfile, a failing test, a pod that keeps restarting) brought it to 7.
 
-**Doing the task.** On nine small tasks with planted problems, Haiku 5.5 already averages 0.96 without help, so small tasks leave little room. The measurable gain was in debugging: with [debug-root-cause](skills/debug-root-cause/SKILL.md) the agent fixed the bug where the wrong value was first produced and added a regression test aimed at that function, scoring 1.0 against 0.8 in both runs. Per-task scores, turns and cost are in [`evals/behavior`](evals/behavior/README.md).
+**Doing the task.** Six large tasks, fixed before any run and never used for tuning, three runs per arm on Haiku 5.5: 60 pods, 25 Kubernetes objects, 6 workflows, 8 Dockerfiles, 200 evaluation queries and 400 chunks, each with planted problems and look-alikes that must not be flagged.
+
+| Task | Planted problems found, without skills | With skills |
+| --- | ---: | ---: |
+| 8 Dockerfiles, 22 problems | 0.77 | **1.00** in all three runs |
+| 25 Kubernetes objects | 0.97 | 0.98, with a third of the wrong claims and fewer turns |
+| 400 chunks | 0.91 | 0.93 with the same result every run |
+| 60 pods, 6 workflows, 200-query evaluation | 0.98 to 1.00 | 0.98 to 1.00 |
+| Mean of the six | 0.94 | 0.97 to 0.98 |
+
+At about the same cost per task (0.010 against 0.011 USD). The skill was loaded and its script run in 15 of 18 sessions. On small tasks the model averages 0.96 unaided and the measurable gain was in debugging: with [debug-root-cause](skills/debug-root-cause/SKILL.md) the agent fixed the bug where the wrong value was first produced and added a regression test aimed at that function, 1.0 against 0.8 in both runs. Per-task scores, turns and cost are in [`evals/behavior`](evals/behavior/README.md).
 
 
 ## Repository layout

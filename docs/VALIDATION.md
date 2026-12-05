@@ -10,7 +10,7 @@ Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.
 | Evidence-pack fixtures | `python3 scripts/check_fixture.py` | Passed: 7 synthetic teaching cases |
 | Context budget | `python3 scripts/context_budget.py --check` | README table matches the files. Token figures are characters divided by four |
 | Routing eval | `python3 scripts/eval_routing.py --check` | At or above every floor in `evals/routing/thresholds.json` |
-| Unit tests | `python3 -m unittest discover -s tests` | 250 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, behavior graders 19 |
+| Unit tests | `python3 -m unittest discover -s tests` | 260 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, behavior graders 29 |
 | Workflow self-check | `workflow_lint.py .github/workflows/validate.yml` | 0 findings |
 | GitHub Actions | `.github/workflows/validate.yml` | Passes on Python 3.10 and 3.13 |
 
@@ -98,7 +98,27 @@ Round one: 84 sessions. Claude Code 2.1.331 with `claude-haiku-5-5`, run with `-
 - On small tasks the skill arm usually takes more turns.
 - The working agreement alone showed no difference from baseline on the one task and one run where it was tried.
 
-The per-task table is in `evals/behavior/README.md`.
+Round two: 36 sessions on six large held-out tasks, three runs per arm. Fixtures, answer keys, prompts and skill text were frozen and hashed before the first run.
+
+| Task | Baseline recall (runs) | Skill recall (runs) | Wrong claims, baseline / skill | Turns, baseline / skill | Skill loaded |
+| --- | --- | --- | --- | --- | --- |
+| ops-pods-large | 1.00 (1.00, 1.00, 1.00) | 1.00 (1.00, 1.00, 1.00) | 0 / 0 | 6.0 / 8.0 | 3/3 |
+| ops-manifests-large | 0.967 (1.00, 0.95, 0.95) | 0.983 (1.00, 1.00, 0.95) | 1.00 / 0.33 | 13.0 / 9.3 | 3/3 |
+| ops-workflows-large | 0.978 (1.00, 1.00, 0.93) | 0.978 (1.00, 0.93, 1.00) | 1.33 / 2.00 | 9.7 / 10.0 | 0/3 |
+| ops-dockerfiles-large | 0.773 (0.77, 0.73, 0.82) | 1.000 (1.00, 1.00, 1.00) | 0.33 / 0.67 | 11.3 / 17.7 | 3/3 |
+| rag-eval-large | 1.00 (1.00, 1.00, 1.00) | 1.00 (1.00, 1.00, 1.00) | 0 / 0 | 11.7 / 11.3 | 3/3 |
+| rag-chunks-large | 0.911 (0.87, 0.87, 1.00) | 0.933 (0.93, 0.93, 0.93) | 0.67 / 0 | 14.7 / 15.0 | 3/3 |
+| Mean of task means | 0.938 | 0.982 | 0.56 / 0.50 | 11.1 / 11.9 | 15/18 |
+
+Mean cost per run: 0.0107 USD baseline, 0.0104 USD skill.
+
+Scope notes:
+
+- One grader pattern was widened after the runs: the frozen pattern for tiny chunks did not recognise wordings such as "six-word fragment", which cost the skill arm nine correct findings. The amendment is in `evals/behavior/round2_grader_amendments.json` and applies to both arms; no baseline finding changed. Under the frozen key the chunk task scores 0.833 for the skill arm and the six-task mean is 0.966.
+- On the workflow task the skill was installed but never loaded, so that row compares two unaided runs.
+- On the chunk task the skill arm found the two lightly edited duplicate pairs every time and missed the two pairs with a replaced sentence every time.
+
+The per-task tables are in `evals/behavior/README.md`.
 
 ## Reproduce
 

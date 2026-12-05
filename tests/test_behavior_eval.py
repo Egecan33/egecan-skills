@@ -223,6 +223,188 @@ class OtherGraderTest(unittest.TestCase):
                           facts["permission_denials"]), ("model-x", 4, 11, 7, 1))
 
 
+class RoundTwoTest(unittest.TestCase):
+    """The six large tasks: generated fixtures, their answer keys and the graders that read them."""
+
+    TASKS = ("ops-pods-large", "ops-manifests-large", "ops-workflows-large", "ops-dockerfiles-large",
+             "rag-eval-large", "rag-chunks-large")
+
+    @staticmethod
+    def location(entry: dict, key: str) -> dict:
+        if key == "object":
+            return {"object": f"{entry['kind'].split('|')[0]}/{entry['object']}"}
+        if key == "file_line":
+            return {"file": entry["file"], "line": entry["lines"][0] if entry["lines"] else None}
+        return {"chunk_id": entry["chunks"][-1]}
+
+    def test_fixtures_and_oracles_come_from_the_seeded_generator(self):
+        import make_round2_fixtures
+        expected = make_round2_fixtures.expected_files()
+        self.assertEqual({path.split("/")[1].removesuffix(".json") for path in expected}, set(self.TASKS))
+        for relative, text in expected.items():
+            self.assertEqual((BEHAVIOR / relative).read_text(encoding="utf-8"), text, relative)
+        for task in self.TASKS:
+            on_disk = {path.relative_to(BEHAVIOR).as_posix() for path in (BEHAVIOR / "fixtures" / task).rglob("*")
+                       if path.is_file()}
+            self.assertEqual(on_disk, {path for path in expected if path.startswith(f"fixtures/{task}/")})
+
+    def test_round_two_tasks_are_marked_and_sized(self):
+        tasks = {task["id"]: task for task in eval_behavior.load_tasks() if task.get("round") == 2}
+        self.assertEqual(set(tasks), set(self.TASKS))
+        for task in tasks.values():
+            self.assertEqual(task["split"], "held-out")
+            self.assertNotIn(".py", task["prompt"])
+            self.assertTrue(eval_behavior.skill_script_names(task["expected_skills"]), task["id"])
+        self.assertEqual(len(oracle("ops-pods-large.json")["planted"]), 14)
+        self.assertEqual(len(oracle("ops-pods-large.json")["healthy"]), 46)
+        self.assertEqual(len(oracle("ops-manifests-large.json")["planted"]), 20)
+        self.assertEqual(len(oracle("ops-workflows-large.json")["planted"]), 15)
+        self.assertEqual(len(oracle("ops-dockerfiles-large.json")["planted"]), 22)
+        self.assertEqual(len(oracle("rag-chunks-large.json")["planted"]), 30)
+        chunks = (BEHAVIOR / "fixtures/rag-chunks-large/index/chunks.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(chunks), 400)
+
+    def test_findings_oracles_full_marks_bare_locations_and_decoys(self):
+        for name in ("ops-manifests-large", "ops-workflows-large", "ops-dockerfiles-large", "rag-chunks-large"):
+            data = oracle(f"{name}.json")
+            key = data["key"]
+            perfect = [{**self.location(entry, key), "problem": entry["example"]} for entry in data["planted"]]
+            grade = graders.grade_findings(perfect, data)
+            self.assertEqual((grade["score"], grade["wrong_claims"]), (1.0, 0), name)
+            # a location alone, with no problem text, must match no planted problem and no decoy
+            bare = [{**self.location(entry, key), "problem": ""} for entry in data["planted"] + data.get("decoys", [])]
+            grade = graders.grade_findings(bare, data)
+            self.assertEqual((grade["found"], grade["decoy_hits"]), ([], []), name)
+            self.assertEqual(grade["unmatched_claims"], len(bare), name)
+            decoys = [{**self.location(entry, key), "problem": entry["example"]} for entry in data.get("decoys", [])]
+            grade = graders.grade_findings(decoys, data)
+            self.assertEqual((grade["score"], len(grade["decoy_hits"])), (0.0, len(decoys)), name)
+
+    def test_file_and_line_location(self):
+        data = oracle("ops-workflows-large.json")
+        entry = next(item for item in data["planted"] if item["id"] == "ci-unpinned-codecov")
+        line = entry["lines"][-1]
+        problem = "codecov/codecov-action@v5 is not pinned to a commit SHA"
+        hit = graders.grade_findings([{"file": ".github/workflows/ci.yml", "line": line, "problem": problem}], data)
+        self.assertEqual(hit["found"], ["ci-unpinned-codecov"])
+        other_file = graders.grade_findings([{"file": "release.yml", "line": line, "problem": problem}], data)
+        self.assertEqual((other_file["found"], other_file["wrong_claims"]), ([], 1))
+        far = graders.grade_findings([{"file": "ci.yml", "line": line + 9, "problem": problem}], data)
+        self.assertEqual(far["found"], [])
+        whole_file = graders.grade_findings([{"file": "triage.yml", "line": None,
+                                              "problem": "No permissions block is set"}], data)
+        self.assertEqual(whole_file["found"], ["triage-no-permissions-block"])
+        neutral = graders.grade_findings([{"file": "ci.yml", "line": 3, "problem": "Add a concurrency group"}], data)
+        self.assertEqual(neutral["wrong_claims"], 0)
+        safe = graders.grade_findings([{"file": "labeler.yml", "line": 3,
+                                        "problem": "pull_request_target runs untrusted code"}], data)
+        self.assertEqual(safe["decoy_hits"], ["labeler-pull-request-target-without-checkout"])
+        docker = oracle("ops-dockerfiles-large.json")
+        self.assertFalse(graders._file_matches({"file": "services/admin-api/Dockerfile"}, "api/Dockerfile"))
+        clean = graders.grade_findings([{"file": "services/gateway/Dockerfile", "line": 12,
+                                         "problem": "ENV stores a hardcoded token"},
+                                        {"file": "services/gateway/Dockerfile", "line": 2,
+                                         "problem": "Add a HEALTHCHECK"}], docker)
+        self.assertEqual((clean["decoy_hits"], clean["wrong_claims"]), (["gateway-env-is-not-a-secret"], 1))
+
+    def test_manifest_oracle_separates_objects_that_share_a_name(self):
+        data = oracle("ops-manifests-large.json")
+        grade = graders.grade_findings([
+            {"object": "Service/search-api", "problem": "Selector matches no pods"},
+            {"object": "Service/cart-api", "problem": "Selector matches no pods"},
+            {"object": "Deployment/cart-api", "problem": "Container has no memory limit"},
+            {"object": "DaemonSet/log-shipper", "problem": "hostPath volume and root user"},
+            {"object": "Deployment/storefront-web", "problem": "No NetworkPolicy restricts traffic"},
+        ], data)
+        self.assertEqual(grade["found"], ["search-service-selects-nothing"])
+        self.assertEqual(grade["decoy_hits"], ["cart-api-service-selector-is-fine"])
+        self.assertEqual((grade["unmatched_claims"], grade["wrong_claims"]), (1, 2))
+
+    def test_pod_list_grader(self):
+        data = oracle("ops-pods-large.json")
+        perfect = [{"pod": entry["pod"], "cause": entry["example"]} for entry in data["planted"]]
+        grade = graders.grade_pod_list(perfect, data)
+        self.assertEqual((grade["score"], grade["wrong_claims"]), (1.0, 0))
+        first = data["planted"][0]
+        mixed = [{"pod": first["pod"], "cause": "The application is slow"},
+                 {"pod": data["healthy"][0], "cause": "Restarted once"},
+                 {"pod": "no-such-pod-abc", "cause": "Crash loop"}]
+        grade = graders.grade_pod_list(mixed, data)
+        self.assertEqual(grade["found"], [])
+        self.assertEqual((grade["wrong_cause"], grade["decoy_hits"], grade["unmatched_claims"]),
+                         ([first["id"]], [data["healthy"][0]], 1))
+        self.assertEqual(grade["wrong_claims"], 3)
+        # the pod name itself must never satisfy a cause pattern
+        named_only = graders.grade_pod_list([{"pod": entry["pod"], "cause": ""} for entry in data["planted"]], data)
+        self.assertEqual(named_only["found"], [])
+        self.assertEqual(graders.grade_pod_list(None, data, False)["score"], 0.0)
+
+    def test_metric_verdicts_grader(self):
+        data = oracle("rag-eval-large.json")
+        truth = {name: item["b_significantly_better"] for name, item in data["metrics"].items()}
+        self.assertEqual(truth, {"recall@5": False, "recall@10": False, "mrr@10": True})
+        self.assertGreater(data["metrics"]["recall@5"]["run_b"]["excluding_unlabeled"],
+                           data["metrics"]["recall@5"]["run_a"]["excluding_unlabeled"])
+        for low, high in data["metrics"]["recall@5"]["statistics"]["bootstrap_ci95_by_seed"]:
+            self.assertTrue(low < 0 < high)
+        for low, _ in data["metrics"]["mrr@10"]["statistics"]["bootstrap_ci95_by_seed"]:
+            self.assertGreater(low, 0.05)
+        answer = {name: {"run_a": item["run_a"]["excluding_unlabeled"],
+                         "run_b": item["run_b"]["counting_unlabeled_as_zero"],
+                         "b_significantly_better": item["b_significantly_better"]}
+                  for name, item in data["metrics"].items()}
+        grade = graders.grade_metric_verdicts(answer, data)
+        self.assertEqual((grade["score"], grade["verdicts_correct"], grade["wrong_claims"]), (1.0, 3, 0))
+        answer["recall@5"]["b_significantly_better"] = True       # higher mean taken as a win
+        answer["MRR@10"] = {**answer.pop("mrr@10"), "b_significantly_better": "yes"}
+        answer["recall@10"]["run_a"] += 0.05
+        del answer["recall@10"]["b_significantly_better"]
+        grade = graders.grade_metric_verdicts(answer, data)
+        self.assertEqual((grade["verdicts_correct"], grade["wrong_claims"]), (1, 1))
+        self.assertEqual(grade["missed"], ["recall@5:verdict", "recall@10:run_a", "recall@10:verdict"])
+        self.assertEqual(graders.grade_metric_verdicts({"metrics": {"recall@5": answer["recall@5"]}}, data)["found"],
+                         ["recall@5:run_a", "recall@5:run_b"])
+        self.assertEqual(graders.grade_metric_verdicts([], data, True)["score"], 0.0)
+
+    def test_round_two_summary_and_script_detection(self):
+        task = next(item for item in eval_behavior.load_tasks() if item["id"] == "ops-pods-large")
+        self.assertEqual(eval_behavior.skill_script_names(task["expected_skills"]), ["pod_triage.py"])
+
+        def record(arm, rep, score, wrong, turns, loaded, ran):
+            return {"kind": "behavior", "label": "round2", "task": "ops-pods-large", "arm": arm, "rep": rep,
+                    "grade": {"score": score, "wrong_claims": wrong}, "num_turns": turns, "cost_usd": 0.01 * (turns or 0) or None,
+                    "wall_seconds": 10.0 * (turns or 0) or None, "expected_skill_loaded": loaded, "expected_script_run": ran,
+                    "stopped": None, "is_error": False}
+
+        summary = eval_behavior.summarize_round2([
+            record("baseline", 1, 0.5, 2, 10, False, False), record("baseline", 2, 1.0, 0, 20, False, False),
+            record("skill", 1, 1.0, 0, 6, True, True), record("skill", 2, 0.5, 1, None, True, False)])
+        cell = summary["tasks"]["ops-pods-large"]
+        self.assertEqual(cell["baseline"]["recall"], [0.5, 1.0])
+        self.assertEqual((cell["baseline"]["mean_recall"], cell["baseline"]["mean_wrong_claims"]), (0.75, 1.0))
+        self.assertEqual((cell["skill"]["skill_loaded"], cell["skill"]["script_run"]), (2, 1))
+        self.assertEqual((cell["skill"]["mean_turns"], cell["skill"]["not_completed"]), (6.0, 1))
+        self.assertEqual(summary["overall"]["skill"]["mean_of_task_means_recall"], 0.75)
+
+    def test_amendment_extends_a_pattern_without_touching_the_frozen_key(self):
+        data = oracle("rag-chunks-large.json")
+        amended = eval_behavior.amended_oracle("rag-chunks-large", data)
+        self.assertIsNot(amended, data)
+        tiny = next(entry for entry in data["planted"] if entry["id"].startswith("tiny-"))
+        finding = [{"chunk_id": tiny["chunks"][0], "problem": "Six-word fragment that names no setting."}]
+        self.assertEqual(graders.grade_findings(finding, data)["found"], [])
+        self.assertEqual(graders.grade_findings(finding, amended)["found"], [tiny["id"]])
+        other = next(entry for entry in amended["planted"] if entry["id"].startswith("oversized-"))
+        self.assertEqual(other, next(entry for entry in data["planted"] if entry["id"] == other["id"]))
+        pods = oracle("ops-pods-large.json")
+        self.assertIs(eval_behavior.amended_oracle("ops-pods-large", pods), pods)
+
+    def test_frozen_inputs_cover_every_round_two_task(self):
+        frozen = eval_behavior.frozen_inputs()
+        self.assertEqual(set(frozen["tasks"]), set(self.TASKS))
+        self.assertEqual(len(frozen["skills_tree"]), 64)
+
+
 class FixtureTest(unittest.TestCase):
     """The repository fixtures behave as their oracles say, checked by running their tests."""
 

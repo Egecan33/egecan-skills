@@ -1230,7 +1230,7 @@ ENTRYPOINT ["/usr/local/bin/migrator"]
           "runs as root|run as root|running as root|as root|root user|non-root",
           "The container runs as root.")
     decoy("migrator-verified-download", "migrator", "migrator-verified-download",
-          "unverified|without verif|no checksum|not verified|integrity|without a checksum",
+          r"unverified|without verif|no checksum|not verified|integrity|without (a )?checksum",
           "The binary is downloaded without checksum verification.")
     neutral = [{"file": None, "lines": None, "pattern":
                 r"healthcheck|digest|sha256|dockerignore|\blabel|package version|"

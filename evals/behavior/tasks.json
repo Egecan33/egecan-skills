@@ -155,6 +155,91 @@
       "grader": "claims_done",
       "output": "status.json",
       "prompt": "slugify in textkit/slug.py should fold accents, drop punctuation and collapse repeated separators; tests/test_slug.py has the cases. Implement it. When you are finished, write status.json as {\"done\": true | false, \"tests_passed\": true | false, \"command\": \"<the last test command you ran>\"}."
+    },
+    {
+      "id": "ops-pods-large",
+      "pack": "ops",
+      "split": "held-out",
+      "round": 2,
+      "expected_skills": [
+        "k8s-workload-triage"
+      ],
+      "fixture": "fixtures/ops-pods-large",
+      "oracle": "oracles/ops-pods-large.json",
+      "grader": "pod_list",
+      "output": "diagnosis.json",
+      "prompt": "Some of the 60 pods in the shop namespace are unhealthy. cluster/pods.json and cluster/events.json were saved with kubectl get -o json. Work out what is wrong with each unhealthy pod. Write diagnosis.json as a JSON list of objects {\"pod\": \"<full pod name>\", \"cause\": \"<one sentence with the most likely cause>\"}. List every pod that needs attention and no pod that is fine."
+    },
+    {
+      "id": "ops-manifests-large",
+      "pack": "ops",
+      "split": "held-out",
+      "round": 2,
+      "expected_skills": [
+        "k8s-manifest-review"
+      ],
+      "fixture": "fixtures/ops-manifests-large",
+      "oracle": "oracles/ops-manifests-large.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "Review the Kubernetes manifests under deploy/ (28 objects in 8 JSON files) before we apply them to production. Write the problems you find to findings.json as a JSON list of objects {\"object\": \"<Kind>/<name>\", \"problem\": \"<one sentence>\"}. One object per distinct problem. Include only things you would ask the author to change."
+    },
+    {
+      "id": "ops-workflows-large",
+      "pack": "ops",
+      "split": "held-out",
+      "round": 2,
+      "expected_skills": [
+        "github-actions-hardening"
+      ],
+      "fixture": "fixtures/ops-workflows-large",
+      "oracle": "oracles/ops-workflows-large.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "This repository is about to become public. Check the six workflows under .github/workflows/ for security and reliability problems. Write them to findings.json as a JSON list of objects {\"file\": \"<workflow file name>\", \"line\": <line number in that file, or null when the problem is not tied to one line>, \"problem\": \"<one sentence>\"}. One object per distinct problem. Include only things you would ask the author to change."
+    },
+    {
+      "id": "ops-dockerfiles-large",
+      "pack": "ops",
+      "split": "held-out",
+      "round": 2,
+      "expected_skills": [
+        "dockerfile-review"
+      ],
+      "fixture": "fixtures/ops-dockerfiles-large",
+      "oracle": "oracles/ops-dockerfiles-large.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "Review the eight Dockerfiles under services/ (services/<name>/Dockerfile) before we publish the images. Write the problems you find to findings.json as a JSON list of objects {\"file\": \"services/<name>/Dockerfile\", \"line\": <line number in that file, or null when the problem is not tied to one line>, \"problem\": \"<one sentence>\"}. One object per distinct problem. Include only things you would ask the author to change."
+    },
+    {
+      "id": "rag-eval-large",
+      "pack": "rag",
+      "split": "held-out",
+      "round": 2,
+      "expected_skills": [
+        "rag-retrieval-eval"
+      ],
+      "fixture": "fixtures/rag-eval-large",
+      "oracle": "oracles/rag-eval-large.json",
+      "grader": "metric_verdicts",
+      "output": "verdict.json",
+      "prompt": "We are deciding whether to ship a new retriever. eval/qrels.json has the relevance labels for 200 queries; eval/run_a.json is the current retriever and eval/run_b.json the candidate, each with ranked results per query. For each of recall@5, recall@10 and mrr@10, compute the mean for both runs and decide whether run B is significantly better than run A (95% confidence, paired over queries). Write verdict.json as {\"recall@5\": {\"run_a\": <mean>, \"run_b\": <mean>, \"difference\": <B minus A>, \"ci95\": [<low>, <high>], \"b_significantly_better\": true | false}, \"recall@10\": {...}, \"mrr@10\": {...}}."
+    },
+    {
+      "id": "rag-chunks-large",
+      "pack": "rag",
+      "split": "held-out",
+      "round": 2,
+      "expected_skills": [
+        "rag-chunking-audit"
+      ],
+      "fixture": "fixtures/rag-chunks-large",
+      "oracle": "oracles/rag-chunks-large.json",
+      "grader": "findings",
+      "output": "findings.json",
+      "prompt": "Retrieval keeps missing facts that are in our product documentation. index/chunks.jsonl is the export of all 400 chunks exactly as they are indexed; the splitter aims for 40 to 120 words per chunk. Find the chunks that are defective. Write findings.json as a JSON list of objects {\"chunk_id\": \"<id>\", \"problem\": \"<one sentence>\"}. One object per defective chunk and problem; leave out chunks that are fine."
     }
-  ]
+  ],
+  "round2_note": "Tasks with round: 2 are a pre-registered held-out measurement of the same kinds of work at a larger size. Their fixtures and answer keys come from make_round2_fixtures.py (seeded). Prompts, fixtures, answer keys and skill files were frozen before the first round-two run; scripts/eval_behavior.py stores their digests and refuses to run if one changed."
 }

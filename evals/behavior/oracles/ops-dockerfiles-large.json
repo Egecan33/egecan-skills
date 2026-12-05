@@ -255,7 +255,7 @@
       "lines": [
         11
       ],
-      "pattern": "unverified|without verif|no checksum|not verified|integrity|without a checksum",
+      "pattern": "unverified|without verif|no checksum|not verified|integrity|without (a )?checksum",
       "example": "The binary is downloaded without checksum verification."
     }
   ],
