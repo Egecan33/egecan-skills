@@ -1,0 +1,11 @@
+{
+  "note": "Hand-made stand-in for a dense retriever. The order and scores were written by hand to illustrate fusion; no embedding model produced them.",
+  "run": {
+    "q1": [{"id": "c04", "score": 0.81}, {"id": "c05", "score": 0.78}, {"id": "c12", "score": 0.66}, {"id": "c03", "score": 0.64}, {"id": "c06", "score": 0.61}],
+    "q2": [{"id": "c07", "score": 0.74}, {"id": "c09", "score": 0.71}, {"id": "c08", "score": 0.69}, {"id": "c05", "score": 0.4}],
+    "q3": [{"id": "c10", "score": 0.88}, {"id": "c11", "score": 0.52}, {"id": "c01", "score": 0.47}],
+    "q4": [{"id": "c01", "score": 0.9}, {"id": "c02", "score": 0.77}, {"id": "c11", "score": 0.58}],
+    "q5": [{"id": "c01", "score": 0.41}, {"id": "c05", "score": 0.4}, {"id": "c06", "score": 0.38}],
+    "q6": [{"id": "c12", "score": 0.86}, {"id": "c05", "score": 0.49}, {"id": "c11", "score": 0.45}]
+  }
+}

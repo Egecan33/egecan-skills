@@ -1,0 +1,25 @@
+{
+  "abstained": false,
+  "claims": [
+    {
+      "text": "The K2 kettle has a 36 month warranty.",
+      "citations": [{"chunk_id": "w1", "quote": "covered for 24 months from the date of purchase"}]
+    },
+    {
+      "text": "Limescale damage is covered if the kettle was descaled regularly.",
+      "citations": [{"chunk_id": "w2", "quote": "the warranty covers limescale damage when descaled"}]
+    },
+    {
+      "text": "Claims are handled within 10 working days.",
+      "citations": [{"chunk_id": "w9", "quote": "handled within 10 working days"}]
+    },
+    {
+      "text": "The base must stay dry.",
+      "citations": [{"chunk_id": "w3", "quote": "the base"}]
+    },
+    {
+      "text": "Most owners never need the warranty.",
+      "citations": []
+    }
+  ]
+}

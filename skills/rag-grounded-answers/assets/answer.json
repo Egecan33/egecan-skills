@@ -1,0 +1,13 @@
+{
+  "abstained": false,
+  "claims": [
+    {
+      "text": "The K2 kettle has a 24 month warranty that starts on the purchase date.",
+      "citations": [{"chunk_id": "w1", "quote": "covered for 24 months from the date of purchase"}]
+    },
+    {
+      "text": "Limescale damage and impact cracks are not covered.",
+      "citations": [{"chunk_id": "w2", "quote": "does not cover limescale damage, cracked glass caused by impact"}]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Sources
+
+- [The Probabilistic Relevance Framework: BM25 and Beyond](https://doi.org/10.1561/1500000019) — Robertson and Zaragoza, Foundations and Trends in Information Retrieval, 2009. The BM25 ranking function with its k1 and b parameters. The publisher page refuses automated requests; the DOI record was confirmed through Crossref. Checked 2026-12-05.
+- [BM25Similarity.java](https://raw.githubusercontent.com/apache/lucene/main/lucene/core/src/java/org/apache/lucene/search/similarities/BM25Similarity.java) — Apache Lucene, source file. The non-negative idf `log(1 + (N - n + 0.5)/(n + 0.5))` that the script uses, and the defaults k1 = 1.2 and b = 0.75. Checked 2026-12-05.
+- [Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf) — Cormack, Clarke and Buettcher, SIGIR 2009 (author-hosted copy). The fusion formula, the constant k = 60 fixed in a pilot, and the remark that the choice was not critical. Checked 2026-12-05.
+- [BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models](https://arxiv.org/abs/2104.08663) — Thakur et al., 2021. BM25 as a robust baseline, and reranking and late-interaction models scoring best zero-shot at a higher computational cost. Checked 2026-12-05.
+- [Contextual retrieval in AI systems](https://www.anthropic.com/research/contextual-retrieval) — Anthropic, 2024. Lexical matching as the complement to embeddings for unique identifiers and technical terms, and retrieving deep (150 candidates) before reranking down to 20. Checked 2026-12-05.
+- [Passage Re-ranking with BERT](https://arxiv.org/abs/1901.04085) — Nogueira and Cho, 2019. Cross-encoder reranking as the stage after first-pass retrieval. Checked 2026-12-05.
+- [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](https://arxiv.org/abs/2004.12832) — Khattab and Zaharia, 2020. The cost of scoring every query-document pair with a full model, and late interaction as the alternative. Checked 2026-12-05.
+
+The score-scale argument for fusing ranks, and the advice to fuse deeper than the prompt needs, are stated here as practice. The script's tokenizer is this skill's own choice and matches no particular engine.

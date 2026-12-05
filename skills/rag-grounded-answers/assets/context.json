@@ -1,0 +1,8 @@
+{
+  "question": "How long is the warranty on the K2 kettle and what does it exclude?",
+  "chunks": [
+    {"id": "w1", "text": "Warranty terms. The K2 kettle is covered for 24 months from the date of purchase. Proof of purchase is required for every claim."},
+    {"id": "w2", "text": "Exclusions. The warranty does not cover limescale damage, cracked glass caused by impact, or use with liquids other than water."},
+    {"id": "w3", "text": "Care. Descale the kettle every 6 weeks in hard-water areas. Do not immerse the base in water."}
+  ]
+}

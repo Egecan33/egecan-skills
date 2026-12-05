@@ -1,0 +1,12 @@
+{"qid": "t01", "gold_ids": ["k4"], "gold_in_index": true, "retrieved_ids": ["k4", "k9", "k2"], "context_ids": ["k4", "k9", "k2"], "answer_correct": true, "abstained": false}
+{"qid": "t02", "gold_ids": ["k7"], "gold_in_index": false, "retrieved_ids": ["k1", "k3", "k8"], "context_ids": ["k1", "k3", "k8"], "answer_correct": false, "abstained": true}
+{"qid": "t03", "gold_ids": ["k5"], "gold_in_index": true, "retrieved_ids": ["k2", "k9", "k1", "k6"], "context_ids": ["k2", "k9", "k1"], "answer_correct": false, "abstained": false}
+{"qid": "t04", "gold_ids": ["k6"], "gold_in_index": true, "retrieved_ids": ["k3", "k1", "k8", "k2", "k6"], "context_ids": ["k3", "k1", "k8"], "answer_correct": false, "abstained": false}
+{"qid": "t05", "gold_ids": ["k2"], "gold_in_index": true, "retrieved_ids": ["k9", "k4", "k2", "k1", "k3"], "context_ids": ["k9", "k4", "k2", "k1", "k3"], "answer_correct": false, "abstained": false}
+{"qid": "t06", "gold_ids": ["k8"], "gold_in_index": true, "retrieved_ids": ["k8", "k5"], "context_ids": ["k8", "k5"], "answer_correct": false, "abstained": true}
+{"qid": "t07", "gold_ids": [], "gold_in_index": false, "retrieved_ids": ["k1", "k2"], "context_ids": ["k1", "k2"], "answer_correct": false, "abstained": false}
+{"qid": "t08", "gold_ids": [], "gold_in_index": false, "retrieved_ids": ["k3"], "context_ids": ["k3"], "answer_correct": true, "abstained": true}
+{"qid": "t09", "gold_ids": ["k1", "k3"], "gold_in_index": true, "retrieved_ids": ["k5", "k6", "k9"], "context_ids": ["k5", "k6", "k9"], "answer_correct": false, "abstained": false}
+{"qid": "t10", "gold_ids": ["k9"], "gold_in_index": true, "retrieved_ids": ["k4", "k2", "k7", "k8"], "context_ids": ["k4", "k2", "k7"], "answer_correct": true, "abstained": false}
+{"qid": "t11", "gold_ids": ["k4"], "gold_in_index": true, "retrieved_ids": ["k4", "k1"], "context_ids": ["k4", "k1"], "answer_correct": true, "abstained": false}
+{"qid": "t12", "gold_ids": ["k3"], "gold_in_index": true, "retrieved_ids": ["k6", "k3", "k2", "k5", "k1", "k8"], "context_ids": ["k6", "k3", "k2", "k5", "k1", "k8"], "answer_correct": false, "abstained": false}
