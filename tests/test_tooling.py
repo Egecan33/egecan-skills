@@ -281,6 +281,16 @@ class InstallerTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_project_flag_installs_skills_into_the_project(self):
+        project = Path(self.temp.name) / "scoped"
+        project.mkdir()
+        plan = json.loads(run(self.script, "router", "--project", project).stdout)
+        self.assertEqual(Path(plan["destination"]), project.resolve() / ".claude/skills")
+        codex = json.loads(run(self.script, "router", "--project", project, "--host", "codex").stdout)
+        self.assertEqual(Path(codex["destination"]), project.resolve() / ".agents/skills")
+        both = run(self.script, "router", "--project", project, "--dest", project / "x")
+        self.assertEqual(both.returncode, 2)
+
     def test_dry_run_changes_nothing(self):
         result = run(self.script, "pack", "ops", "--dest", self.dest)
         self.assertEqual(result.returncode, 0)

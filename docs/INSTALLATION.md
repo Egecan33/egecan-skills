@@ -27,7 +27,7 @@ git clone https://github.com/Egecan33/egecan-skills ~/.egecan-skills
 python3 ~/.egecan-skills/scripts/install.py router --apply
 ```
 
-This links `skill-router` into `~/.claude/skills/`. Add `--host codex` for `~/.agents/skills/`, or `--dest <folder>` for a project-level skills folder. The router finds the rest of the catalog through the link, and `git pull` in the checkout updates everything.
+This links `skill-router` into `~/.claude/skills/`. Add `--host codex` for `~/.agents/skills/`, `--project <folder>` to install into that project's own skills folder instead of your home folder, or `--dest <folder>` for any other location. The router finds the rest of the catalog through the link, and `git pull` in the checkout updates everything.
 
 ## 3. Packs
 

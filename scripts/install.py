@@ -5,6 +5,7 @@
   python3 scripts/install.py router --apply            do it
   python3 scripts/install.py pack rag ops --apply      one or more packs
   python3 scripts/install.py all --apply --host codex  every pack, for Codex
+  python3 scripts/install.py router --project . --apply  into ./.claude/skills, this project only
   python3 scripts/install.py core --project . --apply  add the working agreement to ./AGENTS.md
 
 Skills are linked, not copied, so `git pull` updates them and the router can find the
@@ -65,14 +66,15 @@ def main() -> int:
     parser.add_argument("packs", nargs="*", help="pack names, with `pack`")
     parser.add_argument("--host", choices=sorted(HOSTS), default="claude")
     parser.add_argument("--dest", type=Path, help="skills folder to install into (overrides --host)")
-    parser.add_argument("--project", type=Path, default=Path("."), help="project folder, with `core`")
+    parser.add_argument("--project", type=Path, help="project folder: with `core`, where AGENTS.md is (default: here); "
+                        "with skills, install into its skills folder instead of your home folder")
     parser.add_argument("--copy", action="store_true", help="copy instead of linking")
     parser.add_argument("--apply", action="store_true", help="make the changes; without it this is a dry run")
     args = parser.parse_args()
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["packs"]
 
     if args.what == "core":
-        result = {"applied": args.apply, "core": install_core(args.project.resolve(), args.apply)}
+        result = {"applied": args.apply, "core": install_core((args.project or Path(".")).resolve(), args.apply)}
         print(json.dumps(result, indent=2))
         return 0
     if args.what == "router":
@@ -86,7 +88,11 @@ def main() -> int:
             print(json.dumps({"error": "name one or more packs", "unknown": unknown, "packs": sorted(catalog)}, indent=2))
             return 2
     names = [skill for pack in packs for skill in catalog[pack]["skills"]]
-    dest = (args.dest or Path.home() / HOSTS[args.host]).expanduser()
+    if args.dest and args.project:
+        print(json.dumps({"error": "pass --dest or --project, not both"}, indent=2))
+        return 2
+    base = args.project.expanduser().resolve() if args.project else Path.home()
+    dest = (args.dest or base / HOSTS[args.host]).expanduser()
     steps = plan_skills(names, dest, args.copy)
     if args.apply:
         apply_skills(steps)
