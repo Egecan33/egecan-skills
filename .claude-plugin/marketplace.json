@@ -1,0 +1,77 @@
+{
+  "name": "egecan-skills",
+  "owner": {
+    "name": "Egecan Aktan",
+    "url": "https://github.com/Egecan33"
+  },
+  "metadata": {
+    "description": "Agent skills that stay out of your context until they are needed.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "essentials",
+      "description": "Six everyday engineering workflows: scope a change, map a codebase, debug to root cause, write a regression test, review a diff, verify before saying done.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/scope-change",
+        "./skills/map-codebase",
+        "./skills/debug-root-cause",
+        "./skills/write-regression-test",
+        "./skills/review-diff",
+        "./skills/verify-done"
+      ]
+    },
+    {
+      "name": "rag",
+      "description": "Retrieval-augmented generation: design review, chunking audit, hybrid retrieval, retrieval evaluation, grounded answers and failure triage, each with a dependency-free script.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rag-design-review",
+        "./skills/rag-chunking-audit",
+        "./skills/rag-hybrid-retrieval",
+        "./skills/rag-retrieval-eval",
+        "./skills/rag-grounded-answers",
+        "./skills/rag-failure-triage"
+      ]
+    },
+    {
+      "name": "ops",
+      "description": "Kubernetes workload triage and manifest review, Dockerfile review and GitHub Actions hardening, each with a dependency-free linter.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/k8s-workload-triage",
+        "./skills/k8s-manifest-review",
+        "./skills/dockerfile-review",
+        "./skills/github-actions-hardening"
+      ]
+    },
+    {
+      "name": "evidence",
+      "description": "Seven narrow evidence workflows built on pinned open-source tools: agent trajectories, tenant isolation, API contracts, traces, session recordings, synthetic datasets, PDF tables.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/agent-trajectory-regression",
+        "./skills/postgres-tenant-isolation",
+        "./skills/openapi-contract-probes",
+        "./skills/trace-failure-diagnosis",
+        "./skills/masked-session-to-sop",
+        "./skills/grounded-synthetic-datasets",
+        "./skills/pdf-table-evidence"
+      ]
+    },
+    {
+      "name": "router",
+      "description": "One skill that searches the whole catalog and loads the skill a task needs, so the other descriptions stay out of context.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-router"
+      ]
+    }
+  ]
+}

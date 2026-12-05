@@ -178,7 +178,8 @@ class PackageTests(unittest.TestCase):
         result = subprocess.run([sys.executable, str(ROOT / "scripts/validate_package.py"), str(self.root), "--inventory"], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout)
         data = json.loads(result.stdout)
-        self.assertEqual(data["skills"], 7)
+        catalog = json.loads((ROOT / "catalog.json").read_text())
+        self.assertEqual(data["skills"], sum(len(pack["skills"]) for pack in catalog["packs"].values()))
         self.assertEqual(len(data["inventory"]), data["files_checked"])
         after = {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)

@@ -1,0 +1,40 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Skill contract
+        run: python3 scripts/validate_package.py
+      - name: Teaching fixtures
+        run: python3 scripts/check_fixture.py
+      - name: Context budget table
+        run: python3 scripts/context_budget.py --check
+      - name: Routing eval
+        run: python3 scripts/eval_routing.py --check
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests
+      - name: Lint this workflow with the bundled linter
+        run: python3 skills/github-actions-hardening/scripts/workflow_lint.py .github/workflows/validate.yml
