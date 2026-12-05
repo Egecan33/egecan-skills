@@ -1,10 +1,12 @@
 # Release scope
 
-**1.3.0 (2026-12-05).** The game studio skill now covers animation.
+**1.3.0 (2026-12-06).** The game studio skill now covers animation and level design.
 
 - `game-studio-crew`: a seventh gate, motion. The art gate asks for an idle animation and a reaction for every character, and the motion gate stays open until every planned animation is final and its file is in the project. The ship gate also asks that the system's reduced-motion setting is honoured.
 - New reference `animation.md`: which states to plan, drawn frames or motion in code, timing, wiring and reduced motion.
-- 308 unit tests.
+- Levels, when a game has them: each level names what it teaches and adds at most one new mechanic; every level is proved by a scripted idle player that loses and a scripted skilled player that wins, with effort rising from the first level to the last; the playtester plays the first and the last.
+- New reference `level-design.md`: one new thing at a time, difference from rules instead of numbers, the difficulty curve, fairness rules as tests, picking seeds, proving levels with scripted players.
+- 313 unit tests.
 
 **1.2.0 (2026-12-05).** Two skills added, and the game studio skill now ends with final art.
 

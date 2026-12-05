@@ -18,6 +18,13 @@ Checks
   GAME-OWN-001   a section was changed by a role that does not own it
   GAME-LOOP-001  more rounds than --max-rounds; stop and hand over
 
+Levels are optional. When design.levels is there, the concept gate asks that
+each level says what it teaches and adds at most one mechanic the earlier
+levels did not use; the slice gate asks for a scripted idle player that loses
+and a scripted skilled player that wins every level, and that the last level
+costs the skilled player at least as much as the first; the playtest gate asks
+that the first and the last level were played.
+
 Contrast is the WCAG relative-luminance ratio: 4.5 for text, 3.0 for shapes
 the player has to tell apart.
 
@@ -95,6 +102,46 @@ def rubric_ids(data):
     return [str(r.get("id")) for r in items(section(data, "design").get("rubric")) if isinstance(r, dict) and r.get("id")]
 
 
+def levels(data):
+    return [lv for lv in items(section(data, "design").get("levels")) if isinstance(lv, dict)]
+
+
+def level_plan(data):
+    missing, seen, ids = [], set(), set()
+    for index, level in enumerate(levels(data)):
+        name = level.get("id")
+        if not name or not level.get("teaches") or str(name) in ids:
+            missing.append(f"design.levels: level {index + 1} needs its own id and what it teaches")
+        ids.add(str(name))
+        used = {str(m) for m in items(level.get("mechanics"))}
+        if not used:
+            missing.append(f"design.levels: level {name} lists no mechanics")
+        new = sorted(used - seen)
+        if index and len(new) > 1:
+            missing.append(f"design.levels: level {name} adds {len(new)} new mechanics at once ({', '.join(new)}); introduce one per level")
+        seen |= used
+    return missing
+
+
+def level_proof(data):
+    plan = levels(data)
+    checks, missing = section(section(data, "build"), "level_checks"), []
+    for level in plan:
+        result = checks.get(str(level.get("id")))
+        result = result if isinstance(result, dict) else {}
+        if result.get("idle") != "lost":
+            missing.append(f"build.level_checks: level {level.get('id')} is not lost by a scripted player that does nothing")
+        if result.get("skilled") != "won":
+            missing.append(f"build.level_checks: level {level.get('id')} is not won by a scripted skilled player")
+    if plan and not missing:
+        effort = [checks[str(level.get("id"))].get("effort") for level in (plan[0], plan[-1])]
+        if not all(isinstance(e, (int, float)) and not isinstance(e, bool) for e in effort):
+            missing.append("build.level_checks: the first and last level need a numeric effort, what the level cost the skilled player")
+        elif effort[1] < effort[0]:
+            missing.append(f"build.level_checks: the last level costs the skilled player {effort[1]}, less than the first ({effort[0]}); difficulty does not rise")
+    return missing
+
+
 def concept(data):
     design, missing = section(data, "design"), []
     if not 1 <= len(items(design.get("pillars"))) <= 3:
@@ -108,7 +155,7 @@ def concept(data):
     rubric = [r for r in items(design.get("rubric")) if isinstance(r, dict) and r.get("id") and r.get("behaviour")]
     if len(rubric) < 3:
         missing.append("design.rubric: at least three items with id and an observable behaviour")
-    return missing
+    return missing + level_plan(data)
 
 
 def art(data):
@@ -192,7 +239,7 @@ def slice_(data):
     for rid in rubric_ids(data):
         if rid not in hooks:
             missing.append(f"build.rubric_hooks: no scripted check for rubric item {rid}")
-    return missing
+    return missing + level_proof(data)
 
 
 def playtest(data):
@@ -210,6 +257,11 @@ def playtest(data):
     for fix in items(test.get("fixes")):
         if isinstance(fix, dict) and fix.get("status") == "open" and fix.get("severity") in ("blocker", "major"):
             missing.append(f"playtest.fixes: {fix.get('severity')} {fix.get('id')} is still open")
+    plan = levels(data)
+    played = {str(p) for p in items(test.get("levels_played"))}
+    for level in ([plan[0], plan[-1]] if len(plan) > 1 else plan):
+        if str(level.get("id")) not in played:
+            missing.append(f"playtest.levels_played: level {level.get('id')} was not played; the first and the last level must be")
     return missing
 
 

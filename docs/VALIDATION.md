@@ -10,7 +10,7 @@ Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.
 | Evidence-pack fixtures | `python3 scripts/check_fixture.py` | Passed: 7 synthetic teaching cases |
 | Context budget | `python3 scripts/context_budget.py --check` | README table matches the files. Token figures are characters divided by four |
 | Routing eval | `python3 scripts/eval_routing.py --check` | At or above every floor in `evals/routing/thresholds.json` |
-| Unit tests | `python3 -m unittest discover -s tests` | 308 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, memory script 22, studio script 26, behavior graders 29 |
+| Unit tests | `python3 -m unittest discover -s tests` | 313 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, memory script 22, studio script 31, behavior graders 29 |
 | Workflow self-check | `workflow_lint.py .github/workflows/validate.yml` | 0 findings |
 | GitHub Actions | `.github/workflows/validate.yml` | Passes on Python 3.10 and 3.13 |
 

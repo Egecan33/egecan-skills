@@ -12,7 +12,9 @@ Owns `design`.
 - `cut_list`: what this build will not have. Add to it whenever scope pressure appears.
 - `rubric`: at least three items, each `{"id", "behaviour"}`, where the behaviour can be observed in play ("touching a reed ends the run and shows the score"), not judged ("feels good").
 
-Before handing over, pick the nearest genre and note what that genre always needs (a fail state, a restart, a score or goal). Missing basics are the commonest gap in generated games.
+- `levels`: optional, `{"id", "teaches", "mechanics"}` in play order; see [level-design.md](level-design.md).
+
+Before handing over, pick the nearest genre and note what it always needs (a fail state, a restart, a score or goal).
 
 ## Art director
 

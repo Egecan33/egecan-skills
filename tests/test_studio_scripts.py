@@ -177,6 +177,71 @@ class GateTests(unittest.TestCase):
         self.assertEqual(passed, ["concept", "art", "slice", "playtest", "assets"])
         self.assertEqual(gate.review(missing, 5)[1], None)
 
+    @staticmethod
+    def with_levels(data):
+        data["design"]["levels"] = [
+            {"id": "1", "teaches": "steering", "mechanics": ["steer", "reed"]},
+            {"id": "2", "teaches": "collecting under pressure", "mechanics": ["steer", "reed", "spark"]},
+            {"id": "3", "teaches": "reading a current", "mechanics": ["steer", "reed", "current"]},
+        ]
+        data["build"]["level_checks"] = {
+            "1": {"idle": "lost", "skilled": "won", "effort": 0},
+            "2": {"idle": "lost", "skilled": "won", "effort": 1},
+            "3": {"idle": "lost", "skilled": "won", "effort": 2},
+        }
+        data["playtest"]["levels_played"] = ["1", "2", "3"]
+
+    def leveled(self, edit):
+        def both(data):
+            self.with_levels(data)
+            edit(data)
+        return both
+
+    def test_levels_are_optional_and_a_sound_set_passes(self):
+        self.assertNotIn("levels", SHIPPED["design"])
+        self.assertEqual(review(changed(self.with_levels))[1], None)
+
+    def test_gate_001_levels_teach_one_new_mechanic_at_a_time(self):
+        for edit, text in [
+            (lambda d: d["design"]["levels"][2].update(mechanics=["steer", "reed", "current", "fog"]), "adds 2 new mechanics at once (current, fog)"),
+            (lambda d: d["design"]["levels"][1].pop("teaches"), "level 2 needs its own id and what it teaches"),
+            (lambda d: d["design"]["levels"][1].update(id="1"), "needs its own id"),
+            (lambda d: d["design"]["levels"][0].update(mechanics=[]), "level 1 lists no mechanics"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(self.leveled(edit), "GAME-GATE-001", "concept", "designer", text)
+        first = changed(self.leveled(lambda d: d["design"]["levels"][0].update(mechanics=["steer", "reed", "spark", "current"])))
+        self.assertEqual(review(first)[1], None)
+
+    def test_gate_003_every_level_is_proved_by_scripted_players(self):
+        for edit, text in [
+            (lambda d: d["build"]["level_checks"]["2"].update(idle="won"), "level 2 is not lost by a scripted player that does nothing"),
+            (lambda d: d["build"]["level_checks"]["3"].update(skilled="lost"), "level 3 is not won by a scripted skilled player"),
+            (lambda d: d["build"]["level_checks"].pop("1"), "level 1 is not won"),
+            (lambda d: d["build"].pop("level_checks"), "level 3 is not lost"),
+            (lambda d: d["build"]["level_checks"]["3"].update(effort=-1), "difficulty does not rise"),
+            (lambda d: d["build"]["level_checks"]["1"].pop("effort"), "numeric effort"),
+            (lambda d: d["build"]["level_checks"]["3"].update(effort=True), "numeric effort"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(self.leveled(edit), "GAME-GATE-003", "slice", "developer", text)
+        dip = changed(self.leveled(lambda d: d["build"]["level_checks"]["2"].update(effort=0)))
+        self.assertEqual(review(dip)[1], None)
+
+    def test_gate_004_first_and_last_level_were_played(self):
+        for edit, text in [
+            (lambda d: d["playtest"].update(levels_played=["1", "2"]), "level 3 was not played"),
+            (lambda d: d["playtest"].pop("levels_played"), "level 1 was not played"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(self.leveled(edit), "GAME-GATE-004", "playtest", "playtester", text)
+        ends = changed(self.leveled(lambda d: d["playtest"].update(levels_played=["3", "1"])))
+        self.assertEqual(review(ends)[1], None)
+
+    def test_levels_of_the_wrong_type_do_not_crash(self):
+        junk = changed(lambda d: (d["design"].update(levels=["x", 3, {"id": 1}]), d["build"].update(level_checks=[1]), d["playtest"].update(levels_played="all")))
+        self.assertEqual(review(junk)[1], "concept")
+
     def test_gate_006_no_placeholder_ships(self):
         for edit, text in [
             (lambda d: d["art"]["assets"][1].update(status="placeholder"), "spark is still a placeholder"),
