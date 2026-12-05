@@ -126,6 +126,11 @@ The per-task tables are in `evals/behavior/README.md`.
 - `memory-bloat-triage`: `mem_snapshot.py` ran once on a real macOS process list (867 processes) and reported duplicate helper processes, parentless developer processes and heavy swap use; nothing was stopped. Its tiers and thresholds are covered by 22 unit tests on synthetic input. No agent session has used the skill yet.
 - `game-studio-crew`: one trial session (a Claude Sonnet subagent, one run) followed the skill from a one-line request to a single-file browser game. It passed all five gates after one playtest round, with a separate subagent as playtester playing in a real browser. The eight places where it reported having to guess were clarified in the skill afterwards; the edited text has not been rerun. A second, larger game (a browser game with a Node server and a score board) was then built with the skill by the session that wrote it, with separate subagents as playtesters over five rounds. The owner's review of that game asked for real characters and final art, which led to the cast requirement and the assets gate; those two are covered by 3 unit tests.
 
+## Added in 1.3.0
+
+- Motion gate and `animation.md`: used once, on the larger game above (a browser game with a Node server). Its cast got 36 listed animations from six new drawn frames and motion in code; the gate stayed open until each was final and its file existed. An independent playtester then reported which animations it could see at phone size; three were too weak and were enlarged. No fresh session has followed the animation text from a cold start.
+- Level checks and `level-design.md`: written while adding twelve levels to the same game, so the game shaped the text. The scripted-player proof caught one unfair level before any playtest (a rock placed where the fog-shortened light could not reach in time), and the playtester caught a first level that could be waited out, which the proof as first written allowed. The level checks are covered by 5 unit tests on edited samples. No other game has used them.
+
 ## Reproduce
 
 ```sh
