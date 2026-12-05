@@ -1,5 +1,16 @@
 # Release scope
 
+**1.1.0 (2026-12-05).** The skills and their scripts were run on real systems and corrected from the results. [The validation record](VALIDATION.md) has every number.
+
+- Retrieval scripts read BEIR files directly and match the published BM25 baseline on SciFact; `hybrid_search.py` uses an inverted index and `retrieval_metrics.py` accepts JSON, BEIR TSV and TREC qrels.
+- The linters ran on 77 Dockerfiles, 179 workflows and 49 manifests from 26 public repositories. 247 findings were reviewed by hand and the 11 wrong ones fixed, each with a regression test.
+- `pod_triage.py` identifies 12 of 12 planted failures on a live kind cluster (8 to 10 in 1.0.0): containers caught between restarts, start errors and a missing ConfigMap volume are now recognised.
+- `chunk_audit.py` finds code blocks cut across chunks; `citation_check.py` accepts retyped quotes with typographic characters.
+- All seven upstream tools of the evidence pack were installed at their pinned commits and run; sixteen statements in those skills were corrected.
+- Agent evaluation: 120 headless sessions over discovery, small tasks and six large held-out tasks (`scripts/eval_behavior.py`, `evals/behavior/`). Skill descriptions were rewritten from the discovery results.
+- `install.py --project <dir>` installs skills into the project's own skills folder.
+- 260 unit tests (210 in 1.0.0).
+
 **1.0.0 (2026-12-05).** The repository is renamed from `Egecan33/niche-agent-skills` to `Egecan33/egecan-skills`. GitHub redirects the old address.
 
 Added in this release:
@@ -13,4 +24,4 @@ Unchanged: the seven evidence workflows from 0.1.0, with their pinned sources, t
 
 Original material is MIT licensed under the public handle Egecan33. Upstream license notices remain separately attributed; no upstream implementation is shipped. Copied or adapted material would need an exact-file review and a provenance entry first.
 
-Public source availability does not imply a plugin catalog listing, host certification, a behavior evaluation or an executed upstream integration. [The validation record](VALIDATION.md) keeps those limits visible. The release needs no hooks, external credentials, customer data or dependency installation.
+The release needs no hooks, external credentials, customer data or dependency installation. [The validation record](VALIDATION.md) states what was run and its scope.
