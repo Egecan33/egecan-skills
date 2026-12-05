@@ -1,0 +1,9 @@
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                4000.
+Pages active:                            520000.
+Pages inactive:                           60000.
+Pages speculative:                         1000.
+Pages wired down:                        250000.
+Pages purgeable:                           3000.
+Pages occupied by compressor:            210000.
+vm.swapusage: total = 9216.00M  used = 8095.75M  free = 1120.25M  (encrypted)

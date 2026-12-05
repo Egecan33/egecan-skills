@@ -1,0 +1,235 @@
+"""Tests for game-studio-crew/scripts/studio_gate.py.
+
+Every check id has a failing control (reported) and a passing control (not
+reported), starting from the shipped sample. Gate order, the contrast
+formula, CLI exit codes and the SKILL.md sample commands are covered too.
+"""
+
+import ast
+import copy
+import importlib.util
+import json
+import re
+import shlex
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills" / "game-studio-crew"
+SCRIPT = SKILL / "scripts" / "studio_gate.py"
+BANNED = {"subprocess", "socket", "ssl", "urllib.request", "http.client", "asyncio", "multiprocessing", "ctypes",
+          "shutil", "tempfile", "webbrowser", "os"}
+
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location("studio_gate", SCRIPT)
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+SHIPPED = json.loads((SKILL / "assets" / "studio-shipped.json").read_text(encoding="utf-8"))
+
+
+def changed(edit):
+    data = copy.deepcopy(SHIPPED)
+    edit(data)
+    return data
+
+
+def review(data, max_rounds=5):
+    findings, open_gate, passed = gate.review(data, max_rounds)
+    return {f["id"] for f in findings}, (open_gate or {}).get("gate"), (open_gate or {}).get("next_role"), findings
+
+
+def cli(*args, stdin=None):
+    return subprocess.run([sys.executable, str(SCRIPT), *args], input=stdin, capture_output=True, text=True, timeout=60)
+
+
+class GateTests(unittest.TestCase):
+    def test_shipped_sample_passes_every_gate(self):
+        ids, open_gate, role, _ = review(SHIPPED)
+        self.assertEqual((ids, open_gate, role), (set(), None, None))
+
+    def test_every_documented_check_has_a_control_below(self):
+        documented = set(re.findall(r"GAME-[A-Z]+-\d{3}", gate.__doc__))
+        tested = set(re.findall(r"GAME-[A-Z]+-\d{3}", Path(__file__).read_text(encoding="utf-8")))
+        self.assertEqual(documented - tested, set())
+
+    def assert_opens(self, edit, check, name, role, text):
+        ids, open_gate, next_role, findings = review(changed(edit))
+        self.assertEqual((ids, open_gate, next_role), ({check}, name, role))
+        self.assertTrue(any(text in f["where"] + " " + f["message"] for f in findings), findings)
+        for finding in findings:
+            self.assertEqual(set(finding), {"id", "severity", "where", "message", "fix"})
+
+    def test_gate_001_concept(self):
+        for edit, text in [
+            (lambda d: d["design"].update(pillars=[]), "pillars"),
+            (lambda d: d["design"].update(pillars=["a", "b", "c", "d"]), "pillars"),
+            (lambda d: d["design"].pop("experience"), "experience"),
+            (lambda d: d["design"].update(core_loop=["move", "score"]), "core_loop"),
+            (lambda d: d["design"].update(cut_list=[]), "cut_list"),
+            (lambda d: d["design"].update(rubric=d["design"]["rubric"][:2]), "rubric"),
+            (lambda d: d["design"].update(rubric=[{"id": "R1"}, {"id": "R2"}, {"id": "R3"}]), "rubric"),
+            (lambda d: d.pop("design"), "pillars"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-001", "concept", "designer", text)
+
+    def test_gate_002_art(self):
+        def dim(d):
+            d["art"]["palette"][3]["hex"] = "#24506B"
+        def low_text(d):
+            d["art"]["palette"][1]["hex"] = "#5C6F80"
+        for edit, text in [
+            (dim, "below 3.0"),
+            (low_text, "below 4.5"),
+            (lambda d: d["art"].update(palette=d["art"]["palette"][:2], pairs=[{"fg": "paper", "bg": "night", "kind": "text"}]), "palette"),
+            (lambda d: d["art"].update(pairs=[]), "pairs"),
+            (lambda d: d["art"]["pairs"].append({"fg": "ghost", "bg": "night", "kind": "graphic"}), "not a hex value"),
+            (lambda d: d["art"]["assets"].append({"name": "boat"}), "assets"),
+            (lambda d: d["art"].update(assets=[]), "assets"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-002", "art", "art-director", text)
+
+    def test_gate_003_slice(self):
+        for edit, text in [
+            (lambda d: d["build"]["checks"].update(tests="fail"), "checks.tests"),
+            (lambda d: d["build"]["checks"].update(build="not run"), "checks.build"),
+            (lambda d: d["build"]["checks"].update(console_errors=2), "console_errors"),
+            (lambda d: d["build"]["checks"].pop("console_errors"), "console_errors"),
+            (lambda d: d["build"].pop("fixed_step_ms"), "fixed_step_ms"),
+            (lambda d: d["build"].update(run=""), "build.run"),
+            (lambda d: d["build"].update(rubric_hooks=["R1", "R2", "R3"]), "R4"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-003", "slice", "developer", text)
+
+    def test_gate_004_playtest(self):
+        def open_major(d):
+            d["playtest"]["fixes"][0]["status"] = "open"
+        for edit, text in [
+            (lambda d: d["playtest"].update(fresh_context=False), "fresh_context"),
+            (lambda d: d["playtest"].update(summary=""), "summary"),
+            (lambda d: d["build"].update(rev=8), "another build revision"),
+            (lambda d: d["playtest"]["rubric_results"].update(R2="fail"), "R2 is fail"),
+            (lambda d: d["playtest"]["rubric_results"].pop("R3"), "R3 is not judged"),
+            (open_major, "major F1"),
+            (lambda d: d.update(playtest={}), "fresh_context"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-004", "playtest", "playtester", text)
+
+    def test_open_minor_fix_does_not_block(self):
+        self.assertEqual(SHIPPED["playtest"]["fixes"][1]["status"], "open")
+        self.assertEqual(review(SHIPPED)[1], None)
+
+    def test_gate_005_ship(self):
+        for edit, text in [
+            (lambda d: d["build"].update(frame_ms_p95=21.4), "over the 16.7 ms budget"),
+            (lambda d: d["build"].pop("frame_ms_p95"), "frame_ms_p95"),
+            (lambda d: d["build"]["accessibility"].update(pause=False), "accessibility.pause"),
+            (lambda d: d["build"].pop("accessibility"), "no_colour_only_cues"),
+        ]:
+            with self.subTest(text=text):
+                self.assert_opens(edit, "GAME-GATE-005", "ship", "developer", text)
+
+    def test_only_the_first_open_gate_is_reported(self):
+        def break_two(d):
+            d["design"]["cut_list"] = []
+            d["build"]["checks"]["tests"] = "fail"
+        ids, open_gate, _, _ = review(changed(break_two))
+        self.assertEqual((ids, open_gate), ({"GAME-GATE-001"}, "concept"))
+
+    def test_own_001_change_by_another_role(self):
+        ids, open_gate, _, findings = review(changed(lambda d: d["changes"].append({"what": "design.rubric", "by": "developer"})))
+        self.assertEqual((ids, open_gate), ({"GAME-OWN-001"}, None))
+        self.assertIn("designer", findings[0]["message"])
+        ids, _, _, _ = review(changed(lambda d: d["changes"].append({"what": "art.palette", "by": "art-director"})))
+        self.assertEqual(ids, set())
+
+    def test_loop_001_round_limit_only_while_a_gate_is_open(self):
+        def stuck(d):
+            d["round"] = 6
+            d["playtest"]["rubric_results"]["R1"] = "fail"
+        ids, _, _, findings = review(changed(stuck))
+        self.assertEqual(ids, {"GAME-GATE-004", "GAME-LOOP-001"})
+        self.assertEqual([f["severity"] for f in findings if f["id"] == "GAME-LOOP-001"], ["medium"])
+        self.assertEqual(review(changed(stuck), max_rounds=6)[0], {"GAME-GATE-004"})
+        self.assertEqual(review(changed(lambda d: d.update(round=9)))[0], set())
+
+
+class ContrastTests(unittest.TestCase):
+    def test_known_ratios(self):
+        self.assertEqual(gate.contrast("#000000", "#FFFFFF"), 21.0)
+        self.assertEqual(gate.contrast("#FFFFFF", "#000000"), 21.0)
+        self.assertEqual(gate.contrast("#777777", "#FFFFFF"), 4.48)
+        self.assertEqual(gate.contrast("767676", "#ffffff"), 4.54)
+        self.assertEqual(gate.contrast("#123456", "#123456"), 1.0)
+
+    def test_bad_colours(self):
+        for value in ("#FFF", "red", None, 12, "#GGGGGG"):
+            self.assertIsNone(gate.contrast(value, "#000000"))
+
+
+class CliTests(unittest.TestCase):
+    def test_samples_and_exit_codes(self):
+        shipped = cli(str(SKILL / "assets" / "studio-shipped.json"))
+        self.assertEqual(shipped.returncode, 0)
+        report = json.loads(shipped.stdout)
+        self.assertTrue(report["ready_to_ship"])
+        self.assertEqual(report["passed"], ["concept", "art", "slice", "playtest", "ship"])
+        progress = cli(str(SKILL / "assets" / "studio-in-progress.json"))
+        self.assertEqual(progress.returncode, 1)
+        report = json.loads(progress.stdout)
+        self.assertEqual((report["open_gate"], report["next_role"], report["passed"]), ("art", "art-director", ["concept"]))
+        self.assertEqual({f["id"] for f in report["findings"]}, {"GAME-GATE-002", "GAME-OWN-001"})
+        self.assertIn("1.98", progress.stdout)
+        self.assertEqual(progress.stdout, cli(str(SKILL / "assets" / "studio-in-progress.json")).stdout)
+        self.assertTrue(progress.stdout.startswith('{\n  "tool"'))
+
+    def test_fail_on_none_and_stdin(self):
+        text = (SKILL / "assets" / "studio-in-progress.json").read_text(encoding="utf-8")
+        self.assertEqual(cli("-", "--fail-on", "none", stdin=text).returncode, 0)
+        self.assertEqual(cli("-", stdin=text).returncode, 1)
+
+    def test_unusable_input_exits_2(self):
+        for text in ("", "not json", "[1, 2]"):
+            with self.subTest(text=text):
+                result = cli("-", stdin=text)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("error", json.loads(result.stdout))
+        self.assertEqual(cli(str(SKILL / "assets" / "missing.json")).returncode, 2)
+        self.assertEqual(cli("-", "--max-rounds", "0", stdin="{}").returncode, 2)
+
+    def test_empty_project_starts_at_the_concept_gate(self):
+        result = cli("-", stdin="{}")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout)["next_role"], "designer")
+
+    def test_wrong_types_do_not_crash(self):
+        junk = {"design": [], "art": "x", "build": 3, "playtest": None, "changes": "no", "round": "two"}
+        self.assertEqual(cli("-", stdin=json.dumps(junk)).returncode, 1)
+        nested = changed(lambda d: d["art"].update(palette=["x", 1, None], pairs=[1, "y"], assets="z"))
+        self.assertEqual(cli("-", stdin=json.dumps(nested)).returncode, 1)
+
+    def test_skill_md_sample_commands_and_exit_codes(self):
+        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        commands = re.findall(r"^(python3 scripts/\S+\.py[^#\n]*?)\s+# exit (\d)\s*$", text, re.MULTILINE)
+        self.assertEqual(len(commands), 2)
+        for command, expected in commands:
+            with self.subTest(command=command):
+                result = subprocess.run([sys.executable, *shlex.split(command)[1:]], cwd=SKILL, capture_output=True, text=True, timeout=60)
+                self.assertEqual(result.returncode, int(expected), result.stderr)
+
+    def test_help_and_no_banned_imports(self):
+        self.assertIn("--fail-on", cli("--help").stdout)
+        for node in ast.walk(ast.parse(SCRIPT.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                self.assertFalse({alias.name for alias in node.names} & BANNED)
+            elif isinstance(node, ast.ImportFrom):
+                self.assertNotIn(node.module, BANNED)
+
+
+if __name__ == "__main__":
+    unittest.main()

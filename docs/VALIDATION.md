@@ -6,11 +6,11 @@ Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Package contract | `python3 scripts/validate_package.py` | Passed: 24 skills in 5 packs. Frontmatter, word and character budgets, catalog membership, routing hints, links, source pins, the working-agreement copy, the plugin manifest, and an AST check that bundled scripts use only the standard library with no network, subprocess or write calls |
+| Package contract | `python3 scripts/validate_package.py` | Passed: 26 skills in 6 packs. Frontmatter, word and character budgets, catalog membership, routing hints, links, source pins, the working-agreement copy, the plugin manifest, and an AST check that bundled scripts use only the standard library with no network, subprocess or write calls |
 | Evidence-pack fixtures | `python3 scripts/check_fixture.py` | Passed: 7 synthetic teaching cases |
 | Context budget | `python3 scripts/context_budget.py --check` | README table matches the files. Token figures are characters divided by four |
 | Routing eval | `python3 scripts/eval_routing.py --check` | At or above every floor in `evals/routing/thresholds.json` |
-| Unit tests | `python3 -m unittest discover -s tests` | 260 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, behavior graders 29 |
+| Unit tests | `python3 -m unittest discover -s tests` | 302 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, memory script 22, studio script 20, behavior graders 29 |
 | Workflow self-check | `workflow_lint.py .github/workflows/validate.yml` | 0 findings |
 | GitHub Actions | `.github/workflows/validate.yml` | Passes on Python 3.10 and 3.13 |
 
@@ -25,13 +25,14 @@ Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.
 
 ## Routing
 
-188 queries over 23 routable skills: 160 written for this eval from one-line statements of each skill's purpose, without access to the skills, the hints or the router (four English and two Turkish per skill, plus 22 that no skill should answer), and 28 older prompts from the evidence pack. Queries are split in half by a hash of their id; weights and the confidence threshold were chosen on the dev half.
+203 queries over 25 routable skills: 175 written for this eval from one-line statements of each skill's purpose, without access to the skills, the hints or the router (four English and two Turkish per skill, plus 25 that no skill should answer), and 28 older prompts from the evidence pack. Queries are split in half by a hash of their id; weights and the confidence threshold were chosen on the dev half.
 
-Test half, 80 in-scope queries: right skill first 79%, in the top three 94%, MRR 0.86. English 76% and 98%, Turkish 83% and 87%. 52 of 80 marked confident; 11 of 12 out-of-scope queries flagged.
+Test half, 84 in-scope queries: right skill first 79%, in the top three 94%, MRR 0.86. English 75% and 98%, Turkish 84% and 87%. 56 of 84 marked confident; 14 of 15 out-of-scope queries flagged.
 
 Scope notes:
 
-- On the test half the character 4-gram ranker alone (84% first, 96% top three) is ahead of the fusion; on the dev half the fusion is ahead (85% and 96% against 83% and 92%). The configuration chosen on dev was kept.
+- On the test half the character 4-gram ranker alone (82% first, 96% top three) is ahead of the fusion; on the dev half the fusion is ahead in the top three (85% and 96% against 85% and 94%). The configuration chosen on dev was kept.
+- The 15 queries for `memory-bloat-triage` and `game-studio-crew` were added on 2026-12-05 after the weights were fixed; their writer saw the two skill names and a one-line purpose, nothing else.
 - On 7 near-miss prompts written to resemble a skill, the search still ranks that skill first 5 times. Declining a near miss is the agent's step, measured under "Agent sessions" below.
 
 ## Real data (`evals/realworld/results.json`, `scripts/eval_realworld.py`)
@@ -119,6 +120,11 @@ Scope notes:
 - On the chunk task the skill arm found the two lightly edited duplicate pairs every time and missed the two pairs with a replaced sentence every time.
 
 The per-task tables are in `evals/behavior/README.md`.
+
+## Skills added after 1.1.0
+
+- `memory-bloat-triage`: `mem_snapshot.py` ran once on a real macOS process list (867 processes) and reported duplicate helper processes, parentless developer processes and heavy swap use; nothing was stopped. Its tiers and thresholds are covered by 22 unit tests on synthetic input. No agent session has used the skill yet.
+- `game-studio-crew`: one trial session (a Claude Sonnet subagent, one run) followed the skill from a one-line request to a single-file browser game. It passed all five gates after one playtest round, with a separate subagent as playtester playing in a real browser. The eight places where it reported having to guess were clarified in the skill afterwards; the edited text has not been rerun.
 
 ## Reproduce
 

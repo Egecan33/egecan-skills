@@ -1,0 +1,121 @@
+{
+  "game": {
+    "title": "Lantern Drift",
+    "genre": "arcade avoider",
+    "pitch": "Steer a paper lantern down a night river, collect sparks, avoid reeds."
+  },
+  "round": 1,
+  "design": {
+    "pillars": [
+      "One-thumb control",
+      "A run lasts under two minutes"
+    ],
+    "experience": [
+      "calm focus that tightens as the river speeds up"
+    ],
+    "core_loop": [
+      "steer left or right",
+      "collect a spark to raise the score",
+      "the river speeds up",
+      "hit a reed and the run ends"
+    ],
+    "cut_list": [
+      "no shop",
+      "no second level",
+      "no online scores"
+    ],
+    "rubric": [
+      {
+        "id": "R1",
+        "behaviour": "The lantern moves left and right within one frame of input"
+      },
+      {
+        "id": "R2",
+        "behaviour": "Touching a spark raises the score by one and removes the spark"
+      },
+      {
+        "id": "R3",
+        "behaviour": "Touching a reed ends the run and shows the score with a restart control"
+      },
+      {
+        "id": "R4",
+        "behaviour": "River speed after 60 seconds is higher than at the start"
+      }
+    ]
+  },
+  "art": {
+    "palette": [
+      {
+        "name": "night",
+        "hex": "#0B1D2E"
+      },
+      {
+        "name": "paper",
+        "hex": "#F4E9C8"
+      },
+      {
+        "name": "spark",
+        "hex": "#FFC83D"
+      },
+      {
+        "name": "reed",
+        "hex": "#24506B"
+      }
+    ],
+    "pairs": [
+      {
+        "fg": "paper",
+        "bg": "night",
+        "kind": "text"
+      },
+      {
+        "fg": "spark",
+        "bg": "night",
+        "kind": "graphic"
+      },
+      {
+        "fg": "reed",
+        "bg": "night",
+        "kind": "graphic"
+      }
+    ],
+    "rules": [
+      "Hazards are tall and thin, pickups are round",
+      "Nothing the player must read is smaller than 16 px"
+    ],
+    "assets": [
+      {
+        "name": "lantern",
+        "size": "32x40"
+      },
+      {
+        "name": "spark",
+        "size": "12x12"
+      },
+      {
+        "name": "reed",
+        "size": "10x64"
+      }
+    ]
+  },
+  "build": {
+    "rev": 3,
+    "run": "index.html",
+    "checks": {
+      "build": "pass",
+      "tests": "fail",
+      "console_errors": 2
+    },
+    "rubric_hooks": [
+      "R1",
+      "R2"
+    ]
+  },
+  "playtest": {},
+  "changes": [
+    {
+      "what": "design.rubric",
+      "by": "developer"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+# Roles and the state file
+
+One file, `studio.json`, at the project root. Each top-level section has one owner. Switch hats explicitly ("as art director: …") so the log shows who decided what.
+
+## Designer
+
+Owns `design`.
+
+- `pillars`: one to three. A feature that serves no pillar goes on the cut list.
+- `experience`: what the player should feel. Decide this first and derive the loop from it.
+- `core_loop`: at least three steps the player repeats.
+- `cut_list`: what this build will not have. Add to it whenever scope pressure appears.
+- `rubric`: at least three items, each `{"id", "behaviour"}`, where the behaviour can be observed in play ("touching a reed ends the run and shows the score"), not judged ("feels good").
+
+Before handing over, pick the nearest genre and note what that genre always needs (a fail state, a restart, a score or goal). Missing basics are the commonest gap in generated games.
+
+## Art director
+
+Owns `art`.
+
+- `palette`: named colours with hex values. Three is the minimum; six is usually enough.
+- `pairs`: every combination the player has to read, `{"fg", "bg", "kind"}` with kind `text` or `graphic`. The gate needs 4.5 for text and 3.0 for shapes.
+- `rules`: shape language. Hazards, pickups and the player differ in silhouette, so colour is never the only cue.
+- `assets`: name and size of each sprite or tile, and one entry per sound with its length as the size. Simple generated shapes are a fine first pass; note which ones are placeholders.
+
+## Developer
+
+Owns `build`.
+
+- `rev`: bump on every change that reaches the playtester.
+- `run`: the file or command that starts the game.
+- `fixed_step_ms`: the fixed update step. Advance the simulation in fixed steps from an accumulator and draw as often as the display allows, so the same inputs always give the same run.
+- `checks`: `build`, `tests` (`pass` or `fail`) and `console_errors` after one full loop (start, play, end, restart), from a real run.
+- `rubric_hooks`: the rubric ids that have a scripted check. Expose enough state (score, player position, game phase) for a script to assert them.
+- `frame_ms_p95`, `frame_budget_ms`: the 95th percentile of the time one frame's update and draw take, over a normal run, and its budget. 16.7 ms is the budget for 60 frames per second. Say in a note what was measured and where.
+- `accessibility`: `no_colour_only_cues`, `readable_text`, `simple_or_remappable_controls` (a handful of keys with an alternative set, or rebinding), `pause`.
+
+Build order: one complete loop, then feedback on every action (movement, hit, pickup, end), then content. Stop adding features once the loop is complete and polish what exists.
+
+## Playtester
+
+Owns `playtest`. Runs in a separate context and gets the pitch, the run command, the controls and the rubric. It does not get the developer's notes or the source, and it plays freely before it judges.
+
+- `fresh_context`: true only when it really was separate.
+- `build_rev`: the revision it played.
+- `summary`: what happened, including where it was confused.
+- `rubric_results`: `pass` or `fail` per rubric id, judged after free play.
+- `fixes`: `{"id", "severity", "status", "note"}` with severity `blocker`, `major` or `minor` and status `open`, `fixed` or `wontfix`.
+
+A playtester that drives the real build finds rendering, input and timing problems that rereading code does not.
+
+## Changes and rounds
+
+- `changes`: `{"what": "design.cut_list", "by": "designer"}` for any edit after the section was first written. An entry whose `by` is not the owner is reported.
+- `round`: add one each time the build goes back to the playtester. Past the limit, the script tells you to stop.
+
+Extra keys, such as notes, are allowed in every section.

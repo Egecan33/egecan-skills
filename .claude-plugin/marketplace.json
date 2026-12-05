@@ -39,14 +39,15 @@
     },
     {
       "name": "ops",
-      "description": "Kubernetes workload triage and manifest review, Dockerfile review and GitHub Actions hardening, each with a dependency-free linter.",
+      "description": "Kubernetes workload triage and manifest review, Dockerfile review, GitHub Actions hardening and workstation memory triage, each with a dependency-free script.",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/k8s-workload-triage",
         "./skills/k8s-manifest-review",
         "./skills/dockerfile-review",
-        "./skills/github-actions-hardening"
+        "./skills/github-actions-hardening",
+        "./skills/memory-bloat-triage"
       ]
     },
     {
@@ -62,6 +63,15 @@
         "./skills/masked-session-to-sop",
         "./skills/grounded-synthetic-datasets",
         "./skills/pdf-table-evidence"
+      ]
+    },
+    {
+      "name": "studio",
+      "description": "Run a small original game from idea to playable build as a one-agent studio: role-owned handoffs, gates and an independent playtester.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/game-studio-crew"
       ]
     },
     {

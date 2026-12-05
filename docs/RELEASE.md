@@ -1,5 +1,11 @@
 # Release scope
 
+**After 1.1.0, on main.** Two skills added.
+
+- `memory-bloat-triage` (ops pack) with `mem_snapshot.py`: ranks workstation memory from saved `ps` snapshots, compares snapshots for growth, and sorts stoppable processes into auto, ask and never.
+- `game-studio-crew` (new studio pack) with `studio_gate.py`: one agent as designer, art director and developer with an independent playtester, a shared `studio.json` and five gates.
+- 302 unit tests; 203 routing queries over 25 routable skills.
+
 **1.1.0 (2026-12-05).** The skills and their scripts were run on real systems and corrected from the results. [The validation record](VALIDATION.md) has every number.
 
 - Retrieval scripts read BEIR files directly and match the published BM25 baseline on SciFact; `hybrid_search.py` uses an inverted index and `retrieval_metrics.py` accepts JSON, BEIR TSV and TREC qrels.

@@ -1,0 +1,47 @@
+{
+  "game": {"title": "Lantern Drift", "genre": "arcade avoider", "pitch": "Steer a paper lantern down a night river, collect sparks, avoid reeds."},
+  "round": 2,
+  "design": {
+    "pillars": ["One-thumb control", "A run lasts under two minutes"],
+    "experience": ["calm focus that tightens as the river speeds up"],
+    "core_loop": ["steer left or right", "collect a spark to raise the score", "the river speeds up", "hit a reed and the run ends"],
+    "cut_list": ["no shop", "no second level", "no online scores"],
+    "rubric": [
+      {"id": "R1", "behaviour": "The lantern moves left and right within one frame of input"},
+      {"id": "R2", "behaviour": "Touching a spark raises the score by one and removes the spark"},
+      {"id": "R3", "behaviour": "Touching a reed ends the run and shows the score with a restart control"},
+      {"id": "R4", "behaviour": "River speed after 60 seconds is higher than at the start"}
+    ]
+  },
+  "art": {
+    "palette": [
+      {"name": "night", "hex": "#0B1D2E"}, {"name": "paper", "hex": "#F4E9C8"},
+      {"name": "spark", "hex": "#FFC83D"}, {"name": "reed", "hex": "#6FBF8F"}
+    ],
+    "pairs": [
+      {"fg": "paper", "bg": "night", "kind": "text"}, {"fg": "spark", "bg": "night", "kind": "graphic"},
+      {"fg": "reed", "bg": "night", "kind": "graphic"}
+    ],
+    "rules": ["Hazards are tall and thin, pickups are round", "Nothing the player must read is smaller than 16 px"],
+    "assets": [
+      {"name": "lantern", "size": "32x40"}, {"name": "spark", "size": "12x12"}, {"name": "reed", "size": "10x64"}
+    ]
+  },
+  "build": {
+    "rev": 7, "run": "index.html", "fixed_step_ms": 16.67,
+    "checks": {"build": "pass", "tests": "pass", "console_errors": 0},
+    "rubric_hooks": ["R1", "R2", "R3", "R4"],
+    "frame_ms_p95": 9.8, "frame_budget_ms": 16.7,
+    "accessibility": {"no_colour_only_cues": true, "readable_text": true, "simple_or_remappable_controls": true, "pause": true}
+  },
+  "playtest": {
+    "fresh_context": true, "build_rev": 7,
+    "summary": "Three runs. Steering felt immediate. The first reed is fair after the spawn was moved back.",
+    "rubric_results": {"R1": "pass", "R2": "pass", "R3": "pass", "R4": "pass"},
+    "fixes": [
+      {"id": "F1", "severity": "major", "status": "fixed", "note": "A reed could spawn on the lantern at start"},
+      {"id": "F2", "severity": "minor", "status": "open", "note": "Score text overlaps the pause icon on narrow screens"}
+    ]
+  },
+  "changes": [{"what": "build.rev", "by": "developer"}, {"what": "design.cut_list", "by": "designer"}]
+}

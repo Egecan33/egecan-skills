@@ -29,12 +29,13 @@
     },
     "ops": {
       "title": "Ops",
-      "summary": "Kubernetes triage and manifest review, Dockerfile review and GitHub Actions hardening, each with a dependency-free linter.",
+      "summary": "Kubernetes triage and manifest review, Dockerfile review, GitHub Actions hardening and workstation memory triage, each with a dependency-free script.",
       "skills": [
         "k8s-workload-triage",
         "k8s-manifest-review",
         "dockerfile-review",
-        "github-actions-hardening"
+        "github-actions-hardening",
+        "memory-bloat-triage"
       ]
     },
     "evidence": {
@@ -48,6 +49,13 @@
         "masked-session-to-sop",
         "grounded-synthetic-datasets",
         "pdf-table-evidence"
+      ]
+    },
+    "studio": {
+      "title": "Studio",
+      "summary": "One skill that runs a small game project as a one-agent studio with role-owned handoffs, gates and an independent playtester.",
+      "skills": [
+        "game-studio-crew"
       ]
     },
     "router": {
@@ -366,6 +374,34 @@
       "workflow yaml sıkılaştır",
       "permissions write-all",
       "CI güvenlik denetimi"
+    ],
+    "memory-bloat-triage": [
+      "RAM usage too high",
+      "memory leak on my machine",
+      "swap is full",
+      "orphaned processes",
+      "leftover dev servers",
+      "which process uses the most memory",
+      "kill zombie helpers",
+      "laptop slow out of memory",
+      "bellek şişmesi",
+      "RAM doldu bilgisayar yavaş",
+      "hangi süreç belleği yiyor",
+      "arka planda kalan süreçleri kapat"
+    ],
+    "game-studio-crew": [
+      "make a game",
+      "game prototype",
+      "build a playable game from an idea",
+      "game design document",
+      "art direction and palette",
+      "playtest the build",
+      "game jam",
+      "vertical slice",
+      "oyun yap",
+      "oyun prototipi",
+      "fikirden oynanabilir oyuna",
+      "oyun tasarımı ve sanat yönetimi"
     ]
   }
 }

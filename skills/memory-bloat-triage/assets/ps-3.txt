@@ -1,0 +1,17 @@
+  PID  PPID    RSS     ELAPSED TTY      COMMAND
+    1     0  20000 12-03:54:54 ??       /sbin/launchd
+  335     1  29472 12-03:54:06 ??       /usr/libexec/logd
+  410     1 310000 12-03:50:00 ??       /System/Library/CoreServices/WindowServer -daemon
+ 2001     1 420000  2-04:10:00 ??       /Applications/Editor.app/Contents/MacOS/Editor
+ 2002  2001 610000  2-04:09:58 ??       /Applications/Editor.app/Contents/Frameworks/Editor Helper (Renderer).app/Contents/MacOS/Editor Helper (Renderer) --type=renderer
+ 2003  2001 180000  2-04:09:58 ??       /Applications/Editor.app/Contents/Frameworks/Editor Helper (GPU).app/Contents/MacOS/Editor Helper (GPU) --type=gpu-process
+ 3100     1 240000  1-20:15:11 ??       /opt/tools/node/bin/node /opt/tools/typescript-language-server/cli.mjs --stdio
+ 3140     1 150000  1-19:02:40 ??       /opt/tools/chromium/chrome --headless --remote-debugging-pipe --no-first-run
+ 3200     1 380000  3-01:12:09 ??       /opt/tools/node/bin/node /srv/shop/node_modules/.bin/next dev --port 3000
+ 3301  3300 210000    05:12:44 ttys002  /opt/tools/node/bin/node /srv/api/server.js --api-key=EXAMPLEVALUE
+ 3400     1 130000    09:40:00 ??       /opt/tools/python/bin/python3 /srv/jobs/worker.py --queue reports
+ 3401     1 131000    09:39:00 ??       /opt/tools/python/bin/python3 /srv/jobs/worker.py --queue reports
+ 3402     1 129000    09:38:00 ??       /opt/tools/python/bin/python3 /srv/jobs/worker.py --queue reports
+ 3500     1 520000  6-02:00:00 ??       /opt/tools/postgres/bin/postgres -D /srv/pgdata
+ 3600  3300 2300000    03:40:00 ttys003  /opt/tools/python/bin/python3 /srv/notebooks/train.py
+ 3300   900   6000  1-00:00:00 ttys002  -zsh
