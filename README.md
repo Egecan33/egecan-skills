@@ -277,7 +277,7 @@ The routing queries were written by a separate agent that never saw the skills, 
 | Ranker | Dev: first | Dev: top 3 | Test: first | Test: top 3 |
 | --- | ---: | ---: | ---: | ---: |
 | BM25 over name, description and hints | 84% | 94% | 80% | 92% |
-| BM25 over the instructions | 68% | 79% | 64% | 79% |
+| BM25 over the instructions | 67% | 80% | 64% | 79% |
 | Character 4-gram similarity | 83% | 94% | 82% | 94% |
 | All three, reciprocal rank fusion | 87% | 96% | 80% | 94% |
 
