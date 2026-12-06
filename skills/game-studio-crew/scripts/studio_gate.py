@@ -102,12 +102,22 @@ def number(value):
 
 
 def in_project(root, name):
-    """True when `name` is a file inside the folder of the state file. Absolute paths,
-    paths that climb out with `..` and names the file system rejects are not."""
+    """True when `name` is a file inside the folder of the state file. The path is judged
+    as written: absolute paths, paths that climb out with `..` and names the file system
+    rejects are not in the project. A folder inside the project that is a symbolic link
+    is followed, so shared art linked into the project counts."""
+    text = str(name).replace("\\", "/")
+    if not text or text.startswith("/") or (len(text) > 1 and text[1] == ":"):
+        return False
+    depth = 0
+    for part in text.split("/"):
+        if part in ("", "."):
+            continue
+        depth += -1 if part == ".." else 1
+        if depth < 0:
+            return False
     try:
-        base = Path(root).resolve()
-        target = (base / str(name)).resolve()
-        return base in target.parents and target.is_file()
+        return depth > 0 and (Path(root) / text).is_file()
     except (OSError, ValueError):
         return False
 

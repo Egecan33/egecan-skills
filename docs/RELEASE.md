@@ -5,10 +5,10 @@
 - New in the ops pack: `sql-migration-review` with `migration_lint.py` (17 checks for PostgreSQL migrations: long locks, rewrites, constraint scans, misplaced `CONCURRENTLY`, drops and renames) and `flaky-test-triage` with `flaky_report.py` (classifies tests across several JUnit XML reports and names the kind of flakiness the evidence fits).
 - New web pack: `html-accessibility-audit` with `a11y_lint.py` (17 markup checks tied to WCAG 2.2 criteria) and `http-security-headers` with `headers_lint.py` (HSTS, Content-Security-Policy, cookie flags, CORS and disclosure headers from a saved capture).
 - Each new script was then run on real input by a separate agent, and what it found was fixed with regression tests: 42 migrations from 9 public repositories, 34 HTML pages including the W3C before-and-after demo, pytest and Node reports with known ground truth, and header captures from 22 public sites.
-- A bug hunt on the existing scripts reproduced 25 defects (tracebacks on unusable input, findings lost behind a UTF-8 byte order mark, secret values echoed, false positives and misses). They are fixed with regression tests, and a review of those fixes with this catalog's own `review-diff` skill found 13 more problems, most of which are fixed too; the rest are listed in the validation record.
+- A bug hunt on the existing scripts reproduced 25 defects (tracebacks on unusable input, findings lost behind a UTF-8 byte order mark, secret values echoed, false positives and misses). They are fixed with regression tests, and a review of those fixes with this catalog's own `review-diff` skill found 13 more problems, which are fixed too.
 - The six essentials skills and `skill-router` were reworded after a first-reader review: sharper "not for" clauses, the severity scale and merge-base command in `review-diff`, a rule for pre-existing failures in `verify-done`, test-first order in `debug-root-cause`.
 - The repository installs unchanged with `npx skills add` and `gh skill install`, and a weekly workflow checks that every source link still answers.
-- 613 unit tests.
+- 615 unit tests.
 
 **1.3.0 (2026-12-06).** The game studio skill now covers animation and level design.
 

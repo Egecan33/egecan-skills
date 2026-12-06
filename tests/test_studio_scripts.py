@@ -451,3 +451,25 @@ class HugeNumberTests(unittest.TestCase):
         self.assertFalse(gate.number(10 ** 400))
         self.assertTrue(gate.number(16.7))
 
+
+class AssetLocationTests(unittest.TestCase):
+    def test_a_symlinked_art_folder_inside_the_project_counts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            shared = Path(temp) / "shared" / "art"
+            shared.mkdir(parents=True)
+            (shared / "hero.svg").write_text("<svg/>", encoding="utf-8")
+            project = Path(temp) / "proj"
+            project.mkdir()
+            (project / "art").symlink_to(shared, target_is_directory=True)
+            self.assertTrue(gate.in_project(project, "art/hero.svg"))
+
+    def test_a_file_that_exists_outside_the_project_is_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp) / "proj"
+            (project / "art").mkdir(parents=True)
+            outside = Path(temp) / "outside.svg"
+            outside.write_text("<svg/>", encoding="utf-8")
+            self.assertTrue(outside.is_file())
+            for name in ("../outside.svg", "art/../../outside.svg", str(outside), "", "art"):
+                self.assertFalse(gate.in_project(project, name), name)
+
