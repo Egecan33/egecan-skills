@@ -1,6 +1,6 @@
 ---
 name: map-codebase
-description: Trace entry points, data flow and change boundaries in an unfamiliar codebase to answer one concrete question. Use for orientation or impact analysis before a change; not for a single-symbol lookup or a full architecture document.
+description: Trace entry points, data flow and callers in an unfamiliar codebase to answer one where-is-it or what-breaks question, without changing anything. Use for orientation or impact analysis; not for planning the change itself, a single-symbol lookup or a full architecture document.
 ---
 
 # Map a codebase for one question
@@ -20,7 +20,7 @@ Use [the tracing guide](references/tracing.md) when there are several entry poin
 
 ## Deliver
 
-A compact map: a short table of verified edges with file and symbol references, the likely places to change, the test commands that cover them, and the questions still open. Prefer ten verified edges to a large speculative diagram.
+A compact map: a table with columns Caller, Called symbol, Evidence (file and line) and Status (verified or inferred), the likely places to change, the test commands that cover them, and the questions still open. Prefer ten verified edges to a large speculative diagram.
 
 ## Boundaries
 

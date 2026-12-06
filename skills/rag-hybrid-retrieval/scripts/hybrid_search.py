@@ -56,13 +56,24 @@ class InputError(Exception):
 
 
 def read_text(path: str) -> str:
-    if path == "-":
-        return sys.stdin.read()
     try:
-        with open(path, "r", encoding="utf-8") as handle:
+        if path == "-":
+            return sys.stdin.read().removeprefix("\ufeff")
+        with open(path, "r", encoding="utf-8-sig") as handle:
             return handle.read()
     except OSError as exc:
         raise InputError(f"cannot read {path}: {exc.strerror}") from exc
+    except UnicodeDecodeError as exc:
+        raise InputError(f"{path}: not UTF-8 text") from exc
+
+
+def parse_json(text: str, label: str):
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise InputError(f"{label}: not valid JSON ({exc.msg})") from exc
+    except RecursionError as exc:
+        raise InputError(f"{label}: JSON is nested too deeply") from exc
 
 
 def tokenize(text: str) -> list[str]:
@@ -79,13 +90,10 @@ def tokenize(text: str) -> list[str]:
 def load_jsonl(path: str, id_field: str) -> list[dict]:
     records: list[dict] = []
     seen: set[str] = set()
-    for number, line in enumerate(read_text(path).splitlines(), start=1):
+    for number, line in enumerate(read_text(path).split("\n"), start=1):  # not splitlines: U+2028 is legal inside JSON
         if not line.strip():
             continue
-        try:
-            record = json.loads(line)
-        except json.JSONDecodeError as exc:
-            raise InputError(f"{os.path.basename(path)} line {number}: not valid JSON ({exc.msg})") from exc
+        record = parse_json(line, f"{os.path.basename(path)} line {number}")
         if not isinstance(record, dict):
             raise InputError(f"{os.path.basename(path)} line {number}: expected a JSON object")
         key, text = record.get(id_field), record.get("text")
@@ -168,10 +176,7 @@ class BM25Index:
 def load_run(path: str) -> dict[str, list[str]]:
     """Read a run file and return ranked id lists. List order is the ranking."""
     name = os.path.basename(path)
-    try:
-        payload = json.loads(read_text(path))
-    except json.JSONDecodeError as exc:
-        raise InputError(f"{name}: not valid JSON ({exc.msg})") from exc
+    payload = parse_json(read_text(path), name)
     run = payload.get("run") if isinstance(payload, dict) else None
     if not isinstance(run, dict):
         raise InputError(f"{name}: expected an object with a 'run' object")
@@ -219,8 +224,8 @@ def rrf(rankings: list[list[str]], k: float = 60.0, weights: list[float] | None 
 def command_bm25(args: argparse.Namespace) -> dict:
     if args.k < 1:
         raise InputError("--k must be at least 1")
-    if args.k1 < 0 or not 0.0 <= args.b <= 1.0:
-        raise InputError("--k1 must be non-negative and --b must be in [0, 1]")
+    if not (math.isfinite(args.k1) and args.k1 >= 0 and 0.0 <= args.b <= 1.0):
+        raise InputError("--k1 must be a non-negative finite number and --b must be in [0, 1]")
     corpus = load_jsonl(args.corpus, "id")
     queries = load_jsonl(args.queries, "qid")
     index = BM25Index([(doc["id"], doc["text"]) for doc in corpus], k1=args.k1, b=args.b)
@@ -235,8 +240,8 @@ def command_bm25(args: argparse.Namespace) -> dict:
 def command_fuse(args: argparse.Namespace) -> dict:
     if len(args.runs) < 2:
         raise InputError("fuse needs at least two run files")
-    if args.k < 0 or args.top < 1:
-        raise InputError("--k must be non-negative and --top at least 1")
+    if not (math.isfinite(args.k) and args.k >= 0) or args.top < 1:
+        raise InputError("--k must be a non-negative finite number and --top at least 1")
     if args.weights is None:
         weights = [1.0] * len(args.runs)
     else:
@@ -244,8 +249,8 @@ def command_fuse(args: argparse.Namespace) -> dict:
             weights = [float(value) for value in args.weights.split(",")]
         except ValueError as exc:
             raise InputError("--weights must be comma-separated numbers") from exc
-        if len(weights) != len(args.runs) or any(value < 0 for value in weights):
-            raise InputError("--weights needs one non-negative number per run")
+        if len(weights) != len(args.runs) or any(not (math.isfinite(value) and value >= 0) for value in weights):
+            raise InputError("--weights needs one non-negative finite number per run")
     runs = [load_run(path) for path in args.runs]
     qids = sorted({qid for run in runs for qid in run})
     return {

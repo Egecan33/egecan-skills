@@ -14,6 +14,10 @@ much of the query's vocabulary the top candidate actually contains.
 Reads local files only. No network, no subprocess, no writes, no model calls.
 It does not understand meaning: a query that shares no words (or word pieces)
 with a skill will not find it.
+
+Exit codes: 0 candidates printed (possibly none), 2 unusable input: an empty
+task, a --catalog path that holds no skills, or a catalog.json or SKILL.md
+that cannot be read. An explicit --catalog is never replaced by a fallback.
 """
 
 from __future__ import annotations
@@ -146,12 +150,33 @@ def split_skill(text: str) -> tuple[dict[str, str], str]:
     return fields, "\n".join(lines[end + 1:])
 
 
+class CatalogError(Exception):
+    pass
+
+
+def has_skills(candidate) -> bool:
+    try:
+        return len(list(Path(candidate).glob("*/SKILL.md"))) > 1
+    except (OSError, ValueError):
+        return False
+
+
 def find_catalog(explicit: str | None) -> Path | None:
-    """The skills directory: --catalog, then EGECAN_SKILLS_DIR, then this file's siblings."""
-    for candidate in (explicit, os.environ.get("EGECAN_SKILLS_DIR"), Path(__file__).resolve().parents[2]):
-        if candidate and len(list(Path(candidate).glob("*/SKILL.md"))) > 1:
+    """The skills directory: --catalog, else EGECAN_SKILLS_DIR, else this file's siblings.
+    A path given with --catalog is used or refused, never silently replaced."""
+    if explicit is not None:
+        return Path(explicit).resolve() if has_skills(explicit) else None
+    for candidate in (os.environ.get("EGECAN_SKILLS_DIR"), Path(__file__).resolve().parents[2]):
+        if candidate and has_skills(candidate):
             return Path(candidate).resolve()
     return None
+
+
+def read(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError) as error:
+        raise CatalogError(f"cannot read {path}: {type(error).__name__}")
 
 
 def load(catalog: Path) -> list[dict]:
@@ -159,14 +184,26 @@ def load(catalog: Path) -> list[dict]:
     packs, hints = {}, {}
     manifest = catalog.parent / "catalog.json"
     if manifest.is_file():
-        data = json.loads(manifest.read_text(encoding="utf-8"))
-        hints = data.get("hints", {})
-        for pack, info in data.get("packs", {}).items():
-            for name in info.get("skills", []):
-                packs[name] = pack
+        try:
+            data = json.loads(read(manifest))
+        except (json.JSONDecodeError, RecursionError) as error:
+            raise CatalogError(f"{manifest} is not usable JSON: {type(error).__name__}")
+        hints = data.get("hints", {}) if isinstance(data, dict) else None
+        listed = data.get("packs", {}) if isinstance(data, dict) else None
+        if not isinstance(hints, dict) or not isinstance(listed, dict):
+            raise CatalogError(f"{manifest} must be an object whose packs and hints are objects")
+        for pack, info in listed.items():
+            names = info.get("skills", []) if isinstance(info, dict) else None
+            if not isinstance(names, list):
+                raise CatalogError(f"{manifest}: pack {pack} must be an object with a skills list")
+            for name in names:
+                packs[str(name)] = pack
+        for name, words in hints.items():
+            if not isinstance(words, list) or not all(isinstance(word, str) for word in words):
+                raise CatalogError(f"{manifest}: hints for {name} must be a list of strings")
     skills = []
     for path in sorted(catalog.glob("*/SKILL.md")):
-        fields, body = split_skill(path.read_text(encoding="utf-8"))
+        fields, body = split_skill(read(path))
         name = fields.get("name", path.parent.name)
         if name == ROUTER:
             continue
@@ -227,14 +264,23 @@ def main() -> int:
     args = parser.parse_args()
     catalog = find_catalog(args.catalog)
     if catalog is None:
-        print(json.dumps({"error": "catalog not found", "fix": "pass --catalog or set EGECAN_SKILLS_DIR "
+        what = f"no skills found at --catalog {args.catalog}" if args.catalog else "catalog not found"
+        print(json.dumps({"error": what, "fix": "pass --catalog or set EGECAN_SKILLS_DIR "
                           "to the skills directory of a checkout of the repository"}, indent=2))
         return 2
     task = sys.stdin.read() if args.task == "-" else args.task
     if not task.strip() or args.top < 1:
         print(json.dumps({"error": "empty task or non-positive --top"}, indent=2))
         return 2
-    result = Router(load(catalog)).search(task, args.top)
+    try:
+        skills = load(catalog)
+    except CatalogError as error:
+        print(json.dumps({"error": str(error), "fix": "repair the catalog or point --catalog at a clean checkout"}, indent=2))
+        return 2
+    if not skills:
+        print(json.dumps({"error": f"no skills other than the router at {catalog}"}, indent=2))
+        return 2
+    result = Router(skills).search(task, args.top)
     result["note"] = ("Read the candidate descriptions and load a skill only if one fits. "
                       "If none fits, continue without a skill.")
     print(json.dumps(result, indent=2, ensure_ascii=False))

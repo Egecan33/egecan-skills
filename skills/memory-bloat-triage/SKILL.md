@@ -44,6 +44,7 @@ Where the memory is by application, which findings are leaks, leftovers or expec
 ## Boundaries
 
 - The script reads files only; stopping anything is your action, under the tiers.
+- Credential masking is a pattern match; reread a command line before quoting it.
 - Resident size counts shared pages in every process and, on macOS, leaves out compressed memory. Treat totals as estimates; `footprint` on macOS or Pss on Linux gives the real cost of one process.
 - Heavy swap with memory available records earlier pressure. Zombies hold no memory.
 - Command lines can hold secrets. The script masks common ones; do not paste raw `ps` output into a report.

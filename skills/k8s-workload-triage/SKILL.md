@@ -31,6 +31,8 @@ Use this when pods are unhealthy and the cause is not yet known. It needs read a
 
 ## Run it
 
+Paths are relative to this skill's folder.
+
 ```sh
 python3 scripts/pod_triage.py --pods assets/pods.json --events assets/events.json  # exit 1
 ```

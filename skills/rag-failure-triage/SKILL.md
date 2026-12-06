@@ -10,7 +10,7 @@ Pays off when a team is about to change a RAG system on a hunch. It needs a per-
 ## Workflow
 
 1. Collect a sample of failures before changing anything. As a rule of thumb take a few dozen from real traffic, not only the memorable ones, plus some successes. One vivid failure says nothing about where most failures are.
-2. For every query record: gold chunk ids (labeled by hand, empty if no answer exists), whether that content is indexed, the ranked retrieved ids, the ids that reached the prompt in order, answer correctness, and whether the system abstained.
+2. Record one JSON line per query: `{"qid", "gold_ids": [], "gold_in_index": bool, "retrieved_ids": [], "context_ids": [], "answer_correct": bool, "abstained": bool}`. Gold ids are labeled by hand and empty when no answer exists; retrieved and context ids keep their order.
 3. Run the script. It assigns the first stage where the evidence was lost, so each query lands in exactly one bucket.
 4. Start with `work_first`, the largest failing bucket. Exception: when `answered-without-evidence` is a safety problem for the product, handle it first whatever its size.
 5. Map the bucket to its usual fixes:
@@ -28,6 +28,8 @@ Pays off when a team is about to change a RAG system on a hunch. It needs a per-
 7. Change one thing, re-run the triage on the same sample, and check that the target bucket shrank without another one growing.
 
 ## Run it
+
+Paths are relative to this skill's folder.
 
 ```sh
 python3 scripts/rag_triage.py assets/queries.jsonl

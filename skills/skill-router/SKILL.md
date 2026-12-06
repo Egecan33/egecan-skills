@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: Search the on-disk skill catalog and load the one skill that fits. Use first, before starting work on a Dockerfile, Kubernetes manifests or pods, a CI workflow, RAG retrieval, chunks or citations, a failing test, a code review or a done-check; not for trivial edits.
+description: Search the on-disk skill catalog and load the one skill that fits. Use first, before any non-trivial task in code, tests, review, containers, Kubernetes, CI, databases, web pages, RAG, agent traces, API tests, PDFs or games; not for trivial edits or plain questions.
 ---
 
 # Route to the right skill
@@ -10,7 +10,7 @@ A skill catalog costs context in every session, because each installed descripti
 ## Workflow
 
 1. Write the task in one or two sentences using the user's own words. Keep error strings, tool names and identifiers, because exact terms match better than a paraphrase.
-2. Run the search (below). It returns up to three candidates with their descriptions.
+2. Run the search (below). It returns three candidates with their descriptions (`--top N` for more).
 3. Judge the candidates yourself. Pick one only if its description fits the task, including its "not for" clause. The search finds likely matches; it does not decide.
 4. If one fits, read the file at its `path` and follow it. Open that skill's references only when its instructions send you there.
 5. If none fits, continue without a skill and do not mention the search. A near miss followed faithfully is worse than no skill.
@@ -18,11 +18,13 @@ A skill catalog costs context in every session, because each installed descripti
 
 ## Run it
 
+Paths are relative to this skill's folder, not to the project you are working in.
+
 ```sh
 python3 scripts/route.py "pods keep restarting with exit code 137 after the deploy"
 ```
 
-The output is JSON: `candidates` (skill, pack, description, path, and the rank each ranker gave it), `coverage` (how much of the query's vocabulary the top candidate contains, from 0 to 1) and `confident` (coverage of at least 0.25). Treat `confident: false` as a reason to read the descriptions more critically, not as a refusal.
+The output is JSON: `candidates` (skill, pack, description, path, and the rank each ranker gave it), `coverage` (how much of the query's vocabulary the top candidate contains, from 0 to 1) and `confident` (coverage of at least 0.25). `confident` measures word overlap only. It can be `true` for a task no skill covers, so it never replaces step 3; `false` means the top candidate is probably noise.
 
 The script looks for the catalog next to itself. If this folder was copied alone, point it at a checkout: `--catalog <path-to>/skills` or the `EGECAN_SKILLS_DIR` environment variable.
 

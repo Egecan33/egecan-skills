@@ -12,7 +12,8 @@ Checks
   OPS-DKR-008  apt lists not removed in the RUN that fetched them
   OPS-DKR-009  pip install without --no-cache-dir
   OPS-DKR-010  whole build context copied before the dependency install
-  OPS-DKR-011  secret-looking ENV or ARG name with a literal value
+  OPS-DKR-011  secret-looking ENV or ARG name with a literal value, given
+               directly or as a `${VAR:-default}`
   OPS-DKR-012  curl or wget output piped into a shell
   OPS-DKR-013  shell-form CMD or ENTRYPOINT
   OPS-DKR-014  single-stage build that installs compilers or runs a build
@@ -33,7 +34,11 @@ still contains an unresolved variable is not checked; RUN commands are
 matched with regular expressions, not a shell parser, so unusual quoting
 can hide or fake a match. The script cannot see what the base image
 contains, including a USER it may already set, and it does not read
-.dockerignore or build anything. Secret values are never echoed.
+.dockerignore or build anything. Secret values are never echoed: a
+secret-named ARG substituted into FROM is shown as `***`. Which names
+look like secrets is a heuristic: for check 011, names ending like a
+setting (`_FILE`, `_LIFETIME`, `_PROVIDER` and similar) and on/off values
+are skipped; the FROM masking has no such exemption.
 
 Exit codes: 0 nothing at or above --fail-on, 1 findings at or above it,
 2 unusable input.
@@ -46,18 +51,27 @@ import shlex
 import sys
 
 SEVERITIES = ["info", "low", "medium", "high"]
+# TOKENIZER and TOKENIZATION are not tokens; a glued suffix such as SECRETKEY still names a secret.
 SECRET_NAME = re.compile(
-    r"(PASSWORD|PASSWD|PASSPHRASE|SECRET|TOKEN|API_?KEY|PRIVATE_?KEY|ACCESS_?KEY|CREDENTIAL)", re.IGNORECASE)
+    r"PASSWORD|PASSWD|PASSPHRASE|CREDENTIAL|PRIVATE_?KEY|ACCESS_?KEY|SECRET|API_?KEY|TOKEN(?!IZ)", re.IGNORECASE)
+# A name that ends like a setting describes the secret (where it is, how long it lives); it does not hold it.
 NOT_A_SECRET = re.compile(
-    r"_(FILE|PATH|DIR|NAME|URL|URI|ENDPOINT|TTL|EXPIRY|EXPIRES|TIMEOUT|ENABLED|LENGTH|HEADER|ID)$", re.IGNORECASE)
+    r"_(FILE|PATH|DIR|NAME|URL|URI|ENDPOINT|TTL|EXPIRY|EXPIRES|EXPIRATION|LIFETIME|TIMEOUT|ENABLED|DISABLED|REQUIRED"
+    r"|LENGTH|HEADER|ID|PROVIDER|BACKEND|TYPE|MODE|ALGORITHM|ALGO|VERSION|PREFIX|SUFFIX|COUNT|SIZE|LIMIT|INTERVAL"
+    r"|SECONDS|MINUTES|HOURS|DAYS|ROTATION|POLICY|REGION|MOUNT|SOURCE|ISSUER|AUDIENCE|SCOPE|SCOPES)$", re.IGNORECASE)
+SWITCH_VALUES = {"true", "false", "yes", "no", "on", "off", "none", "null"}
+DEFAULTED = re.compile(r"\$\{[A-Za-z_][A-Za-z0-9_]*:?-([^}]*)\}")
 DIRECTIVE = re.compile(r"^#\s*([A-Za-z]+)\s*=\s*(\S.*)$")
 HEREDOC = re.compile(r"(?<!<)<<-?\s*([\"']?)([A-Za-z_][A-Za-z0-9_]*)\1")
-APT_UPDATE = re.compile(r"\bapt(?:-get)?\s+(?:-\S+\s+)*update\b")
-APT_INSTALL = re.compile(r"\bapt(?:-get)?\s+(?:-\S+\s+)*install\b")
-APT_USE = re.compile(r"\bapt(?:-get)?\s+(?:-\S+\s+)*(?:install|upgrade|dist-upgrade|full-upgrade|build-dep)\b")
+# apt options before the subcommand; -o, -c, -t and their long forms take an argument of their own.
+APT = (r"\bapt(?:-get)?\s+(?:-[oct]\s+\S+\s+|--(?:option|config-file|target-release)(?:=\S+|\s+\S+)\s+"
+       r"|-\S+\s+)*")
+APT_UPDATE = re.compile(APT + r"update\b")
+APT_INSTALL = re.compile(APT + r"install\b")
+APT_USE = re.compile(APT + r"(?:install|upgrade|dist-upgrade|full-upgrade|build-dep)\b")
 PIP_INSTALL = re.compile(r"(?<!\buv )\bpip(?:3(?:\.\d+)?)?\s+(?:-\S+\s+)*install\b")  # `uv pip` is not pip
 PACKAGE_REMOVAL = re.compile(
-    r"\bapk\s+(?:-\S+\s+)*del\b|\bapt(?:-get)?\s+(?:-\S+\s+)*(?:purge|remove|autoremove)\b|--auto-remove\b"
+    r"\bapk\s+(?:-\S+\s+)*del\b|" + APT + r"(?:purge|remove|autoremove)\b|--auto-remove\b"
     r"|\b(?:yum|dnf|microdnf)\s+(?:-\S+\s+)*(?:remove|erase|autoremove)\b")
 CACHE_MOUNT = re.compile(r"--mount=[^\s]*type=cache")
 DEP_INSTALL = re.compile(
@@ -65,14 +79,22 @@ DEP_INSTALL = re.compile(
     r"|npm\s+(?:ci|install|i)\b|yarn\s+install|yarn\s+--frozen-lockfile|pnpm\s+(?:install|i)\b"
     r"|bundle\s+install|composer\s+install|go\s+mod\s+download|cargo\s+fetch|dotnet\s+restore)")
 COMPILER = re.compile(
-    r"\b(?:apt(?:-get)?|apk|yum|dnf|microdnf)\b[^;&|]*\b(?:build-essential|build-base|gcc|g\+\+|clang|cmake|make)(?=\s|$)")
+    r"\b(?:apt(?:-get)?|apk|yum|dnf|microdnf)\b[^;&|]*(?<![\w.+-])"
+    r"(?:build-essential|build-base|(?:gcc|g\+\+|clang)(?:-\d+(?:\.\d+)*)?|cmake|make)(?=\s|$)")
+# A command starts the line or follows ; & | ( and may carry VAR=value assignments in front.
+COMMAND_START = r"(?:^|[;&|(]\s*)(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*"
+RUN_FLAGS = re.compile(r"^(?:--[a-z]+(?:=\S+)?\s+)+")
 BUILD_STEP = re.compile(
-    r"(?:^|[;&|(]\s*)(?:go\s+build|cargo\s+build|npm\s+run\s+build|yarn\s+(?:run\s+)?build|pnpm\s+(?:run\s+)?build"
+    COMMAND_START + r"(?:go\s+build|cargo\s+build|npm\s+run\s+build|yarn\s+(?:run\s+)?build|pnpm\s+(?:run\s+)?build"
     r"|mvn\s+[^;&|]*\b(?:package|install)\b|gradle\s+[^;&|]*\bbuild\b|\./gradlew\b|make\b|dotnet\s+publish|tsc\b)")
+SHELL = r"(?:/(?:[\w.-]+/)*)?(?:ba|z|da|k)?sh(?![\w.-])"
+# An option of sudo or env, with its argument when the next word is neither an option nor the shell itself.
+OPTION = r"-\S+(?:\s+(?!" + SHELL + r")[^\s|;&<>=-][^\s=]*(?=\s))?"
 PIPE_TO_SHELL = re.compile(
-    r"\b(?:curl|wget)\b[^;&|]*\|\s*(?:sudo\s+)?(?:env\s+\S+\s+)?(?:ba|z|da|k)?sh\b"
+    r"\b(?:curl|wget)\b[^;&|]*\|\s*(?:sudo\s+(?:" + OPTION + r"\s+)*)?(?:(?:/usr)?/bin/)?"
+    r"(?:env\s+(?:(?:" + OPTION + r"|\S+=\S*)\s+)*)?" + SHELL +
     r"|\b(?:ba|z|da|k)?sh\s+(?:-c\s+)?[\"']?(?:<\(|\$\()\s*(?:curl|wget)\b")
-SUDO = re.compile(r"(?:^|[;&|(]\s*)sudo\s")
+SUDO = re.compile(COMMAND_START + r"sudo\s")
 ARCHIVE = re.compile(r"\.(?:tar|tar\.gz|tgz|tar\.bz2|tbz2|tar\.xz|txz|tar\.zst|tar\.Z)$", re.IGNORECASE)
 VARIABLE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::?[-+][^}]*)?\}|\$([A-Za-z_][A-Za-z0-9_]*)")
 
@@ -84,11 +106,37 @@ class InputError(Exception):
 def read_text(path):
     try:
         if path == "-":
-            return sys.stdin.read()
-        with open(path, "r", encoding="utf-8") as handle:
+            return sys.stdin.read().removeprefix("\ufeff")
+        with open(path, "r", encoding="utf-8-sig") as handle:  # a UTF-8 byte order mark is not content
             return handle.read()
     except (OSError, UnicodeDecodeError) as error:
         raise InputError(f"cannot read {path}: {error}")
+
+
+def quoted_spans(text):
+    """Character ranges that sit inside single or double quotes."""
+    spans, quote, start, index = [], None, 0, 0
+    while index < len(text):
+        char = text[index]
+        if quote:
+            if char == "\\" and quote == '"':
+                index += 1
+            elif char == quote:
+                spans.append((start, index))
+                quote = None
+        elif char == "\\":
+            index += 1
+        elif char in "\"'":
+            quote, start = char, index
+        index += 1
+    return spans
+
+
+def heredocs(args):
+    """Heredoc delimiters in an instruction; `<<` inside a quoted string is ordinary text."""
+    spans = quoted_spans(args)
+    return [match.group(2) for match in HEREDOC.finditer(args)
+            if not any(start < match.start() < end for start, end in spans)]
 
 
 def parse(text):
@@ -129,9 +177,9 @@ def parse(text):
         cmd = words[0].upper()
         args = words[1] if len(words) > 1 else ""
         if cmd in ("RUN", "COPY", "ADD"):
-            for match in HEREDOC.finditer(args):
+            for delimiter in heredocs(args):
                 body = []
-                while index < len(lines) and lines[index].strip() != match.group(2):
+                while index < len(lines) and lines[index].strip() != delimiter:
                     body.append(lines[index])
                     index += 1
                 index += 1
@@ -155,7 +203,7 @@ def tokens_of(args):
             value = json.loads(stripped)
             if isinstance(value, list):
                 return [str(item) for item in value]
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, RecursionError):
             pass
     try:
         return shlex.split(stripped.split("\n", 1)[0])
@@ -188,8 +236,22 @@ def split_image(image):
 def is_json_array(args):
     try:
         return isinstance(json.loads(args.strip()), list)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, RecursionError):
         return False
+
+
+def looks_secret(name):
+    return bool(SECRET_NAME.search(name)) and not NOT_A_SECRET.search(name)
+
+
+def literal_secret(name, value):
+    """True when a secret-looking name is given a literal value, directly or as a ${VAR:-default}."""
+    if not looks_secret(name) or not value or value.lower() in SWITCH_VALUES:
+        return False
+    if value.startswith("$"):
+        default = DEFAULTED.fullmatch(value)
+        return bool(default and default.group(1) and "$" not in default.group(1))
+    return True
 
 
 def finding(check, severity, line, message, fix):
@@ -198,16 +260,17 @@ def finding(check, severity, line, message, fix):
 
 def build_stages(instructions):
     """Group instructions into stages and resolve FROM references."""
-    global_args, stages, names = {}, [], {}
+    global_args, shown_args, stages, names = {}, {}, [], {}
     for item in instructions:
         if item["cmd"] == "FROM":
             tokens = [token for token in tokens_of(item["args"]) if not token.startswith("--")]
             image = substitute(tokens[0], global_args) if tokens else ""
+            shown = substitute(tokens[0], shown_args) if tokens else ""
             name = tokens[2] if len(tokens) >= 3 and tokens[1].upper() == "AS" else None
             parent = names.get(image.lower())
             if parent is None and image.isdigit() and int(image) < len(stages):
                 parent = int(image)
-            stage = {"line": item["line"], "image": image, "parent": parent, "items": []}
+            stage = {"line": item["line"], "image": image, "shown": shown, "parent": parent, "items": []}
             if name:
                 names[name.lower()] = len(stages)
             stages.append(stage)
@@ -216,6 +279,7 @@ def build_stages(instructions):
                 for name, value in assignments("ARG", item["args"]):
                     if value:
                         global_args[name] = value
+                        shown_args[name] = "***" if SECRET_NAME.search(name) else value  # no setting-suffix exemption here
             item["global"] = True
         else:
             stages[-1]["items"].append(item)
@@ -249,7 +313,7 @@ def lint(text):
     for item in instructions:
         if item["cmd"] in ("ENV", "ARG"):
             for name, value in assignments(item["cmd"], item["args"]):
-                if value and not value.startswith("$") and SECRET_NAME.search(name) and not NOT_A_SECRET.search(name):
+                if literal_secret(name, value):
                     results.append(finding(
                         "OPS-DKR-011", "high", item["line"],
                         f"{item['cmd']} {name} has a literal value (not shown) and the name looks like a secret",
@@ -262,15 +326,17 @@ def lint(text):
             if not pinned and tag in (None, "latest"):
                 results.append(finding(
                     "OPS-DKR-001", "medium", stage["line"],
-                    f"base image {image} uses " + ("no tag" if tag is None else "the latest tag"),
+                    f"base image {stage['shown']} uses " + ("no tag" if tag is None else "the latest tag"),
                     "Pin a specific version tag so rebuilds do not silently change the base."))
             elif not pinned:
                 results.append(finding(
-                    "OPS-DKR-002", "info", stage["line"], f"base image {image} is not pinned by digest",
+                    "OPS-DKR-002", "info", stage["line"], f"base image {stage['shown']} is not pinned by digest",
                     "Append @sha256:<digest> for a reproducible base, and automate digest updates so patches still arrive."))
 
         copied_context = None
-        pip_no_cache = False
+        parent = stage["parent"]
+        pip_no_cache = stages[parent].get("pip_no_cache", False) if parent is not None and parent < number else False
+        stage["pip_no_cache"] = pip_no_cache
         for item in stage["items"]:
             cmd, args, line = item["cmd"], item["args"], item["line"]
             if cmd == "ENV":
@@ -296,9 +362,11 @@ def lint(text):
                 if cmd == "COPY" and not from_stage and copied_context is None and any(
                         source in (".", "./") for source in sources):
                     copied_context = line
+            stage["pip_no_cache"] = pip_no_cache
             if cmd != "RUN":
                 continue
             cached = bool(CACHE_MOUNT.search(args))
+            command = RUN_FLAGS.sub("", args)
             if APT_UPDATE.search(args) and not APT_USE.search(args):
                 results.append(finding(
                     "OPS-DKR-006", "medium", line, "apt-get update runs in a RUN that installs nothing",
@@ -328,7 +396,7 @@ def lint(text):
                 results.append(finding(
                     "OPS-DKR-012", "medium", line, "a download is piped straight into a shell",
                     "Download to a file, verify a checksum or signature, then run it; or use a pinned package."))
-            if SUDO.search(args):
+            if SUDO.search(command):
                 results.append(finding(
                     "OPS-DKR-016", "low", line, "sudo used in a RUN",
                     "Build steps already run as the current USER; switch with USER, and use a small tool such as gosu only at runtime if needed."))
@@ -354,7 +422,7 @@ def lint(text):
             "Add one if the image runs under Docker or Compose. Kubernetes ignores HEALTHCHECK and uses its own probes."))
     if len(stages) == 1:
         for item in last["items"]:
-            flat = item["args"].replace("\n", " ; ")
+            flat = RUN_FLAGS.sub("", item["args"]).replace("\n", " ; ")
             if item["cmd"] == "RUN" and (COMPILER.search(flat) or BUILD_STEP.search(flat)):
                 if COMPILER.search(flat) and PACKAGE_REMOVAL.search(flat):
                     continue  # toolchain installed, used and removed in one layer: nothing to leave behind

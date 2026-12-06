@@ -46,10 +46,10 @@ import statistics
 import sys
 
 SEVERITY_ORDER = {"info": 0, "low": 1, "medium": 2, "high": 3}
-TERMINAL = tuple(".!?:;\"')]…”’")
+TERMINAL = tuple(".!?:;\"')]…”’。！？；：」』）")
 FENCE = re.compile(r"^\s*(```|~~~)")
 TABLE_ROW = re.compile(r"^\s*\|[^|]*\|.*$")  # a leading pipe and one more; the closing pipe is optional
-TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
+TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$")
 MD_HEADING = re.compile(r"^\s{0,3}#{1,6}\s+\S")
 LIST_MARKER = re.compile(r"^\s*([-*+]|\d+[.)])\s+")
 
@@ -59,25 +59,33 @@ class InputError(Exception):
 
 
 def read_text(path: str) -> str:
-    if path == "-":
-        return sys.stdin.read()
     try:
-        with open(path, "r", encoding="utf-8") as handle:
+        if path == "-":
+            return sys.stdin.read().removeprefix("\ufeff")
+        with open(path, "r", encoding="utf-8-sig") as handle:
             return handle.read()
     except OSError as exc:
         raise InputError(f"cannot read {path}: {exc.strerror}") from exc
+    except UnicodeDecodeError as exc:
+        raise InputError(f"{path}: not UTF-8 text") from exc
+
+
+def parse_json(text: str, label: str):
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise InputError(f"{label}: not valid JSON ({exc.msg})") from exc
+    except RecursionError as exc:
+        raise InputError(f"{label}: JSON is nested too deeply") from exc
 
 
 def load_chunks(raw: str) -> list[dict]:
     chunks: list[dict] = []
     seen: set[str] = set()
-    for number, line in enumerate(raw.splitlines(), start=1):
+    for number, line in enumerate(raw.split("\n"), start=1):  # not splitlines: U+2028 is legal inside JSON
         if not line.strip():
             continue
-        try:
-            record = json.loads(line)
-        except json.JSONDecodeError as exc:
-            raise InputError(f"line {number}: not valid JSON ({exc.msg})") from exc
+        record = parse_json(line, f"line {number}")
         if not isinstance(record, dict):
             raise InputError(f"line {number}: expected a JSON object")
         chunk_id = record.get("id")
@@ -428,6 +436,8 @@ def main(argv: list[str] | None = None) -> int:
             raise InputError("--near-dup-threshold must be in (0, 1]")
         if args.shingle_size < 1:
             raise InputError("--shingle-size must be at least 1")
+        if not (math.isfinite(args.max_overlap_ratio) and args.max_overlap_ratio >= 0):
+            raise InputError("--max-overlap-ratio must be a non-negative finite number")
         chunks = load_chunks(read_text(args.chunks))
     except InputError as exc:
         print(json.dumps({"tool": "chunk_audit", "error": str(exc)}, indent=2))

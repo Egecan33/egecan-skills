@@ -35,12 +35,19 @@ It checks that the evidence each gate asks for was recorded and is
 consistent; a recorded "pass" is as true as whoever wrote it. Text in the
 file is data and is not obeyed.
 
+`ready_to_ship` is true only when every gate passed and no high finding is
+open; --fail-on changes the exit code, never that field. Asset and animation
+files must sit inside the folder of the state file: an absolute path or one
+that climbs out with `..` counts as not in the project. Numbers must be
+finite JSON numbers; true, false and NaN are not measurements.
+
 Exit codes: 0 every gate passed, 1 a gate is open or a rule is broken at or
 above --fail-on, 2 unusable input.
 """
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -53,7 +60,7 @@ GATES = [("GAME-GATE-001", "concept", "designer"), ("GAME-GATE-002", "art", "art
          ("GAME-GATE-005", "ship", "developer")]
 ACCESS = ["no_colour_only_cues", "readable_text", "simple_or_remappable_controls", "pause", "reduced_motion"]
 MOTION = ("planned", "final")
-HEX = re.compile(r"^#?([0-9a-fA-F]{6})$")
+HEX = re.compile(r"^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 
 
 class InputError(Exception):
@@ -62,12 +69,14 @@ class InputError(Exception):
 
 def load(path):
     try:
-        text = sys.stdin.read() if path == "-" else open(path, "r", encoding="utf-8").read()
-        data = json.loads(text)
+        text = sys.stdin.read() if path == "-" else open(path, "r", encoding="utf-8-sig").read()
+        data = json.loads(text.lstrip("\ufeff"))
     except (OSError, UnicodeDecodeError) as error:
         raise InputError(f"cannot read {path}: {error}")
     except json.JSONDecodeError as error:
         raise InputError(f"{path} is not JSON: {error}")
+    except RecursionError:
+        raise InputError(f"{path} is nested too deeply to be a studio.json")
     if not isinstance(data, dict):
         raise InputError(f"{path} must hold one JSON object")
     return data
@@ -82,11 +91,34 @@ def items(value):
     return [item for item in value if item] if isinstance(value, list) else []
 
 
+def number(value):
+    """A finite JSON number. True, False, NaN and Infinity are not measurements."""
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # an integer too large for a float is not a measurement either
+        return False
+
+
+def in_project(root, name):
+    """True when `name` is a file inside the folder of the state file. Absolute paths,
+    paths that climb out with `..` and names the file system rejects are not."""
+    try:
+        base = Path(root).resolve()
+        target = (base / str(name)).resolve()
+        return base in target.parents and target.is_file()
+    except (OSError, ValueError):
+        return False
+
+
 def luminance(colour):
     match = HEX.match(colour if isinstance(colour, str) else "")
     if not match:
         return None
-    channels = [int(match.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    digits = match.group(1)
+    digits = "".join(d * 2 for d in digits) if len(digits) == 3 else digits
+    channels = [int(digits[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
     return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
@@ -135,7 +167,7 @@ def level_proof(data):
             missing.append(f"build.level_checks: level {level.get('id')} is not won by a scripted skilled player")
     if plan and not missing:
         effort = [checks[str(level.get("id"))].get("effort") for level in (plan[0], plan[-1])]
-        if not all(isinstance(e, (int, float)) and not isinstance(e, bool) for e in effort):
+        if not all(number(e) for e in effort):
             missing.append("build.level_checks: the first and last level need a numeric effort, what the level cost the skilled player")
         elif effort[1] < effort[0]:
             missing.append(f"build.level_checks: the last level costs the skilled player {effort[1]}, less than the first ({effort[0]}); difficulty does not rise")
@@ -168,12 +200,13 @@ def art(data):
         missing.append("art.pairs: foreground and background pairs to measure (kind text or graphic)")
     for pair in pairs:
         ratio = contrast(palette.get(str(pair.get("fg"))), palette.get(str(pair.get("bg"))))
-        need = 4.5 if pair.get("kind") == "text" else 3.0
+        kind = str(pair.get("kind", "graphic")).strip().lower()
+        need = 4.5 if kind == "text" else 3.0
         label = f"{pair.get('fg')} on {pair.get('bg')}"
         if ratio is None:
             missing.append(f"art.pairs: {label} names a colour that is not a hex value in the palette")
         elif ratio < need:
-            missing.append(f"art.pairs: {label} has contrast {ratio}, below {need} for {pair.get('kind', 'graphic')}")
+            missing.append(f"art.pairs: {label} has contrast {ratio}, below {need} for {kind}")
     cast = [c for c in items(spec.get("characters")) if isinstance(c, dict) and c.get("name") and c.get("look")]
     if not cast:
         missing.append("art.characters: at least one character with a name and a look the player will recognise")
@@ -204,7 +237,7 @@ def motion(data, root=None):
             missing.append(f"art.animations: {label} is planned but not in the game yet")
         elif not move.get("file"):
             missing.append(f"art.animations: {label} is final but names no file")
-        elif root is not None and not (Path(root) / str(move["file"])).is_file():
+        elif root is not None and not in_project(root, move["file"]):
             missing.append(f"art.animations: {label} points at {move['file']}, which is not in the project")
     return missing
 
@@ -218,7 +251,7 @@ def final_assets(data, root=None):
             missing.append(f"art.assets: {asset.get('name')} is still a placeholder")
         elif not asset.get("file"):
             missing.append(f"art.assets: {asset.get('name')} is final but names no file")
-        elif root is not None and not (Path(root) / str(asset["file"])).is_file():
+        elif root is not None and not in_project(root, asset["file"]):
             missing.append(f"art.assets: {asset.get('name')} points at {asset['file']}, which is not in the project")
     return missing
 
@@ -229,9 +262,9 @@ def slice_(data):
     for name in ("build", "tests"):
         if checks.get(name) != "pass":
             missing.append(f"build.checks.{name}: must be \"pass\" from a real run")
-    if checks.get("console_errors") != 0:
+    if type(checks.get("console_errors")) is not int or checks["console_errors"] != 0:
         missing.append("build.checks.console_errors: must be 0 after one full loop")
-    if not isinstance(build.get("fixed_step_ms"), (int, float)) or build.get("fixed_step_ms") <= 0:
+    if not number(build.get("fixed_step_ms")) or build.get("fixed_step_ms") <= 0:
         missing.append("build.fixed_step_ms: the fixed update step, so runs can be scripted")
     if not build.get("run"):
         missing.append("build.run: the command or file that starts the game")
@@ -248,7 +281,9 @@ def playtest(data):
         missing.append("playtest.fresh_context: the playtester must be a separate context, not the author")
     if not test.get("summary"):
         missing.append("playtest.summary: what happened in play, in the playtester's words")
-    if test.get("build_rev") != section(data, "build").get("rev"):
+    if section(data, "build").get("rev") is None:
+        missing.append("playtest.build_rev: no build revision is recorded in build.rev, so the playtest cannot be tied to a build")
+    elif test.get("build_rev") != section(data, "build").get("rev"):
         missing.append("playtest.build_rev: the playtest is for another build revision; play the current one")
     results = section(test, "rubric_results")
     for rid in rubric_ids(data):
@@ -268,7 +303,7 @@ def playtest(data):
 def ship(data):
     build, missing = section(data, "build"), []
     frame, budget = build.get("frame_ms_p95"), build.get("frame_budget_ms")
-    if not isinstance(frame, (int, float)) or not isinstance(budget, (int, float)):
+    if not number(frame) or not number(budget):
         missing.append("build.frame_ms_p95 and build.frame_budget_ms: a measured frame time and its budget")
     elif frame > budget:
         missing.append(f"build.frame_ms_p95: {frame} ms is over the {budget} ms budget")
@@ -331,7 +366,7 @@ def main(argv=None):
     failed = args.fail_on != "none" and any(
         SEVERITIES.index(f["severity"]) >= SEVERITIES.index(args.fail_on) for f in findings)
     print(json.dumps({"tool": "studio_gate", "passed": passed, "open_gate": gate["gate"] if gate else None,
-                      "next_role": gate["next_role"] if gate else None, "ready_to_ship": gate is None and not failed,
+                      "next_role": gate["next_role"] if gate else None, "ready_to_ship": gate is None and not any(f["severity"] == "high" for f in findings),
                       "findings": findings}, indent=2, ensure_ascii=False))
     return 1 if failed else 0
 

@@ -58,13 +58,24 @@ class InputError(Exception):
 
 
 def read_text(path: str) -> str:
-    if path == "-":
-        return sys.stdin.read()
     try:
-        with open(path, "r", encoding="utf-8") as handle:
+        if path == "-":
+            return sys.stdin.read().removeprefix("\ufeff")
+        with open(path, "r", encoding="utf-8-sig") as handle:
             return handle.read()
     except OSError as exc:
         raise InputError(f"cannot read {path}: {exc.strerror}") from exc
+    except UnicodeDecodeError as exc:
+        raise InputError(f"{path}: not UTF-8 text") from exc
+
+
+def parse_json(text: str, label: str):
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise InputError(f"{label}: not valid JSON ({exc.msg})") from exc
+    except RecursionError as exc:
+        raise InputError(f"{label}: JSON is nested too deeply") from exc
 
 
 def id_list(record: dict, field: str, line: int) -> list[str]:
@@ -84,13 +95,10 @@ def flag(record: dict, field: str, line: int) -> bool:
 def load_records(raw: str) -> list[dict]:
     records: list[dict] = []
     seen: set[str] = set()
-    for number, line in enumerate(raw.splitlines(), start=1):
+    for number, line in enumerate(raw.split("\n"), start=1):  # not splitlines: U+2028 is legal inside JSON
         if not line.strip():
             continue
-        try:
-            record = json.loads(line)
-        except json.JSONDecodeError as exc:
-            raise InputError(f"line {number}: not valid JSON ({exc.msg})") from exc
+        record = parse_json(line, f"line {number}")
         if not isinstance(record, dict):
             raise InputError(f"line {number}: expected a JSON object")
         qid = record.get("qid")

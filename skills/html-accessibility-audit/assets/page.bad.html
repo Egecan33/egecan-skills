@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Synthetic sample: every check in a11y_lint.py fires at least once. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Untitled Document</title>
+</head>
+<body>
+  <div class="logo" onclick="goHome()">Harbor Tea Shop</div>
+  <nav role="navigaton">
+    <a href="/cart"><img src="cart.png" alt=""></a>
+    <a href="/sale" tabindex="3">Autumn sale</a>
+  </nav>
+
+  <h1>Loose-leaf teas</h1>
+  <h3>This week</h3>
+  <img src="oolong.jpg">
+  <p style="color: #999999; background-color: #ffffff">Hand-rolled oolong, 50 g tin.</p>
+  <p>Brewing guide: <a href="/guide">click here</a>.</p>
+
+  <video src="pour.mp4" autoplay loop></video>
+  <iframe src="/map"></iframe>
+
+  <table>
+    <tr><td>Tea</td><td>Price</td></tr>
+    <tr><td>Oolong</td><td>12</td></tr>
+  </table>
+
+  <form action="/subscribe" method="post">
+    <span id="hint">Weekly letter</span>
+    <span id="hint">Monthly letter</span>
+    <input type="text" name="letter" aria-labelledby="hint">
+    <input type="text" name="postcode">
+    <button type="submit"><svg viewBox="0 0 10 10"><path d="M1 5h8"/></svg></button>
+  </form>
+
+  <div aria-hidden="true">
+    <a href="/old-offers">Old offers</a>
+  </div>
+</body>
+</html>

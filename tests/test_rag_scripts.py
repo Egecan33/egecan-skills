@@ -813,6 +813,186 @@ def sample_commands():
                     yield skill, line
 
 
+# --------------------------------------------------------------------------- hardened input
+
+DEEP = "[" * 100000 + "]" * 100000
+ASSETS = {name: path.parents[1] / "assets" for name, path in SCRIPTS.items()}
+
+
+def single_file_commands(path):
+    """One command per entry point that reads `path` as its only varying input."""
+    hybrid_assets = ASSETS["hybrid_search"]
+    eval_assets = ASSETS["retrieval_metrics"]
+    cite_assets = ASSETS["citation_check"]
+    return {
+        "chunk_audit": ("chunk_audit", [path]),
+        "rag_triage": ("rag_triage", [path]),
+        "citation answer": ("citation_check", ["--answer", path, "--context", str(cite_assets / "context.json")]),
+        "citation context": ("citation_check", ["--answer", str(cite_assets / "answer.json"), "--context", path]),
+        "bm25 corpus": ("hybrid_search", ["bm25", "--corpus", path, "--queries", str(hybrid_assets / "queries.jsonl")]),
+        "bm25 queries": ("hybrid_search", ["bm25", "--corpus", str(hybrid_assets / "corpus.jsonl"), "--queries", path]),
+        "fuse run": ("hybrid_search", ["fuse", str(hybrid_assets / "bm25_run.json"), path]),
+        "metrics qrels": ("retrieval_metrics", ["--qrels", path, "--run", str(eval_assets / "bm25_run.json")]),
+        "metrics run": ("retrieval_metrics", ["--qrels", str(eval_assets / "qrels.json"), "--run", path]),
+        "metrics compare": ("retrieval_metrics", ["--qrels", str(eval_assets / "qrels.json"),
+                                                  "--run", str(eval_assets / "bm25_run.json"), "--compare", path]),
+    }
+
+
+class HardenedInputTests(unittest.TestCase):
+    def assert_usage_error(self, label, code, out, err):
+        self.assertEqual(code, 2, f"{label}: exit {code}\n{err[-400:]}")
+        self.assertNotIn("Traceback", err, label)
+        self.assertIn("error", json.loads(out), label)
+
+    def test_non_utf8_input_is_unusable_not_a_crash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "latin.txt"
+            path.write_bytes(b'{"id": "c1", "text": "caf\xe9"}\n')
+            for label, (name, args) in single_file_commands(str(path)).items():
+                self.assert_usage_error(label, *run_cli(name, args))
+
+    def test_deeply_nested_json_is_unusable_not_a_crash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "deep.json"
+            path.write_text(DEEP, encoding="utf-8")
+            for label, (name, args) in single_file_commands(str(path)).items():
+                self.assert_usage_error(label, *run_cli(name, args))
+
+    def test_utf8_bom_is_accepted(self):
+        samples = {
+            "chunk_audit": ("chunk_audit", ASSETS["chunk_audit"] / "chunks.jsonl", lambda p: [p], 1),
+            "rag_triage": ("rag_triage", ASSETS["rag_triage"] / "queries.jsonl", lambda p: [p], None),
+            "citation answer": ("citation_check", ASSETS["citation_check"] / "answer.json",
+                                lambda p: ["--answer", p, "--context", str(ASSETS["citation_check"] / "context.json")], 0),
+            "citation context": ("citation_check", ASSETS["citation_check"] / "context.json",
+                                 lambda p: ["--answer", str(ASSETS["citation_check"] / "answer.json"), "--context", p], 0),
+            "bm25 corpus": ("hybrid_search", ASSETS["hybrid_search"] / "corpus.jsonl",
+                            lambda p: ["bm25", "--corpus", p, "--queries", str(ASSETS["hybrid_search"] / "queries.jsonl")], 0),
+            "fuse run": ("hybrid_search", ASSETS["hybrid_search"] / "dense_run.json",
+                         lambda p: ["fuse", str(ASSETS["hybrid_search"] / "bm25_run.json"), p], 0),
+            "metrics qrels": ("retrieval_metrics", ASSETS["retrieval_metrics"] / "qrels.json",
+                              lambda p: ["--qrels", p, "--run", str(ASSETS["retrieval_metrics"] / "bm25_run.json")], 0),
+            "metrics run": ("retrieval_metrics", ASSETS["retrieval_metrics"] / "bm25_run.json",
+                            lambda p: ["--qrels", str(ASSETS["retrieval_metrics"] / "qrels.json"), "--run", p], 0),
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            for label, (name, source, build, expected) in samples.items():
+                plain_code, plain_out, _ = run_cli(name, build(str(source)))
+                if expected is not None:
+                    self.assertEqual(plain_code, expected, label)
+                path = Path(folder) / source.name
+                path.write_bytes(b"\xef\xbb\xbf" + source.read_bytes())
+                code, out, err = run_cli(name, build(str(path)))
+                self.assertEqual((code, out), (plain_code, plain_out), f"{label}\n{err[-300:]}")
+
+    def test_bom_on_stdin_is_accepted(self):
+        raw = "﻿" + (ASSETS["rag_triage"] / "queries.jsonl").read_text(encoding="utf-8")
+        code, out, _ = run_cli("rag_triage", ["-"], stdin=raw)
+        expected = run_cli("rag_triage", [str(ASSETS["rag_triage"] / "queries.jsonl")])
+        self.assertEqual((code, out), expected[:2])
+
+    def test_jsonl_lines_may_contain_raw_line_separators(self):
+        text = "Reset the router. Then wait." + " " + SENTENCE
+        line = json.dumps({"id": "c1", "text": text, "doc_id": "d", "position": 0, "heading": "h"}, ensure_ascii=False)
+        self.assertIn(" ", line)
+        self.assertEqual(chunk_audit.load_chunks(line + "\r\n")[0]["text"], text)
+        record = {"qid": "q x", "gold_ids": ["a"], "gold_in_index": True, "retrieved_ids": ["a"],
+                  "context_ids": ["a"], "answer_correct": True, "abstained": False}
+        self.assertEqual(len(triage.load_records(json.dumps(record, ensure_ascii=False) + "\n")), 1)
+        with tempfile.TemporaryDirectory() as folder:
+            corpus = Path(folder) / "corpus.jsonl"
+            corpus.write_text(json.dumps({"id": "d1", "text": "reset router"}, ensure_ascii=False) + "\n", encoding="utf-8")
+            self.assertEqual(hybrid.load_jsonl(str(corpus), "id")[0]["id"], "d1")
+
+    def test_compare_metric_with_a_non_ascii_digit_is_a_usage_error(self):
+        assets = ASSETS["retrieval_metrics"]
+        code, out, err = run_cli("retrieval_metrics", [
+            "--qrels", str(assets / "qrels.json"), "--run", str(assets / "bm25_run.json"),
+            "--compare", str(assets / "fused_run.json"), "--metric", "ndcg@²"])
+        self.assert_usage_error("metric", code, out, err)
+
+    def test_non_finite_options_are_usage_errors(self):
+        assets = ASSETS["hybrid_search"]
+        runs = [str(assets / "bm25_run.json"), str(assets / "dense_run.json")]
+        bm25 = ["bm25", "--corpus", str(assets / "corpus.jsonl"), "--queries", str(assets / "queries.jsonl")]
+        cases = {
+            "fuse k nan": ["fuse", *runs, "--k", "nan"],
+            "fuse k inf": ["fuse", *runs, "--k", "inf"],
+            "fuse weights inf": ["fuse", *runs, "--weights", "inf,1"],
+            "fuse weights nan": ["fuse", *runs, "--weights", "nan,1"],
+            "bm25 k1 nan": [*bm25, "--k1", "nan"],
+            "bm25 k1 inf": [*bm25, "--k1", "inf"],
+            "bm25 b nan": [*bm25, "--b", "nan"],
+        }
+        for label, args in cases.items():
+            self.assert_usage_error(label, *run_cli("hybrid_search", args))
+        chunks = str(ASSETS["chunk_audit"] / "chunks.jsonl")
+        for option in ("--near-dup-threshold", "--max-overlap-ratio"):
+            self.assert_usage_error(option, *run_cli("chunk_audit", [chunks, option, "nan"]))
+
+    def test_output_never_contains_non_finite_numbers(self):
+        assets = ASSETS["hybrid_search"]
+        code, out, _ = run_cli("hybrid_search", ["fuse", str(assets / "bm25_run.json"), str(assets / "dense_run.json"), "--k", "nan"])
+        for token in ("NaN", "Infinity"):
+            self.assertNotIn(token, out)
+
+    def test_table_with_single_dash_delimiter_row_is_complete(self):
+        table = "| Region | Limit |\n|:-:|:-:|\n| eu | 10 |\n| us | 20 |"
+        report = audit([chunk(text=f"{SENTENCE}\n\n{table}\n\n{SENTENCE}")])
+        self.assertNotIn("RAG-CHUNK-006", ids(report))
+        headerless = audit([chunk(text=f"{SENTENCE}\n\n| eu | 10 |\n| us | 20 |\n\n{SENTENCE}")])
+        self.assertIn("RAG-CHUNK-006", ids(headerless))
+
+    def test_cjk_sentence_end_is_a_sentence_end(self):
+        words = " ".join(["word"] * 24)
+        for mark in "。！？":
+            self.assertNotIn("RAG-CHUNK-004", ids(audit([chunk(text=f"{SENTENCE} {words}{mark}")])), mark)
+        self.assertIn("RAG-CHUNK-004", ids(audit([chunk(text=f"{SENTENCE} {words} and then the")])))
+
+    def test_quote_of_only_invisible_characters_is_a_missing_quote(self):
+        context = {"w1": "The warranty lasts 24 months from the date of purchase."}
+        for quote in ("​", "​‍﻿", "­ "):
+            claims = [{"text": "The warranty covers accidental damage forever.",
+                       "citations": [{"chunk_id": "w1", "quote": quote}]}]
+            report = citations.check(False, claims, context)
+            self.assertIn("RAG-CITE-002", ids(report), repr(quote))
+            self.assertEqual(report["summary"]["quotes_verified"], 0, repr(quote))
+
+    def test_full_width_digits_count_as_the_same_number(self):
+        context = {"w1": "The warranty lasts 24 months from the date of purchase."}
+        claims = [{"text": "The warranty lasts ２４ months.",
+                   "citations": [{"chunk_id": "w1", "quote": "warranty lasts 24 months"}]}]
+        self.assertNotIn("RAG-CITE-004", ids(citations.check(False, claims, context)))
+        claims[0]["text"] = "The warranty lasts ３６ months."
+        self.assertIn("RAG-CITE-004", ids(citations.check(False, claims, context)))
+
+    def test_compare_lists_queries_missing_from_either_run(self):
+        qrels = {"q1": {"a": 1}, "q2": {"b": 1}, "q3": {"c": 1}}
+        run = {"q1": ["a"], "q2": ["b"], "q3": ["c"]}
+        other = {"q3": ["c"]}
+        result = metrics.compare(qrels, run, other, "ndcg@10", resamples=50)
+        self.assertEqual(result["missing_from_other"], ["q1", "q2"])
+        self.assertEqual(result["missing_from_run"], [])
+        self.assertEqual(metrics.compare(qrels, other, run, "ndcg@10", resamples=50)["missing_from_run"], ["q1", "q2"])
+        full = metrics.compare(qrels, run, run, "ndcg@10", resamples=50)
+        self.assertEqual((full["missing_from_run"], full["missing_from_other"]), ([], []))
+        assets = ASSETS["retrieval_metrics"]
+        with tempfile.TemporaryDirectory() as folder:
+            payload = json.loads((assets / "fused_run.json").read_text(encoding="utf-8"))
+            dropped = sorted(payload["run"])[:2]
+            for qid in dropped:
+                del payload["run"][qid]
+            partial = Path(folder) / "partial.json"
+            partial.write_text(json.dumps(payload), encoding="utf-8")
+            code, out, _ = run_cli("retrieval_metrics", ["--qrels", str(assets / "qrels.json"),
+                                                         "--run", str(assets / "bm25_run.json"), "--compare", str(partial)])
+            report = json.loads(out)
+            self.assertEqual(code, 0)
+            self.assertEqual(report["compare"]["missing_from_other"], dropped)
+            self.assertTrue(any("compare run" in note for note in report["notes"]))
+
+
 class PackTests(unittest.TestCase):
     def test_every_sample_command_in_a_skill_runs(self):
         commands = list(sample_commands())
@@ -908,3 +1088,14 @@ class PackTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NumberFoldingTests(unittest.TestCase):
+    def test_superscripts_subscripts_and_fractions_are_not_numbers(self):
+        module = load("citation_check")
+        self.assertEqual(module.numbers("area of 120 m\u00b2, CO\u2082 fell, \u00bd cup"), {"120"})
+
+    def test_full_width_digits_still_fold(self):
+        module = load("citation_check")
+        self.assertEqual(module.numbers("lasts \uff12\uff14 months"), {"24"})
+

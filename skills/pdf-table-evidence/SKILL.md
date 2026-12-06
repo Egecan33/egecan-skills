@@ -24,4 +24,4 @@ Obtain a permitted PDF, its hash, required pages/tables/columns and output schem
 
 Do not bypass encryption, upload private PDFs, run embedded PDF actions, or expose document metadata unnecessarily. Keep extraction read-only and derived outputs separate from the original. A file hash identifies bytes and does not grant permission to process them.
 
-Use [example](references/example.md) and [synthetic case](assets/case.json). The fixture is a mock table-object export, not an actual PDF extraction; the local tests do not invoke pdfplumber or validate rendering.
+Use [example](references/example.md) and [synthetic case](assets/case.json). The fixture is a mock table-object export, not an actual PDF extraction; nothing in this folder runs pdfplumber or validates rendering.

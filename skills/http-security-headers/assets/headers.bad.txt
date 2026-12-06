@@ -1,0 +1,22 @@
+HTTP/1.1 301 Moved Permanently
+Location: https://shop.example.test/
+Strict-Transport-Security: max-age=300
+Set-Cookie: PHPSESSID=placeholder-session-value; Path=/
+Content-Length: 0
+
+HTTP/2 200
+content-type: text/html; charset=utf-8
+server: nginx/1.24.0
+x-powered-by: PHP/8.2.1
+strict-transport-security: max-age=86400; preload
+content-security-policy: default-src *; script-src 'self' 'unsafe-inline' 'unsafe-eval'
+  http://cdn.example.test data:
+x-frame-options: ALLOW-FROM https://partner.example.test
+x-xss-protection: 1; mode=block
+referrer-policy: unsafe-url
+access-control-allow-origin: null
+access-control-allow-credentials: true
+cache-control: public, max-age=600
+set-cookie: __Host-cart=placeholder-cart-value; Domain=example.test; Path=/; Secure
+set-cookie: tracking=placeholder-tracking-value; SameSite=None
+

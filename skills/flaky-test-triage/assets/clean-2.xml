@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic sample, clean run 2 of 2. A bare testsuite root, as some tools write it. -->
+<testsuite name="shop" tests="4" failures="0" errors="0" skipped="1" timestamp="2026-11-30T10:21:39">
+  <testcase classname="shop.tests.test_cart.TestCart" name="test_add_item" time="0.011" />
+  <testcase classname="shop.tests.test_cart.TestCart" name="test_total_rounding[EUR]" time="0.016" />
+  <testcase classname="shop.tests.test_cart.TestCart" name="test_legacy_export" time="0.000">
+    <skipped message="export v1 is retired" />
+  </testcase>
+  <testcase classname="shop.tests.test_orders.TestOrderHistory" name="test_lists_orders" time="0.121" />
+</testsuite>

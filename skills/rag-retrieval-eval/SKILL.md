@@ -5,7 +5,7 @@ description: Score a retrieval run against graded labels with recall, hit rate, 
 
 # RAG retrieval evaluation
 
-Pays off when someone says a retrieval change "looks better". It needs relevance labels per query (`qrels`) and one or two ranked runs over the same chunk ids. `--qrels` takes JSON, BEIR TSV or TREC text.
+Pays off when someone says a retrieval change "looks better". It needs relevance labels per query (`qrels`) and one or two ranked runs over the same chunk ids. `--qrels` takes JSON, BEIR TSV or TREC text. `--run` takes `{"run": {"<qid>": [{"id": "c1", "score": 1.2}]}}`.
 
 ## Workflow
 
@@ -20,6 +20,8 @@ Pays off when someone says a retrieval change "looks better". It needs relevance
 9. Read the queries that got worse with `--per-query`. A flat mean can hide a trade between query types.
 
 ## Run it
+
+Paths are relative to this skill's folder.
 
 ```sh
 python3 scripts/retrieval_metrics.py --qrels assets/qrels.json --run assets/bm25_run.json --k 1,3,5 --compare assets/fused_run.json --metric recall@3

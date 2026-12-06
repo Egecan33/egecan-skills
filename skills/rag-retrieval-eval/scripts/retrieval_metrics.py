@@ -66,16 +66,21 @@ def read_json(path: str, tabular: bool = False):
         if path == "-":
             raw = sys.stdin.read()
         else:
-            with open(path, "r", encoding="utf-8") as handle:
+            with open(path, "r", encoding="utf-8-sig") as handle:
                 raw = handle.read()
     except OSError as exc:
         raise InputError(f"cannot read {name}: {exc.strerror}") from exc
+    except UnicodeDecodeError as exc:
+        raise InputError(f"{name}: not UTF-8 text") from exc
+    raw = raw.removeprefix("\ufeff")
     if tabular and not raw.lstrip().startswith(("{", "[")):
         return parse_qrels_table(raw, name)
     try:
         return json.loads(raw)
     except json.JSONDecodeError as exc:
         raise InputError(f"{name}: not valid JSON ({exc.msg})") from exc
+    except RecursionError as exc:
+        raise InputError(f"{name}: JSON is nested too deeply") from exc
 
 
 def parse_qrels_table(raw: str, name: str) -> dict[str, dict[str, int]]:
@@ -158,7 +163,7 @@ def parse_cutoffs(text: str) -> list[int]:
 
 def parse_metric(text: str) -> tuple[str, int]:
     name, _, cutoff = text.lower().partition("@")
-    if name not in METRICS or not cutoff.isdigit() or int(cutoff) < 1:
+    if name not in METRICS or not (cutoff.isascii() and cutoff.isdigit()) or int(cutoff) < 1:
         raise InputError(f"--metric must look like ndcg@10, with one of {', '.join(METRICS)}")
     return name, int(cutoff)
 
@@ -257,8 +262,8 @@ def compare(qrels: dict, run: dict, other: dict, metric: str, resamples: int = 2
     """Paired bootstrap of per-query differences, other minus run."""
     name, k = parse_metric(metric)
     key = f"{name}@{k}"
-    base, _, _ = per_query_scores(qrels, run, [k])
-    cand, _, _ = per_query_scores(qrels, other, [k])
+    base, base_missing, _ = per_query_scores(qrels, run, [k])
+    cand, cand_missing, _ = per_query_scores(qrels, other, [k])
     if not base:
         raise InputError("no query has a relevant document, so nothing can be compared")
     qids = sorted(base)
@@ -269,6 +274,8 @@ def compare(qrels: dict, run: dict, other: dict, metric: str, resamples: int = 2
         "metric": key,
         "direction": "other minus run",
         "queries": len(qids),
+        "missing_from_run": base_missing,
+        "missing_from_other": cand_missing,
         "mean_run": round(sum(base[qid][key] for qid in qids) / len(qids), DIGITS),
         "mean_other": round(sum(cand[qid][key] for qid in qids) / len(qids), DIGITS),
         "mean_difference": round(sum(diffs) / len(diffs), DIGITS),
@@ -305,6 +312,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.compare:
             other = load_run(read_json(args.compare), "compare run")
             report["compare"] = compare(qrels, run, other, args.metric, resamples=args.resamples, seed=args.seed)
+            if report["compare"]["missing_from_other"]:
+                report["notes"].append("Queries missing from the compare run were scored as zero for it.")
     except InputError as exc:
         print(json.dumps({"tool": "retrieval_metrics", "error": str(exc)}, indent=2))
         return 2

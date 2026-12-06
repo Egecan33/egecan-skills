@@ -20,6 +20,8 @@ Pays off when a dense retriever returns plausible neighbours but misses the chun
 
 ## Run it
 
+Paths are relative to this skill's folder.
+
 ```sh
 python3 scripts/hybrid_search.py bm25 --corpus assets/corpus.jsonl --queries assets/queries.jsonl --k 10
 python3 scripts/hybrid_search.py fuse assets/bm25_run.json assets/dense_run.json --k 60 --top 5

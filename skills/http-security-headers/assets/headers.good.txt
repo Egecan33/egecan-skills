@@ -1,0 +1,12 @@
+HTTP/2 200
+content-type: text/html; charset=utf-8
+server: webserver
+strict-transport-security: max-age=63072000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-PLACEHOLDERNONCE'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: geolocation=(), camera=(), microphone=()
+cross-origin-opener-policy: same-origin
+cache-control: no-store
+set-cookie: __Host-session=placeholder-session-value; Path=/; Secure; HttpOnly; SameSite=Lax
+

@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Synthetic sample: the same page as page.bad.html with every finding fixed. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loose-leaf teas - Harbor Tea Shop</title>
+</head>
+<body>
+  <a class="logo" href="/">Harbor Tea Shop</a>
+  <nav role="navigation" aria-label="Shop">
+    <a href="/cart"><img src="cart.png" alt="Cart"></a>
+    <a href="/sale">Autumn sale</a>
+  </nav>
+
+  <h1>Loose-leaf teas</h1>
+  <h2>This week</h2>
+  <img src="oolong.jpg" alt="Tin of hand-rolled oolong leaves">
+  <img src="divider.png" alt="">
+  <p style="color: #595959; background-color: #ffffff">Hand-rolled oolong, 50 g tin.</p>
+  <p><a href="/guide">Read the oolong brewing guide</a>.</p>
+
+  <video src="pour.mp4" autoplay muted loop controls></video>
+  <iframe src="/map" title="Map of the shop"></iframe>
+
+  <table>
+    <caption>Prices per 50 g</caption>
+    <tr><th scope="col">Tea</th><th scope="col">Price</th></tr>
+    <tr><td>Oolong</td><td>12</td></tr>
+  </table>
+
+  <form action="/subscribe" method="post">
+    <span id="weekly-hint">Weekly letter</span>
+    <input type="text" name="letter" aria-labelledby="weekly-hint">
+    <label for="postcode">Postcode</label>
+    <input type="text" id="postcode" name="postcode">
+    <input type="hidden" name="source" value="footer">
+    <button type="submit" aria-label="Subscribe">
+      <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8"/></svg>
+    </button>
+  </form>
+
+  <div aria-hidden="true">
+    <a href="/old-offers" tabindex="-1">Old offers</a>
+  </div>
+</body>
+</html>

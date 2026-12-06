@@ -24,7 +24,7 @@ from urllib.parse import unquote, urlsplit
 BUDGET = {"description_words": 45, "description_chars": 320, "body_words": 600,
           "reference_words": 900, "core_words": 260}
 ROUTER = "skill-router"
-SOURCED_PACKS = {"rag", "ops", "studio"}
+SOURCED_PACKS = {"rag", "ops", "web", "studio"}
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 LINK = re.compile(r"!?\[[^\]\n]*\]\(([^)\n]+)\)")
 CORE = re.compile(r"<!-- essentials:start.*?<!-- essentials:end -->", re.S)

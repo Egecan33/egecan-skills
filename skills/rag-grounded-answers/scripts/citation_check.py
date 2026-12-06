@@ -25,7 +25,8 @@ What it does not check
   they support the claim. Entailment needs a separate review.
 - It does not know whether abstaining was the right call, or whether the
   context was the right context.
-- The number check is literal: digits only, thousands separators removed. It
+- The number check is literal: digits only (full-width digits folded to
+  ASCII), thousands separators removed. It
   misses numbers written as words and flags numbers that were correctly
   computed from cited figures.
 
@@ -56,14 +57,19 @@ def read_json(path: str):
         if path == "-":
             raw = sys.stdin.read()
         else:
-            with open(path, "r", encoding="utf-8") as handle:
+            with open(path, "r", encoding="utf-8-sig") as handle:
                 raw = handle.read()
     except OSError as exc:
         raise InputError(f"cannot read {name}: {exc.strerror}") from exc
+    except UnicodeDecodeError as exc:
+        raise InputError(f"{name}: not UTF-8 text") from exc
+    raw = raw.removeprefix("\ufeff")
     try:
         return json.loads(raw)
     except json.JSONDecodeError as exc:
         raise InputError(f"{name}: not valid JSON ({exc.msg})") from exc
+    except RecursionError as exc:
+        raise InputError(f"{name}: JSON is nested too deeply") from exc
 
 
 TYPOGRAPHY = str.maketrans({
@@ -81,10 +87,14 @@ def normalize(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
+FULLWIDTH_DIGITS = {0xFF10 + n: ord("0") + n for n in range(10)}
+
+
 def numbers(text: str) -> set[str]:
     """Digit strings in `text`, with thousands separators and trailing dots removed."""
     found: set[str] = set()
-    for match in NUMBER.findall(text):
+    # Fold full-width digits only. NFKC over the text would turn `m²` and `CO₂` into numbers.
+    for match in NUMBER.findall(text.translate(FULLWIDTH_DIGITS)):
         value = match
         if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", value):
             value = value.replace(",", "")
@@ -177,7 +187,7 @@ def check(abstained: bool, claims: list[dict], context: dict[str, str]) -> dict:
                 continue
             cited.add(chunk_id)
             cited_texts.append(context[chunk_id])
-            if not isinstance(quote, str) or not quote.strip():
+            if not isinstance(quote, str) or not normalize(quote):  # invisible characters are not a quote
                 findings.append(finding(
                     "RAG-CITE-002", "high", spot,
                     f"citation of {chunk_id!r} has no quote",

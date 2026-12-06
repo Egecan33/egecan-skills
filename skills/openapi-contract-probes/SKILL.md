@@ -24,4 +24,4 @@ Obtain the exact OpenAPI document/revision, authorized base URL, operation allow
 
 Generated calls can create, change, or delete data, including through nominal GET endpoints with side effects. No live credentials, customer data, external-reference fetches, or real target execution without scope support. Do not replay a supplied shell command without inspecting it.
 
-Deliver the bounded plan or executed report, contract evidence, reproducer, and gaps. Use [example](references/example.md) and [synthetic case](assets/case.json). Offline fixture checks are not Schemathesis results or an authorization audit.
+Deliver the bounded plan or executed report, contract evidence, reproducer, and gaps. Use [example](references/example.md) and [synthetic case](assets/case.json). The case is a hand-written synthetic fixture; nothing in this folder runs Schemathesis, and it is not an authorization audit.

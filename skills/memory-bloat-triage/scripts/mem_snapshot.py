@@ -27,7 +27,11 @@ process. Resident set size counts shared pages once per process, so group
 totals overstate; on macOS it leaves out compressed memory, so a process can
 weigh more than shown. Two snapshots show growth, not a leak; a leak needs
 three or more and a workload that should be steady. Command lines are data:
-values that look like credentials are masked and nothing in them is obeyed.
+values that look like credentials are masked (option values, passwords inside
+URLs, Authorization tokens) and nothing in them is obeyed; the masking is a
+pattern match and can miss a secret passed in an unusual form. A program
+under a folder whose name has a space is found by a rule of thumb. `notes`
+says when a --system file held nothing the script recognises.
 
 Exit codes: 0 nothing at or above --fail-on, 1 findings at or above it,
 2 unusable input.
@@ -42,14 +46,17 @@ SEVERITIES = ["info", "low", "medium", "high"]
 COMMAND_LIMIT = 160
 COLUMNS = {"PID": "pid", "PPID": "ppid", "RSS": "rss", "ELAPSED": "etime", "TTY": "tty", "TT": "tty",
            "COMMAND": "command", "COMM": "command", "ARGS": "command", "CMD": "command"}
-SECRET = re.compile(r"(?i)((?:token|secret|password|passwd|api[-_]?key|auth)[-_a-z]*[=: ]+)(\S+)")
+AUTHORIZATION = re.compile(r"(?i)authorization\s*[:=]\s*")
+SECRET = re.compile(r"(?i)((?:token|secret|password|passwd|api[-_]?key|auth)[-_a-z]*[=: ]+)(?!\*\*\*)(\S+)")
+URL_CREDENTIAL = re.compile(r"([a-z][a-z0-9+.-]*://[^\s/:@?#]*:)([^\s?#]+)", re.IGNORECASE)
+BIN_DIRS = ("/bin", "/sbin", "/MacOS", "/libexec")
 SYSTEM_PREFIXES = ("/System/", "/usr/libexec/", "/usr/sbin/", "/sbin/", "/Library/Apple/", "/lib/systemd/",
                    "/usr/lib/systemd/")
 SYSTEM_NAMES = {"launchd", "kernel_task", "WindowServer", "loginwindow", "systemd", "init", "kthreadd", "dbus-daemon",
                 "Finder", "Dock", "sshd", "gnome-shell", "Xorg"}
 DATA_STORES = re.compile(r"(?:^|/)(postgres|postmaster|mysqld|mariadbd|mongod|redis-server|clickhouse-server|"
                          r"elasticsearch|qemu-system-\S+|com\.docker\.\S+|dockerd|containerd|Docker)(?:\s|$)")
-DEV_RUNTIME = re.compile(r"(?:^|/)(node|bun|deno|python[0-9.]*|ruby|java|dotnet|php|cargo|go|uv|npm|npx|pnpm|yarn|"
+DEV_RUNTIME = re.compile(r"(?:^|/)(node|bun|deno|[Pp]ython[0-9.]*|ruby|java|dotnet|php|cargo|go|uv|npm|npx|pnpm|yarn|"
                          r"esbuild|vite|webpack|next|tsc|jupyter[-a-z]*|uvicorn|gunicorn|celery|rails|"
                          r"chrome-headless-shell|chromedriver|geckodriver)(?:\s|$)")
 PIPE_HELPER = re.compile(r"(?i)(--stdio\b|\bstdio\b|language[-_]?server|tsserver|typescript-language|pyright|"
@@ -64,8 +71,8 @@ class InputError(Exception):
 def read_text(path):
     try:
         if path == "-":
-            return sys.stdin.read()
-        with open(path, "r", encoding="utf-8", errors="replace") as handle:
+            return sys.stdin.read().lstrip("\ufeff")
+        with open(path, "r", encoding="utf-8-sig", errors="replace") as handle:
             return handle.read()
     except OSError as error:
         raise InputError(f"cannot read {path}: {error}")
@@ -109,8 +116,55 @@ def mb(kilobytes):
     return round(kilobytes / 1024, 1)
 
 
+def mask_url(match):
+    """`scheme://user:password@host`: the password runs to the last `@` of the authority,
+    or of the whole word when the password itself holds a `/`. A port and an image
+    digest (`name:tag@sha256:...`) are not passwords."""
+    head, rest = match.group(1), match.group(2)
+    authority = rest.split("/", 1)[0]
+    if "@" in authority:
+        cut = authority.rindex("@")
+    elif "@" in rest and not re.match(r"\d{1,5}(?:/|$)", rest):
+        cut = rest.rindex("@")
+    else:
+        return match.group(0)
+    if rest[cut + 1:].startswith("sha256:"):
+        return match.group(0)
+    return head + "***" + rest[cut:]
+
+
+def mask_authorization(command):
+    """Everything after `Authorization:` is the credential, whatever the scheme word. It ends
+    at the quote that opened it; without one, at the next option or URL."""
+    out, position = [], 0
+    for match in AUTHORIZATION.finditer(command):
+        if match.start() < position:
+            continue
+        end = match.end()
+        before = command[match.start() - 1:match.start()]
+        quote = command[end:end + 1] if command[end:end + 1] in "\"'" else (before if before and before in "\"'" else "")
+        start = end + 1 if quote and command[end:end + 1] == quote else end
+        if quote:
+            stop = command.find(quote, start)
+            stop = len(command) if stop < 0 else stop
+        else:
+            stop = len(command)
+            for word in re.finditer(r"\S+", command[start:]):
+                if word.start() and (word.group().startswith("-") or "://" in word.group()):
+                    stop = start + word.start()
+                    break
+            stop = start + len(command[start:stop].rstrip())
+        if stop <= start:
+            continue
+        out.append(command[position:start] + "***")
+        position = stop
+    return "".join(out) + command[position:]
+
+
 def shown(command):
-    masked = SECRET.sub(lambda m: m.group(1) + "***", command)
+    masked = URL_CREDENTIAL.sub(mask_url, command)
+    masked = mask_authorization(masked)
+    masked = SECRET.sub(lambda m: m.group(1) + "***", masked)
     return masked if len(masked) <= COMMAND_LIMIT else masked[:COMMAND_LIMIT - 1] + "…"
 
 
@@ -120,6 +174,20 @@ def executable(command):
         match = re.match(r"(/.*?\.app/Contents/MacOS/[^/]+?)(?=\s+-|\s+/|$)", command)
         if match:
             return match.group(1)
+        words = command.split(" ")
+        if not words[0].rsplit("/", 1)[0].endswith(BIN_DIRS):
+            # A folder name with a space, as in ".../Application Support/bin/node": extend the
+            # path word by word until it ends in a known runtime that sits in a bin folder.
+            # A word that starts an option or another path ends the search. Without the bin
+            # folder an argument such as `data/node` would be read as the program.
+            # Rule of thumb, not a parser.
+            for end in range(2, min(len(words), 6) + 1):
+                if not words[end - 1] or words[end - 1][0] in "-/":
+                    break
+                path = " ".join(words[:end])
+                folder, _, name = path.rpartition("/")
+                if "/" in words[end - 1] and folder.endswith(BIN_DIRS) and DEV_RUNTIME.search("/" + name + " "):
+                    return path
     return command.split(" ", 1)[0]
 
 
@@ -334,6 +402,8 @@ def main(argv=None):
         print(json.dumps({"tool": "mem_snapshot", "error": str(error)}, indent=2))
         return 2
     report = {"tool": "mem_snapshot", **analyze(snapshots, system_text, args)}
+    report["notes"] = [] if not args.system or report["system"] else [
+        "--system input held no vm_stat, vm.swapusage or /proc/meminfo figures; swap and available memory were not judged"]
     failed = args.fail_on != "none" and any(
         SEVERITIES.index(f["severity"]) >= SEVERITIES.index(args.fail_on) for f in report["findings"])
     print(json.dumps(report, indent=2, ensure_ascii=False))

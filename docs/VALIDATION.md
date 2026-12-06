@@ -6,11 +6,11 @@ Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Package contract | `python3 scripts/validate_package.py` | Passed: 26 skills in 6 packs. Frontmatter, word and character budgets, catalog membership, routing hints, links, source pins, the working-agreement copy, the plugin manifest, and an AST check that bundled scripts use only the standard library with no network, subprocess or write calls |
+| Package contract | `python3 scripts/validate_package.py` | Passed: 30 skills in 7 packs. Frontmatter, word and character budgets, catalog membership, routing hints, links, source pins, the working-agreement copy, the plugin manifest, and an AST check that bundled scripts use only the standard library with no network, subprocess or write calls |
 | Evidence-pack fixtures | `python3 scripts/check_fixture.py` | Passed: 7 synthetic teaching cases |
 | Context budget | `python3 scripts/context_budget.py --check` | README table matches the files. Token figures are characters divided by four |
 | Routing eval | `python3 scripts/eval_routing.py --check` | At or above every floor in `evals/routing/thresholds.json` |
-| Unit tests | `python3 -m unittest discover -s tests` | 313 passed: package 38, tooling 44, RAG scripts 78, ops scripts 71, memory script 22, studio script 31, behavior graders 29 |
+| Unit tests | `python3 -m unittest discover -s tests` | 613 passed: package 38, tooling 47, RAG scripts 93, ops scripts 95, memory script 33, studio script 41, behavior graders 29, migration script 41, accessibility script 58, flaky-test script 80, headers script 58 |
 | Workflow self-check | `workflow_lint.py .github/workflows/validate.yml` | 0 findings |
 | GitHub Actions | `.github/workflows/validate.yml` | Passes on Python 3.10 and 3.13 |
 
@@ -25,9 +25,9 @@ Checked 2026-12-05 on macOS with Python 3.11.5, Claude Code 2.1.331 and Codex 0.
 
 ## Routing
 
-203 queries over 25 routable skills: 175 written for this eval from one-line statements of each skill's purpose, without access to the skills, the hints or the router (four English and two Turkish per skill, plus 25 that no skill should answer), and 28 older prompts from the evidence pack. Queries are split in half by a hash of their id; weights and the confidence threshold were chosen on the dev half.
+231 queries over 29 routable skills: 203 written for this eval from one-line statements of each skill's purpose, without access to the skills, the hints or the router (four English and two Turkish per skill, plus 29 that no skill should answer), and 28 older prompts from the evidence pack. Queries are split in half by a hash of their id; weights and the confidence threshold were chosen on the dev half.
 
-Test half, 84 in-scope queries: right skill first 79%, in the top three 94%, MRR 0.86. English 75% and 98%, Turkish 84% and 87%. 56 of 84 marked confident; 14 of 15 out-of-scope queries flagged.
+Test half, 98 in-scope queries: right skill first 80%, in the top three 94%, MRR 0.86. English 79% and 98%, Turkish 81% and 86%. 64 of 98 marked confident; 14 of 17 out-of-scope queries flagged.
 
 Scope notes:
 
@@ -130,6 +130,19 @@ The per-task tables are in `evals/behavior/README.md`.
 
 - Motion gate and `animation.md`: used once, on the larger game above (a browser game with a Node server). Its cast got 36 listed animations from six new drawn frames and motion in code; the gate stayed open until each was final and its file existed. An independent playtester then reported which animations it could see at phone size; three were too weak and were enlarged. No fresh session has followed the animation text from a cold start.
 - Level checks and `level-design.md`: written while adding twelve levels to the same game, so the game shaped the text. The scripted-player proof caught one unfair level before any playtest (a rock placed where the fog-shortened light could not reach in time), and the playtester caught a first level that could be waited out, which the proof as first written allowed. The level checks are covered by 5 unit tests on edited samples. No other game has used them.
+
+## Added in 1.4.0
+
+All of this was run on 2026-12-06 by Claude subagents in one working session; no person other than the session's owner has used the new skills.
+
+- `sql-migration-review`: a separate agent followed the skill on 42 migration files from 9 public repositories and read 84 of the 198 medium and high findings by hand. Findings on plain and schema-qualified names were correct apart from 7 arguable `varchar(n)` widenings. Every false positive (16 of 64 index findings) and every miss came from one cause, a schema written as a psql variable or a template expression; that is fixed and the report's reproductions are tests. The fixed script was not run on the 42 files again.
+- `html-accessibility-audit`: 34 real pages, 91 of 347 medium and high findings read by hand. On the four W3C before-and-after demo pages it reported 190 findings before and 0 after, and its count of images without `alt` matched an independent count on all four. The one false-positive pattern (focusable content in closed modals) is now reported as low. The fixed script was run on the same 34 pages again without a crash. Checks 008, 009, 011 and 014 never fired on real pages, so they rest on unit tests only.
+- `flaky-test-triage`: reports from pytest 7.4 (8 runs) and `node --test` with a known cause built into every test. Every classification matched. The order-dependence hint was wrong on two and three runs and a broken run went unflagged; both are fixed and the fixed script was replayed on the same reports. It has not seen reports from a real project's CI.
+- `http-security-headers`: 23 captures from 22 public sites and APIs. 29 of 32 medium findings were correct, 2 arguable and 1 wrong (an analytics cookie taken for a session cookie, fixed). No captured cookie value, nonce or token appeared in any output.
+- Existing scripts: an agent reproduced 25 defects by running the scripts on adversarial input, and they were fixed test-first by three other agents. A fourth agent then reviewed those fixes by following `review-diff` and reported 13 problems. Confirmed fixed by a direct run afterwards: the secret-name heuristic, `env`/`sudo` options before a shell, long apt options, the empty `--catalog`, superscripts read as numbers, and very large integers in the studio gate. Not confirmed, because the agents doing them were cut off by a usage limit: masking of URL passwords that contain `/` or `@` and of non-Bearer `Authorization` values in `mem_snapshot.py`, its folder-with-a-space heuristic absorbing an argument, and a symlinked asset folder being refused by `studio_gate.py`. The unit tests pass either way; treat those four as open.
+- `review-diff` and `verify-done` were used on this release itself, `review-diff` by the reviewing agent, whose five notes on the skill's gaps were folded into it. The reworded essentials skills have not been through the behavior evaluation again; the figures in "Agent sessions" belong to the earlier wording.
+- Installers: `gh skill publish --dry-run` (GitHub CLI 2.105.0) accepted the repository with warnings only for the optional `license` field, and `npx skills add Egecan33/egecan-skills --list` listed the published catalog by pack. Neither was used to complete an install.
+- Routing: the 28 new queries were written by an agent that saw four one-line task descriptions and nothing else. Hints for the new skills were written without reading those queries and were not tuned afterwards.
 
 ## Reproduce
 

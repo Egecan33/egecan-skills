@@ -38,8 +38,11 @@ because those fields live in the object it patches.
 
 What it does not do: it sees only the files it is given, so anything set
 elsewhere is invisible (LimitRange defaults, admission policy, a
-PodDisruptionBudget in another file, an autoscaler that owns the replica
-count). It does not validate against the API schema, does not render Helm
+PodDisruptionBudget in another file, an autoscaler that is not in the
+input). A HorizontalPodAutoscaler in the input that targets a workload sets
+the replica count the checks use: its minReplicas, whatever spec.replicas
+says, and OPS-K8S-015 then names the autoscaler. Pod-level resources
+(spec.resources) count for containers that set none of their own. It does not validate against the API schema, does not render Helm
 or Kustomize, and does not check Windows pods differently. cpu limits are
 deliberately not flagged. OPS-K8S-019 only runs when the input contains at
 least one pod template, and it ignores selector keys that a controller sets
@@ -59,10 +62,15 @@ SEVERITIES = ["info", "low", "medium", "high"]
 TEMPLATE_KINDS = {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "Job", "CronJob", "Pod"}
 LONG_RUNNING = {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet"}
 REPLICATED = {"Deployment", "StatefulSet", "ReplicaSet"}
+# TOKENIZER and TOKENIZATION are not tokens; a glued suffix such as SECRETKEY still names a secret.
 SECRET_NAME = re.compile(
-    r"(PASSWORD|PASSWD|PASSPHRASE|SECRET|TOKEN|API_?KEY|PRIVATE_?KEY|ACCESS_?KEY|CREDENTIAL)", re.IGNORECASE)
+    r"PASSWORD|PASSWD|PASSPHRASE|CREDENTIAL|PRIVATE_?KEY|ACCESS_?KEY|SECRET|API_?KEY|TOKEN(?!IZ)", re.IGNORECASE)
+# A name that ends like a setting describes the secret (where it is, how long it lives); it does not hold it.
 NOT_A_SECRET = re.compile(
-    r"_(FILE|PATH|DIR|NAME|URL|URI|ENDPOINT|TTL|EXPIRY|EXPIRES|TIMEOUT|ENABLED|LENGTH|HEADER|ID)$", re.IGNORECASE)
+    r"_(FILE|PATH|DIR|NAME|URL|URI|ENDPOINT|TTL|EXPIRY|EXPIRES|EXPIRATION|LIFETIME|TIMEOUT|ENABLED|DISABLED|REQUIRED"
+    r"|LENGTH|HEADER|ID|PROVIDER|BACKEND|TYPE|MODE|ALGORITHM|ALGO|VERSION|PREFIX|SUFFIX|COUNT|SIZE|LIMIT|INTERVAL"
+    r"|SECONDS|MINUTES|HOURS|DAYS|ROTATION|POLICY|REGION|MOUNT|SOURCE|ISSUER|AUDIENCE|SCOPE|SCOPES)$", re.IGNORECASE)
+SWITCH_VALUES = {"true", "false", "yes", "no", "on", "off", "none", "null"}
 
 
 class InputError(Exception):
@@ -72,8 +80,8 @@ class InputError(Exception):
 def read_text(path):
     try:
         if path == "-":
-            return sys.stdin.read()
-        with open(path, "r", encoding="utf-8") as handle:
+            return sys.stdin.read().removeprefix("\ufeff")
+        with open(path, "r", encoding="utf-8-sig") as handle:  # a UTF-8 byte order mark is not content
             return handle.read()
     except (OSError, UnicodeDecodeError) as error:
         raise InputError(f"cannot read {path}: {error}")
@@ -92,6 +100,8 @@ def parse_documents(text, path):
             value, position = decoder.raw_decode(text, position)
         except json.JSONDecodeError as error:
             raise InputError(f"{path} is not valid JSON ({error}); convert YAML to JSON first")
+        except RecursionError:
+            raise InputError(f"{path} is nested too deeply to be a Kubernetes manifest")
         documents.append(value)
     if not documents:
         raise InputError(f"{path} is empty")
@@ -99,6 +109,8 @@ def parse_documents(text, path):
 
 
 def flatten(value, path):
+    if value is None:
+        return []  # an empty YAML document converts to null
     if isinstance(value, list):
         result = []
         for item in value:
@@ -183,6 +195,8 @@ def selector_matches(selector, labels):
     for expression in as_list(selector.get("matchExpressions")):
         expression = as_dict(expression)
         key, operator = expression.get("key"), expression.get("operator")
+        if not isinstance(key, str):
+            return False  # not a valid selector, so it selects nothing
         values = as_list(expression.get("values"))
         if operator == "In" and labels.get(key) not in values:
             return False
@@ -199,9 +213,25 @@ def finding(check, severity, where, message, fix):
     return {"id": check, "severity": severity, "where": where, "message": message, "fix": fix}
 
 
-def replicas_of(obj):
-    value = as_dict(obj.get("spec")).get("replicas", 1)
-    return value if isinstance(value, int) and not isinstance(value, bool) else 1
+def whole_number(value, default):
+    return value if isinstance(value, int) and not isinstance(value, bool) else default
+
+
+def autoscaler_floor(obj, objects=()):
+    """minReplicas of an autoscaler in the input that targets the workload, or None when there is none."""
+    name = as_dict(obj.get("metadata")).get("name")
+    for item in objects:
+        target = as_dict(as_dict(item.get("spec")).get("scaleTargetRef"))
+        if (item.get("kind") == "HorizontalPodAutoscaler" and same_namespace(item, obj) and name
+                and target.get("kind") == obj.get("kind") and target.get("name") == name):
+            return whole_number(as_dict(item.get("spec")).get("minReplicas"), 1)
+    return None
+
+
+def replicas_of(obj, objects=()):
+    """Replica count to judge: an autoscaler in the input that targets the workload sets the floor."""
+    floor = autoscaler_floor(obj, objects)
+    return whole_number(as_dict(obj.get("spec")).get("replicas"), 1) if floor is None else floor
 
 
 def max_unavailable(value, replicas):
@@ -222,8 +252,10 @@ def max_unavailable(value, replicas):
 
 def check_container(obj, where, container, pod_context, init, results):
     kind = obj.get("kind")
-    resources = as_dict(container.get("resources"))
-    requests, limits = as_dict(resources.get("requests")), as_dict(resources.get("limits"))
+    resources, shared = as_dict(container.get("resources")), as_dict(pod_context.get("resources"))
+    # Pod-level resources (spec.resources) cover every container that sets none of its own.
+    requests = {**as_dict(shared.get("requests")), **as_dict(resources.get("requests"))}
+    limits = {**as_dict(shared.get("limits")), **as_dict(resources.get("limits"))}
     if "memory" not in requests and "memory" not in limits:
         results.append(finding("OPS-K8S-001", "medium", where, "no memory request",
                                "Set resources.requests.memory from observed use so the scheduler can place the pod."))
@@ -280,7 +312,8 @@ def check_container(obj, where, container, pod_context, init, results):
         name, value = str(env.get("name") or ""), env.get("value")
         if not isinstance(value, str) or not value or "valueFrom" in env:
             continue
-        if SECRET_NAME.search(name) and not NOT_A_SECRET.search(name) and not re.fullmatch(r"\$\([A-Za-z0-9_]+\)", value):
+        if (SECRET_NAME.search(name) and not NOT_A_SECRET.search(name) and value.lower() not in SWITCH_VALUES
+                and not re.fullmatch(r"\$\([A-Za-z0-9_]+\)", value)):
             results.append(finding("OPS-K8S-014", "high", f"{where} env {name}",
                                    "literal value in an env var whose name looks like a secret (value not shown)",
                                    "Move the value to a Secret and reference it with valueFrom.secretKeyRef; rotate it if this file was shared."))
@@ -304,6 +337,7 @@ def check_workload(obj, objects, results):
     labels = as_dict(template_meta.get("labels"))
     pod_context = dict(as_dict(pod_spec.get("securityContext")))
     pod_context["restartPolicy"] = pod_spec.get("restartPolicy", "Always")
+    pod_context["resources"] = pod_spec.get("resources")
 
     partial = is_partial(obj)
     for group, init in (("initContainers", True), ("containers", False)):
@@ -329,10 +363,14 @@ def check_workload(obj, objects, results):
     if partial:
         return  # replicas, strategy and spread live in the object this one patches
     if kind in REPLICATED:
-        replicas = replicas_of(obj)
-        if replicas == 1:
+        replicas = replicas_of(obj, objects)
+        if replicas == 1 and autoscaler_floor(obj, objects) is None:
             results.append(finding("OPS-K8S-015", "low", ref, "single replica",
                                    "Run two or more replicas if the workload must survive a node drain or a crash."))
+        elif replicas == 1:
+            results.append(finding("OPS-K8S-015", "low", ref,
+                                   "single replica: the autoscaler's minReplicas is 1, so it may scale down to one pod",
+                                   "Set minReplicas to two or more if the workload must survive a node drain or a crash."))
         if replicas >= 2:
             budgets = [item for item in objects if item.get("kind") == "PodDisruptionBudget"
                        and same_namespace(item, obj)
@@ -352,7 +390,7 @@ def check_workload(obj, objects, results):
     if kind == "Deployment":
         strategy = as_dict(spec.get("strategy"))
         if strategy.get("type", "RollingUpdate") == "RollingUpdate":
-            replicas = replicas_of(obj)
+            replicas = replicas_of(obj, objects)
             raw = as_dict(strategy.get("rollingUpdate")).get("maxUnavailable", "25%")
             resolved = max_unavailable(raw, replicas)
             if replicas >= 1 and resolved is not None and resolved >= replicas:
@@ -423,8 +461,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         objects = load_objects(args.files)
-    except InputError as error:
-        print(json.dumps({"tool": "manifest_lint", "error": str(error)}, indent=2))
+    except RecursionError:
+        objects, error = None, "the input is nested too deeply to be a Kubernetes manifest"
+    except InputError as problem:
+        objects, error = None, str(problem)
+    if objects is None:
+        print(json.dumps({"tool": "manifest_lint", "error": error}, indent=2))
         return 2
     findings = lint(objects)
     kinds = {}

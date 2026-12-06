@@ -41,6 +41,8 @@ jobs:
 
 ## Run it
 
+Paths are relative to this skill's folder.
+
 ```sh
 python3 scripts/workflow_lint.py assets/workflow-bad.yml   # exit 1
 python3 scripts/workflow_lint.py assets/workflow-good.yml  # exit 0

@@ -21,12 +21,14 @@ The JSON shape and prompt wording are in [the answer contract](references/answer
 1. Put the contract in the generation prompt and ask for the structured shape. Free prose cannot be checked claim by claim.
 2. Give each chunk a stable id in the prompt, and keep that exact set. It is the checker's context file.
 3. Run the citation check on every answer in the evaluation set.
-4. Fix in this order: citations to unknown chunks (an invented source), quotes that are not in the chunk, claims with no citation, then unsupported numbers.
+4. Fix in this order: 001 citation to an unknown chunk (an invented source), 002 quote missing or not in the chunk, 003 claim with no citation, 007 abstained but has claims, then 004 unsupported numbers. 005 and 006 are hints.
 5. Run the entailment review as a separate step. A verbatim quote proves that the words exist in the chunk. It does not prove that they support the claim: an answer can quote an exclusions clause correctly and still claim the item is covered. For each claim a reviewer reads the claim and its quoted span and marks it supported, partly supported, unsupported or contradicted. Use a person on a sample, or a second model pass that sees only claim and cited chunk and is itself spot-checked by a person.
 6. Test abstention in both directions on labeled questions: unanswerable ones should abstain, answerable ones should not.
 7. Report the mechanical pass rate and the support rate as two numbers. A high pass rate with a low support rate means the model learned to quote, not to ground.
 
 ## Run it
+
+Paths are relative to this skill's folder.
 
 ```sh
 python3 scripts/citation_check.py --answer assets/answer.json --context assets/context.json

@@ -9,7 +9,8 @@ Egecan's Skills, kodlama ajanları (Claude Code, Codex ve `AGENTS.md` ya da Agen
 | Çalışma anlaşması | Projenizin `AGENTS.md` dosyasına eklenen sekiz kurallık kısa bir blok |
 | Essentials paketi | Günlük mühendislik işleri için 6 skill: değişikliği kapsamla, kod tabanını haritala, kök nedeni bul, regresyon testi yaz, diff incele, bitti demeden doğrula |
 | RAG paketi | 6 skill: mimari inceleme, chunk denetimi, hibrit arama, retrieval ölçümü, kaynağa dayalı cevap, hata triyajı |
-| Ops paketi | 5 skill: Kubernetes pod teşhisi, manifest incelemesi, Dockerfile incelemesi, GitHub Actions sıkılaştırma, bilgisayarda bellek şişmesi teşhisi |
+| Ops paketi | 7 skill: Kubernetes pod teşhisi, manifest incelemesi, Dockerfile incelemesi, GitHub Actions sıkılaştırma, PostgreSQL migration incelemesi, kararsız test teşhisi, bilgisayarda bellek şişmesi teşhisi |
+| Web paketi | 2 skill: HTML erişilebilirlik denetimi (WCAG 2.2) ve HTTP güvenlik başlıkları ile çerez incelemesi |
 | Evidence paketi | Sabitlenmiş açık kaynak araçlar üzerine 7 dar iş akışı |
 | Studio paketi | 1 skill: tek ajanın tasarımcı, art director ve geliştirici rolleriyle, bağımsız bir oyun testçisiyle küçük bir oyunu fikirden, kendi karakterleri, nihai görselleri, animasyonları ve seviyeleriyle bitmiş sürüme götürmesi |
 | Router | Kataloğu diskte arayıp göreve uyan tek skill'i yükleyen tek bir skill |

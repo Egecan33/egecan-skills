@@ -27,6 +27,8 @@ Pays off when retrieval misses facts that are in the corpus, or before a re-inde
 
 ## Run it
 
+Paths are relative to this skill's folder.
+
 ```sh
 python3 scripts/chunk_audit.py assets/chunks.jsonl --min-words 12 --max-words 60
 ```

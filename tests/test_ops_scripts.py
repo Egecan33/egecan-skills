@@ -941,6 +941,321 @@ class WorkflowLintTests(ControlsMixin, unittest.TestCase):
 
 # --------------------------------------------------------------------------- package-level contracts
 
+class AdversarialInputRegressionTests(unittest.TestCase):
+    """Defects found by running the four scripts on adversarial but realistic input."""
+
+    def lint_manifest(self, objects):
+        return manifest_lint.lint(objects)
+
+    def cli_with_bytes(self, name, data, *extra):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "input"
+            path.write_bytes(data)
+            return run_cli(name, *extra, str(path))
+
+    # ---- shared input handling
+
+    def test_utf8_bom_is_accepted_by_every_script(self):
+        bom = b"\xef\xbb\xbf"
+        good = self.cli_with_bytes("dockerfile_lint", bom + GOOD_DOCKERFILE.encode())
+        self.assertEqual(good.returncode, 0, good.stdout)
+        # The mark sits in front of the first key, so that key has to be the trigger.
+        target = workflow("- run: echo ok\n", on="on: pull_request_target\n").removeprefix("name: ci\n")
+        self.assertTrue(target.startswith("on:"))
+        plain = self.cli_with_bytes("workflow_lint", target.encode(), "--fail-on", "info")
+        marked = self.cli_with_bytes("workflow_lint", bom + target.encode(), "--fail-on", "info")
+        self.assertEqual(ids(json.loads(plain.stdout)["findings"]), ids(json.loads(marked.stdout)["findings"]))
+        self.assertIn("OPS-GHA-006", ids(json.loads(marked.stdout)["findings"]))
+        manifests = self.cli_with_bytes("manifest_lint", bom + json.dumps(GOOD_SET).encode())
+        self.assertEqual(manifests.returncode, 0, manifests.stdout)
+        with tempfile.TemporaryDirectory() as folder:
+            pods = Path(folder) / "pods.json"
+            pods.write_bytes(bom + json.dumps({"kind": "List", "items": [pod()]}).encode())
+            self.assertEqual(run_cli("pod_triage", "--pods", str(pods)).returncode, 0)
+        self.assertEqual(run_cli("dockerfile_lint", "-", stdin="﻿" + GOOD_DOCKERFILE).returncode, 0)
+
+    def test_deeply_nested_json_is_unusable_input_not_a_traceback(self):
+        deep = ("[" * 5000 + "]" * 5000).encode()
+        for name, extra in (("manifest_lint", ()), ("pod_triage", ("--pods",))):
+            result = self.cli_with_bytes(name, deep, *extra)
+            self.assertEqual(result.returncode, 2, name)
+            self.assertIn("error", json.loads(result.stdout))
+            self.assertNotIn("Traceback", result.stderr)
+        with tempfile.TemporaryDirectory() as folder:
+            pods, events = Path(folder) / "pods.json", Path(folder) / "events.json"
+            pods.write_text(json.dumps({"kind": "List", "items": [pod()]}))
+            events.write_bytes(deep)
+            result = run_cli("pod_triage", "--pods", str(pods), "--events", str(events))
+            self.assertEqual(result.returncode, 2)
+        nested_cmd = dockerfile("CMD " + "[" * 5000 + "]" * 5000 + "\n")
+        result = self.cli_with_bytes("dockerfile_lint", nested_cmd.encode())
+        self.assertIn(result.returncode, (0, 1))
+        self.assertNotIn("Traceback", result.stderr)
+
+    # ---- manifest_lint
+
+    def test_non_string_selector_key_does_not_crash(self):
+        for key in (["app"], {"app": "web"}, 7, None):
+            for operator in ("Exists", "In", "NotIn", "DoesNotExist"):
+                selector = {"matchExpressions": [{"key": key, "operator": operator, "values": ["web"]}]}
+                findings = self.lint_manifest([workload(), budget(selector), service()])
+                self.assertIn("OPS-K8S-016", ids(findings), (key, operator))
+
+    def test_empty_document_in_a_stream_is_skipped(self):
+        stream = "null\n" + "\n".join(json.dumps(item) for item in GOOD_SET)
+        result = self.cli_with_bytes("manifest_lint", stream.encode())
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(json.loads(result.stdout)["objects"]["Deployment"], 1)
+        only_null = self.cli_with_bytes("manifest_lint", b"null\n")
+        self.assertEqual(only_null.returncode, 2)
+
+    def autoscaler(self, minimum=3, name="web", kind="Deployment"):
+        return {"apiVersion": "autoscaling/v2", "kind": "HorizontalPodAutoscaler",
+                "metadata": {"name": "web", "namespace": "shop"},
+                "spec": {"scaleTargetRef": {"apiVersion": "apps/v1", "kind": kind, "name": name},
+                         "minReplicas": minimum, "maxReplicas": 9}}
+
+    def test_autoscaler_in_the_input_owns_the_replica_count(self):
+        scaled = workload(spec_change=lambda spec: (spec.pop("replicas"), spec.update(
+            strategy={"rollingUpdate": {"maxUnavailable": 1, "maxSurge": 1}})))
+        without = ids(self.lint_manifest([copy.deepcopy(scaled), budget(), service()]))
+        self.assertLessEqual({"OPS-K8S-015", "OPS-K8S-018"}, without)
+        found = ids(self.lint_manifest([copy.deepcopy(scaled), self.autoscaler(), budget(), service()]))
+        self.assertFalse({"OPS-K8S-015", "OPS-K8S-018"} & found, found)
+        # An autoscaler that may go down to one replica, or that targets something else, changes nothing.
+        low = ids(self.lint_manifest([copy.deepcopy(scaled), self.autoscaler(minimum=1), budget(), service()]))
+        self.assertIn("OPS-K8S-015", low)
+        other = ids(self.lint_manifest([copy.deepcopy(scaled), self.autoscaler(name="api"), budget(), service()]))
+        self.assertIn("OPS-K8S-015", other)
+        # With an autoscaler the floor is minReplicas, so the budget and spread checks apply to it.
+        no_budget = ids(self.lint_manifest([copy.deepcopy(scaled), self.autoscaler(), service()]))
+        self.assertIn("OPS-K8S-016", no_budget)
+
+    def test_pod_level_resources_cover_their_containers(self):
+        moved = workload(change=remover("resources"), pod_change=setter(
+            ["resources"], {"requests": {"cpu": "100m", "memory": "64Mi"}, "limits": {"memory": "128Mi"}}))
+        found = ids(self.lint_manifest([moved, budget(), service()]))
+        self.assertFalse({"OPS-K8S-001", "OPS-K8S-002", "OPS-K8S-003"} & found, found)
+        partly = workload(change=remover("resources"), pod_change=setter(["resources"], {"requests": {"cpu": "100m"}}))
+        found = ids(self.lint_manifest([partly, budget(), service()]))
+        self.assertLessEqual({"OPS-K8S-001", "OPS-K8S-003"}, found)
+        self.assertNotIn("OPS-K8S-002", found)
+
+    def secret_env(self, name, value):
+        return ids(self.lint_manifest([workload(change=setter(["env"], [{"name": name, "value": value}])), budget()]))
+
+    def test_setting_like_names_are_not_secrets_in_manifests(self):
+        for name, value in (("TOKENIZERS_PARALLELISM", "false"), ("ACCESS_TOKEN_LIFETIME", "3600"),
+                            ("SECRET_PROVIDER", "vault"), ("PASSWORD_MIN_LENGTH", "12"), ("TOKEN_EXPIRATION", "15m"),
+                            ("REQUIRE_API_KEY", "true"), ("SECRETS_BACKEND", "aws"), ("JWT_SECRET_ALGORITHM", "HS256")):
+            self.assertNotIn("OPS-K8S-014", self.secret_env(name, value), name)
+        for name in ("API_TOKEN", "DB_PASSWORD", "SECRET_KEY", "GITHUB_TOKEN", "AWS_SECRET_ACCESS_KEY", "authToken",
+                     "DBPASSWORD", "CLIENT_SECRET", "API_KEY", "TOKENS"):
+            self.assertIn("OPS-K8S-014", self.secret_env(name, "changeme-zz91"), name)
+
+    # ---- dockerfile_lint
+
+    def docker_ids(self, body, **options):
+        return ids(dockerfile_lint.lint(dockerfile(body, **options)))
+
+    def test_setting_like_names_are_not_secrets_in_dockerfiles(self):
+        for line in ("ENV TOKENIZERS_PARALLELISM=false", "ENV ACCESS_TOKEN_LIFETIME=3600", "ENV SECRET_PROVIDER=vault",
+                     "ARG PASSWORD_MIN_LENGTH=12", "ENV REQUIRE_API_KEY=true"):
+            self.assertNotIn("OPS-DKR-011", self.docker_ids(line + "\n"), line)
+        for line in ("ENV API_TOKEN=changeme", "ARG DB_PASSWORD=changeme", "ENV SECRET_KEY changeme",
+                     "ENV GITHUB_TOKEN=changeme", "ENV DBPASSWORD=changeme"):
+            self.assertIn("OPS-DKR-011", self.docker_ids(line + "\n"), line)
+
+    def test_literal_default_of_a_secret_variable_is_reported(self):
+        self.assertIn("OPS-DKR-011", self.docker_ids("ENV PASSWORD=${PW:-changeme}\n"))
+        self.assertIn("OPS-DKR-011", self.docker_ids("ENV API_TOKEN=${TOKEN_ARG-changeme}\n"))
+        for line in ("ENV PASSWORD=${PW}", "ENV PASSWORD=$PW", "ENV PASSWORD=${PW:-}", "ENV PASSWORD=${PW:-$OTHER}",
+                     "ENV PASSWORD=${PW:?must be set}", "ENV PASSWORD=${PW:+set}"):
+            self.assertNotIn("OPS-DKR-011", self.docker_ids(line + "\n"), line)
+        report = json.dumps(dockerfile_lint.lint(dockerfile("ENV PASSWORD=${PW:-changeme-zz91}\n")))
+        self.assertNotIn("changeme-zz91", report)
+
+    def test_secret_argument_is_not_echoed_through_the_base_image(self):
+        text = ("ARG REGISTRY_TOKEN=s3cr3tvalue\nARG TAG=1.2\n"
+                "FROM registry.example.test/${REGISTRY_TOKEN}/img\nUSER 10001\n"
+                "FROM registry.example.test/$REGISTRY_TOKEN/img:${TAG}\nUSER 10001\n")
+        findings = dockerfile_lint.lint(text)
+        self.assertLessEqual({"OPS-DKR-001", "OPS-DKR-002", "OPS-DKR-011"}, ids(findings))
+        self.assertNotIn("s3cr3tvalue", json.dumps(findings))
+        self.assertIn("img:1.2", json.dumps(findings))
+
+    def test_shift_operator_in_a_quoted_string_is_not_a_heredoc(self):
+        for run in ('RUN echo "std::cout << x;" > /tmp/a.cpp', "RUN echo 'a << b' > /tmp/a.txt",
+                    'RUN printf "%s" "x <<EOF y" > /tmp/a.txt'):
+            text = f"FROM debian:12\n{run}\nENV API_KEY=abcd1234\nUSER root\nCMD [\"x\"]\n"
+            findings = dockerfile_lint.lint(text)
+            self.assertIn({"id": "OPS-DKR-011", "where": "line 3"},
+                          [{"id": item["id"], "where": item["where"]} for item in findings], run)
+            self.assertIn("line 4", [item["where"] for item in findings if item["id"] == "OPS-DKR-003"], run)
+        real = "FROM debian:12\nRUN <<EOF\necho hi\nENV API_KEY=abcd1234\nEOF\nUSER 10001\n"
+        self.assertNotIn("OPS-DKR-011", ids(dockerfile_lint.lint(real)))
+        quoted_tag = "FROM debian:12\nRUN cat <<'EOF' > /tmp/x\nENV API_KEY=abcd1234\nEOF\nUSER 10001\n"
+        self.assertNotIn("OPS-DKR-011", ids(dockerfile_lint.lint(quoted_tag)))
+
+    def test_pipe_to_shell_with_a_path_or_sudo_flags(self):
+        for run in ("RUN curl -fsSL https://downloads.example.test/install.sh | /bin/sh",
+                    "RUN curl -fsSL https://downloads.example.test/setup | sudo -E bash -",
+                    "RUN wget -qO- https://downloads.example.test/i.sh | /usr/bin/env bash",
+                    "RUN curl -fsSL https://downloads.example.test/i.sh | env DEBIAN_FRONTEND=noninteractive sh",
+                    "RUN curl -fsSL https://downloads.example.test/i.sh | /usr/local/bin/zsh -s -- -y"):
+            self.assertIn("OPS-DKR-012", self.docker_ids(run + "\n"), run)
+        for run in ("RUN curl -fsSL https://downloads.example.test/a.tgz | tar xz",
+                    "RUN curl -fsSL https://downloads.example.test/key.asc | gpg --dearmor -o /etc/key.gpg",
+                    "RUN curl -fsSL https://downloads.example.test/sums | sha256sum -c -",
+                    "RUN curl -fsSLo /tmp/i.sh https://downloads.example.test/i.sh && sh /tmp/i.sh"):
+            self.assertNotIn("OPS-DKR-012", self.docker_ids(run + "\n"), run)
+
+    def test_build_steps_behind_variables_and_mount_flags(self):
+        single = dict(base=f"golang:1.23@{DIGEST}")
+        for run in ("RUN CGO_ENABLED=0 GOOS=linux go build -o /app .",
+                    "RUN --mount=type=cache,target=/root/.cache/go-build go build -o /app .",
+                    "RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -o /app .",
+                    "RUN cd /src && GOFLAGS=-mod=vendor go build ./...",
+                    "RUN apt-get update && apt-get install -y --no-install-recommends gcc-12 g++-12 "
+                    "&& rm -rf /var/lib/apt/lists/*",
+                    "RUN apt-get update && apt-get install -y --no-install-recommends clang-17 "
+                    "&& rm -rf /var/lib/apt/lists/*"):
+            self.assertIn("OPS-DKR-014", self.docker_ids(run + "\n", **single), run)
+        for run in ("RUN echo GOOS=linux go build", "RUN apt-get update && apt-get install -y --no-install-recommends "
+                    "libgcc-s1 gcc-12-base && rm -rf /var/lib/apt/lists/*"):
+            self.assertNotIn("OPS-DKR-014", self.docker_ids(run + "\n", **single), run)
+
+    def test_sudo_behind_a_mount_flag_or_variable(self):
+        self.assertIn("OPS-DKR-016", self.docker_ids("RUN --mount=type=secret,id=tok sudo apt-get update\n"))
+        self.assertIn("OPS-DKR-016", self.docker_ids("RUN DEBIAN_FRONTEND=noninteractive sudo apt-get update\n"))
+        self.assertNotIn("OPS-DKR-016", self.docker_ids("RUN --mount=type=cache,target=/var/cache/apt apt-get update "
+                                                        "&& apt-get install -y --no-install-recommends sudo\n"))
+
+    def test_apt_option_with_an_argument_does_not_hide_the_install(self):
+        for run in ('RUN apt-get update && apt-get -o Dpkg::Options::="--force-confold" install -y '
+                    "--no-install-recommends curl && rm -rf /var/lib/apt/lists/*",
+                    "RUN apt-get update && apt-get -t bookworm-backports install -y --no-install-recommends curl "
+                    "&& rm -rf /var/lib/apt/lists/*",
+                    "RUN apt-get -o Acquire::Retries=3 update && apt-get -y -o Dpkg::Use-Pty=0 install "
+                    "--no-install-recommends curl && rm -rf /var/lib/apt/lists/*"):
+            self.assertEqual(self.docker_ids(run + "\n"), set(), run)
+        self.assertIn("OPS-DKR-006", self.docker_ids("RUN apt-get -o Acquire::Retries=3 update\n"))
+        self.assertIn("OPS-DKR-007", self.docker_ids(
+            "RUN apt-get update && apt-get -o Dpkg::Use-Pty=0 install -y curl && rm -rf /var/lib/apt/lists/*\n"))
+
+    def test_pip_cache_switch_is_inherited_from_the_parent_stage(self):
+        text = (f"FROM python:3.12-slim@{DIGEST} AS base\nENV PIP_NO_CACHE_DIR=1\n\nFROM base\n"
+                "COPY requirements.txt .\nRUN pip install -r requirements.txt\nUSER 10001\nHEALTHCHECK CMD [\"true\"]\n")
+        self.assertNotIn("OPS-DKR-009", ids(dockerfile_lint.lint(text)))
+        unrelated = (f"FROM python:3.12-slim@{DIGEST} AS tools\nENV PIP_NO_CACHE_DIR=1\n\nFROM python:3.12-slim@{DIGEST}\n"
+                     "COPY requirements.txt .\nRUN pip install -r requirements.txt\nUSER 10001\nHEALTHCHECK CMD [\"true\"]\n")
+        self.assertIn("OPS-DKR-009", ids(dockerfile_lint.lint(unrelated)))
+
+    # ---- pod_triage
+
+    def test_credentials_in_a_url_are_masked_in_copied_messages(self):
+        secret = "Sup3rS3cretPw"
+        url = f"postgres://app:{secret}@db.shop.svc:5432/shop"
+        crash = pod(ready=False, statuses=[status(
+            state=waiting("CrashLoopBackOff"), restarts=6, ready=False,
+            last={"terminated": {"exitCode": 1, "reason": "Error", "message": f"FATAL: could not connect to {url}"}})])
+        config = pod(phase="Pending", ready=False, statuses=[status(
+            state=waiting("CreateContainerConfigError", f"bad value {url}"), ready=False)])
+        pull = pod(phase="Pending", ready=False, statuses=[status(
+            state=waiting("ErrImagePull", f"failed to pull https://robot:{secret}@registry.example.test/v2/"), ready=False)])
+        evicted = pod(phase="Failed", ready=False, statuses=[], reason="Evicted", message=f"while writing to {url}")
+        unknown = pod(phase="Unknown", ready=False, statuses=[])
+        warning = dict(event("app-1", "FailedMount", f"mount failed for {url}"), type="Warning")
+        for target, events in ((crash, []), (config, []), (pull, []), (evicted, []), (unknown, [warning])):
+            report = json.dumps(pod_triage.triage([target], events))
+            self.assertNotIn(secret, report)
+            self.assertIn("***@", report)
+        # A URL without credentials and an e-mail-like token are left alone.
+        plain = pod(phase="Pending", ready=False, statuses=[status(
+            state=waiting("ErrImagePull", "failed to pull https://registry.example.test:5000/v2/app at 10:15"), ready=False)])
+        self.assertIn("https://registry.example.test:5000/v2/app at 10:15", json.dumps(pod_triage.triage([plain], [])))
+
+    def test_url_passwords_with_slashes_and_at_signs_and_long_messages(self):
+        def report(message):
+            target = pod(phase="Pending", ready=False, statuses=[status(
+                state=waiting("CreateContainerConfigError", message), ready=False)])
+            return json.dumps(pod_triage.triage([target], []))
+
+        for url, secret in (("amqp://app:Zk9/aB+cd3==@rabbit:5672/", "Zk9/aB+cd3=="),
+                            ("postgres://app:p@ssw0rd" + "@" + "db.shop.svc/shop", "ssw0rd"),
+                            ("https://robot:hunter2pw" + "@" + "registry.example.test/img@sha256:abcd", "hunter2pw")):
+            text = report(f"cannot reach {url} now")
+            self.assertNotIn(secret, text, url)
+            self.assertIn("***@", text, url)
+        # The cut must not fall inside a URL whose `@` would then be lost.
+        long = report("x" * 270 + " postgres://app:" + "Sup3rS3cretPassw0rdThatIsLong" * 2 + "@db.shop.svc/shop")
+        self.assertNotIn("Sup3rS3cret", long)
+        # Text that only looks like credentials keeps its tag, port and address.
+        for plain in ("docker://nginx:1.25@sha256:abcd", "https://api.example.test:443?email=bob" + "@" + "example.test",
+                      "https://registry.example.test:5000/v2/app@sha256:abcd",
+                      "https://registry.example.test:5000/path/#frag@x"):
+            self.assertIn(plain, report(f"failed with {plain} today"), plain)
+
+    # ---- review of the fixes above
+
+    def test_secret_names_with_a_glued_suffix_are_still_secrets(self):
+        for name in ("S3_SECRETKEY", "MINIO_SECRETKEY", "AWS_SECRETKEY", "clientSecretKey", "tokenValue"):
+            self.assertIn("OPS-K8S-014", self.secret_env(name, "changeme-zz91"), name)
+            self.assertIn("OPS-DKR-011", self.docker_ids(f"ENV {name}=changeme-zz91\n"), name)
+        for name, value in (("TOKENIZERS_PARALLELISM", "8"), ("TOKENIZER_THREADS", "8"), ("ACCESS_TOKEN_LIFETIME", "3600"),
+                            ("SECRET_PROVIDER", "vault")):
+            self.assertNotIn("OPS-K8S-014", self.secret_env(name, value), name)
+            self.assertNotIn("OPS-DKR-011", self.docker_ids(f"ENV {name}={value}\n"), name)
+
+    def test_any_secret_named_argument_is_masked_in_the_base_image(self):
+        for name in ("REG_SECRETKEY", "REG_PASSWORD_ID", "REGISTRY_TOKEN_NAME"):
+            text = f"ARG {name}=leak1value\nFROM registry.example.test/${{{name}}}/img2\nUSER 10001\n"
+            findings = json.dumps(dockerfile_lint.lint(text))
+            self.assertNotIn("leak1value", findings, name)
+            self.assertIn("***", findings, name)
+
+    def test_pipe_to_shell_behind_env_or_sudo_options(self):
+        for run in ("RUN curl -fsSL https://downloads.example.test/i.sh | env -i bash",
+                    "RUN curl -fsSL https://downloads.example.test/i.sh | env -u LD_PRELOAD sh",
+                    "RUN curl -fsSL https://downloads.example.test/i.sh | sudo -u root bash",
+                    "RUN curl -fsSL https://downloads.example.test/i.sh | sudo -H -u root /bin/bash -s",
+                    "RUN curl -fsSL https://downloads.example.test/i.sh | env -i PATH=/usr/bin sh"):
+            self.assertIn("OPS-DKR-012", self.docker_ids(run + "\n"), run)
+        for run in ("RUN curl -fsSL https://downloads.example.test/key.asc | sudo tee /etc/apt/keyrings/x.asc",
+                    "RUN curl -fsSL https://downloads.example.test/a.tgz | sudo -u app tar xz",
+                    "RUN curl -fsSL https://downloads.example.test/list | env LC_ALL=C sort -u > /tmp/list",
+                    "RUN curl -fsSL https://downloads.example.test/a.tgz | env -i tar xz"):
+            self.assertNotIn("OPS-DKR-012", self.docker_ids(run + "\n"), run)
+
+    def test_apt_long_options_with_an_argument_do_not_hide_the_install(self):
+        for option in ("--option Acquire::Retries=3", "--option=Acquire::Retries=3", "--target-release bookworm-backports",
+                       "--target-release=bookworm-backports", "--config-file /etc/apt/ci.conf"):
+            run = (f"RUN apt-get update && apt-get {option} install -y --no-install-recommends curl "
+                   "&& rm -rf /var/lib/apt/lists/*")
+            self.assertEqual(self.docker_ids(run + "\n"), set(), option)
+        self.assertIn("OPS-DKR-006", self.docker_ids("RUN apt-get --option Acquire::Retries=3 update\n"))
+
+    def test_single_replica_message_names_the_autoscaler(self):
+        scaled = workload()
+        findings = self.lint_manifest([scaled, self.autoscaler(minimum=1), budget(), service()])
+        message = [item for item in findings if item["id"] == "OPS-K8S-015"][0]
+        self.assertIn("minReplicas", message["message"])
+        self.assertIn("minReplicas", message["fix"])
+        alone = [item for item in self.lint_manifest([workload(spec_change=setter(["replicas"], 1)), service()])
+                 if item["id"] == "OPS-K8S-015"][0]
+        self.assertNotIn("minReplicas", alone["message"])
+
+    # ---- workflow_lint
+
+    def test_apostrophe_inside_a_word_does_not_hide_a_comment(self):
+        text = workflow("- run: echo it's fine # ${{ github.event.issue.title }}\n", on="on:\n  issues:\n")
+        self.assertNotIn("OPS-GHA-007", ids(workflow_lint.lint_text(text, "test")))
+        quoted = workflow("- run: echo 'it is # not a comment ${{ github.event.issue.title }}'\n", on="on:\n  issues:\n")
+        self.assertIn("OPS-GHA-007", ids(workflow_lint.lint_text(quoted, "test")))
+        real = workflow("- run: echo it's ${{ github.event.issue.title }}\n", on="on:\n  issues:\n")
+        self.assertIn("OPS-GHA-007", ids(workflow_lint.lint_text(real, "test")))
+
+
 class ScriptContractTests(unittest.TestCase):
     def test_help_works(self):
         for name in SCRIPTS:

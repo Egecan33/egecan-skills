@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic sample, run 2 of 3 of the same commit. Not from a real project. -->
+<testsuites>
+  <testsuite name="shop" tests="13" failures="4" errors="0" skipped="1" time="31.263" timestamp="2026-11-30T09:31:47">
+    <testcase classname="shop.tests.test_cart.TestCart" name="test_add_item" time="0.011" />
+    <testcase classname="shop.tests.test_cart.TestCart" name="test_total_rounding[EUR]" time="0.014" />
+    <testcase classname="shop.tests.test_cart.TestCart" name="test_total_rounding[JPY]" time="0.017">
+      <failure message="AssertionError: assert 1234 == 1235">cart.py:88: rounding of a zero-decimal currency</failure>
+    </testcase>
+    <testcase classname="shop.tests.test_cart.TestCart" name="test_legacy_export" time="0.000">
+      <skipped message="export v1 is retired" />
+    </testcase>
+    <testcase classname="shop.tests.test_search.TestSearch" name="test_reindex_waits_for_worker" time="30.021">
+      <failure message="Failed: Timeout &gt;30.0s">search.py:41: wait_until(index.ready) did not return</failure>
+    </testcase>
+    <testcase classname="shop.tests.test_inventory.TestInventory" name="test_concurrent_reserve" time="0.287">
+      <failure message="AssertionError: reservation 2 of 2 was lost">inventory.py:80: reservation count</failure>
+    </testcase>
+    <testcase classname="shop.tests.test_orders.TestOrderHistory" name="test_lists_orders" time="0.120" />
+    <testcase classname="shop.tests.test_orders.TestOrderHistory" name="test_filters_by_status" time="0.091" />
+    <testcase classname="shop.tests.test_orders.TestOrderHistory" name="test_exports_csv" time="0.141" />
+    <testcase classname="shop.tests.test_payments.TestPayments" name="test_webhook_signature" time="0.412">
+      <failure message="AssertionError: signature header missing">payments.py:57: first attempt, rerun by the runner</failure>
+    </testcase>
+    <testcase classname="shop.tests.test_payments.TestPayments" name="test_webhook_signature" time="0.049" />
+    <testcase classname="shop.tests.test_profile.TestProfile" name="test_default_locale" time="0.019" />
+    <testcase classname="shop.tests.test_admin.TestAdmin" name="test_switch_locale" time="0.081" />
+  </testsuite>
+</testsuites>

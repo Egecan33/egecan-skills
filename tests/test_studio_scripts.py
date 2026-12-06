@@ -299,7 +299,7 @@ class ContrastTests(unittest.TestCase):
         self.assertEqual(gate.contrast("#123456", "#123456"), 1.0)
 
     def test_bad_colours(self):
-        for value in ("#FFF", "red", None, 12, "#GGGGGG"):
+        for value in ("#FFFF", "#FFFFF", "red", None, 12, "#GGGGGG"):
             self.assertIsNone(gate.contrast(value, "#000000"))
 
 
@@ -344,6 +344,86 @@ class CliTests(unittest.TestCase):
         nested = changed(lambda d: d["art"].update(palette=["x", 1, None], pairs=[1, "y"], assets="z"))
         self.assertEqual(cli("-", stdin=json.dumps(nested)).returncode, 1)
 
+    def test_bom_is_accepted(self):
+        sample = (SKILL / "assets" / "studio-shipped.json").read_bytes()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "studio.json"
+            path.write_bytes(b"\xef\xbb\xbf" + sample)
+            result = cli(str(path), "--no-files")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(cli("-", "--no-files", stdin="﻿" + sample.decode("utf-8")).returncode, 0)
+
+    def test_deeply_nested_json_is_unusable_input(self):
+        result = cli("-", stdin="[" * 100000 + "]" * 100000)
+        self.assertEqual(result.returncode, 2, result.stderr[-300:])
+        self.assertIn("error", json.loads(result.stdout))
+
+    def run_beside_art(self, edit, *args):
+        data = changed(edit)
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "art").mkdir()
+            for source in (SKILL / "assets" / "art").iterdir():
+                (Path(folder) / "art" / source.name).write_bytes(source.read_bytes())
+            path = Path(folder) / "studio.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            result = cli(str(path), *args)
+        return result, json.loads(result.stdout)
+
+    def test_unedited_copy_beside_its_art_passes(self):
+        result, report = self.run_beside_art(lambda d: None)
+        self.assertEqual((result.returncode, report["ready_to_ship"]), (0, True))
+
+    def test_file_names_that_cannot_be_in_the_project(self):
+        for name in ("a" * 5000, "/etc/hosts", "../" * 12 + "etc/hosts", "art/../../outside.svg", "bad\x00name"):
+            for part in ("assets", "animations"):
+                with self.subTest(name=name[:20], part=part):
+                    result, report = self.run_beside_art(lambda d: d["art"][part][0].update(file=name))
+                    self.assertEqual(result.returncode, 1, result.stderr[-300:])
+                    self.assertFalse(report["ready_to_ship"])
+                    self.assertTrue(any("not in the project" in f["message"] for f in report["findings"]))
+
+    def test_playtest_needs_a_recorded_build_revision(self):
+        def drop(data):
+            data["build"].pop("rev", None)
+            data["playtest"].pop("build_rev", None)
+        ids, open_gate, _, findings = review(changed(drop))
+        self.assertEqual((ids, open_gate), ({"GAME-GATE-004"}, "playtest"))
+        self.assertTrue(any("revision" in f["message"] for f in findings))
+
+    def test_numbers_must_be_real_numbers(self):
+        nan = float("nan")
+        for edit, name in [
+            (lambda d: d["build"].update(frame_ms_p95=nan), "ship"),
+            (lambda d: d["build"].update(frame_budget_ms=float("inf")), "ship"),
+            (lambda d: d["build"].update(frame_ms_p95=True), "ship"),
+            (lambda d: d["build"].update(fixed_step_ms=True), "slice"),
+            (lambda d: d["build"].update(fixed_step_ms=nan), "slice"),
+            (lambda d: d["build"]["checks"].update(console_errors=False), "slice"),
+        ]:
+            with self.subTest(gate=name):
+                self.assertEqual(review(changed(edit))[1], name)
+
+    def test_text_kind_is_not_case_sensitive(self):
+        def weak_text(data):
+            data["art"]["palette"] += [{"name": "weak", "hex": "#6A7A8A"}, {"name": "deep", "hex": "#0B1D2E"}]
+            data["art"]["pairs"].append({"fg": "weak", "bg": "deep", "kind": "Text"})
+        ratio = gate.contrast("#6A7A8A", "#0B1D2E")
+        self.assertTrue(3.0 <= ratio < 4.5, ratio)
+        self.assertEqual(review(changed(weak_text))[1], "art")
+
+    def test_three_digit_hex_colours(self):
+        self.assertEqual(gate.contrast("#FFF", "#000"), 21.0)
+        self.assertEqual(gate.contrast("fff", "#000000"), 21.0)
+        self.assertIsNone(gate.contrast("#FFFF", "#000"))
+
+    def test_ready_to_ship_is_never_true_with_a_high_finding(self):
+        data = changed(lambda d: d.update(changes=[{"what": "design.pillars", "by": "developer"}]))
+        result = cli("-", "--fail-on", "none", stdin=json.dumps(data))
+        report = json.loads(result.stdout)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(report["open_gate"], None)
+        self.assertFalse(report["ready_to_ship"])
+
     def test_skill_md_sample_commands_and_exit_codes(self):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         commands = re.findall(r"^(python3 scripts/\S+\.py[^#\n]*?)\s+# exit (\d)\s*$", text, re.MULTILINE)
@@ -364,3 +444,10 @@ class CliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HugeNumberTests(unittest.TestCase):
+    def test_an_integer_too_large_for_a_float_is_not_a_measurement(self):
+        self.assertFalse(gate.number(10 ** 400))
+        self.assertTrue(gate.number(16.7))
+

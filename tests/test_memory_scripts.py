@@ -180,8 +180,122 @@ class TierTests(unittest.TestCase):
         self.assertNotIn("EXAMPLEVALUE", text)
         self.assertIn("--api-key=***", text)
 
+    def test_url_passwords_and_authorization_tokens_are_masked(self):
+        at = "@"
+        command = ("/opt/tools/node/bin/node /srv/api/server.js --password PWONE --db postgres://app:PWTWO" + at
+                   + "db.internal/x -H \"Authorization: Bearer TOK.THREE.X\" --token=PWFOUR"
+                   + " --header 'authorization: Basic PWFIVE' --proxy http://user:PWSIX" + at + "proxy.internal:8080")
+        rows = ps(SHELL, *[(4000 + n, 1, 5000, "2-00:00:00", "??", command) for n in range(3)])
+        text = json.dumps(report(rows), ensure_ascii=False)
+        for secret in ("PWONE", "PWTWO", "TOK.THREE.X", "PWFOUR", "PWFIVE", "PWSIX"):
+            self.assertNotIn(secret, text)
+        self.assertIn("postgres://app:***" + at + "db.internal/x", text)
+        self.assertIn("Authorization: ***", text)
+        self.assertIn("MEM-PROC-004", text)
+
+    def test_urls_without_a_password_are_left_alone(self):
+        command = "/opt/node/bin/node /srv/api.js --origin https://app.internal:8443/path --time 10:30"
+        shown = mem.shown(command)
+        self.assertEqual(shown, command)
+
+    def test_framework_python_is_a_developer_runtime(self):
+        command = ("/opt/homebrew/Cellar/python@3.12/3.12.4/Frameworks/Python.framework/Versions/3.12/Resources/"
+                   "Python.app/Contents/MacOS/Python /srv/jobs/worker.py")
+        result = report(ps(SHELL, *[(4000 + n, 1, 300, "2-00:00:00", "??", command) for n in range(3)]))
+        self.assertLessEqual({"MEM-PROC-003", "MEM-PROC-004"}, ids(result))
+        self.assertEqual(tier(result, 4000), "ask")
+
+    def test_runtime_under_a_folder_with_a_space(self):
+        command = "/opt/tools/app/Application Support/bin/node /srv/x.js"
+        self.assertEqual(mem.executable(command), "/opt/tools/app/Application Support/bin/node")
+        result = report(ps(SHELL, (6000, 1, 100, "2-00:00:00", "??", command)))
+        self.assertIn("MEM-PROC-003", ids(result))
+        self.assertIn("node", [g["group"] for g in result["top_groups"]])
+
+    def test_a_space_does_not_turn_an_argument_into_the_program(self):
+        for command, expected in [("/usr/bin/vim notes/go", "/usr/bin/vim"), ("/bin/sh /srv/tools/node", "/bin/sh"),
+                                  ("/usr/bin/env node /srv/x.js", "/usr/bin/env"), ("/usr/bin/ruby -e node", "/usr/bin/ruby"),
+                                  ("/opt/a b/c d/bin/python3.12 run.py", "/opt/a b/c d/bin/python3.12")]:
+            with self.subTest(command=command):
+                self.assertEqual(mem.executable(command), expected)
+
+    def test_an_argument_that_ends_in_a_runtime_name_is_not_the_program(self):
+        # These start outside a bin folder, so they reach the folder-with-a-space rule.
+        for command, expected in [("/opt/backup/sync.sh data/node", "/opt/backup/sync.sh"),
+                                  ("/srv/ci/run-tests.sh tests/python", "/srv/ci/run-tests.sh"),
+                                  ("/srv/proj/gradlew test src/main/java", "/srv/proj/gradlew"),
+                                  ("/opt/x/runner notes/go", "/opt/x/runner")]:
+            with self.subTest(command=command):
+                self.assertEqual(mem.executable(command), expected)
+        rows = ps(SHELL, (6100, 1, 100, "2-00:00:00", "??", "/opt/backup/sync.sh data/node"))
+        result = report(rows)
+        self.assertNotIn("MEM-PROC-003", ids(result))
+        self.assertNotIn("node", [g["group"] for g in result["top_groups"]])
+
+    def test_authorization_is_masked_whatever_the_scheme(self):
+        cases = [
+            ('/usr/bin/curl -H "Authorization: ApiKey KEYONE" https://api.internal/x', "KEYONE"),
+            ("/usr/bin/curl -H 'Authorization: SSWS KEYTWO' https://api.internal/x", "KEYTWO"),
+            ("/usr/bin/curl -H Authorization: AWS4-HMAC-SHA256 Credential=KEYTHREE/x, Signature=KEYFOUR "
+             "https://api.internal/x", "KEYTHREE"),
+            ("/usr/bin/curl -H Authorization: Custom KEYFIVE -o out.json", "KEYFIVE"),
+            ("/opt/node/bin/node srv.js --authorization=Scheme KEYSIX", "KEYSIX"),
+        ]
+        for command, secret in cases:
+            with self.subTest(command=command):
+                shown = mem.shown(command)
+                self.assertNotIn(secret, shown)
+                self.assertIn("***", shown)
+        self.assertNotIn("KEYFOUR", mem.shown(cases[2][0]))
+        self.assertIn("https://api.internal/x", mem.shown(cases[0][0]))
+        self.assertIn("https://api.internal/x", mem.shown(cases[2][0]))
+        self.assertIn("-o out.json", mem.shown(cases[3][0]))
+
+    def test_url_passwords_with_a_slash_or_an_at_sign_are_masked(self):
+        at = "@"
+        for command, secret, kept in [
+            ("/opt/w/bin/worker amqp://app:Zk9/aB+cd3==" + at + "rabbit:5672/", "Zk9/aB+cd3==", "amqp://app:***" + at + "rabbit:5672/"),
+            ("/opt/w/bin/worker postgres://app:p" + at + "ssw0rd" + at + "db.internal/x", "ssw0rd", "postgres://app:***" + at + "db.internal/x"),
+            ("/opt/w/bin/worker redis://:PWSEVEN" + at + "cache.internal:6379/0?db=a" + at + "b", "PWSEVEN", "redis://:***" + at + "cache.internal:6379/0?db=a" + at + "b"),
+        ]:
+            with self.subTest(command=command):
+                shown = mem.shown(command)
+                self.assertNotIn(secret, shown)
+                self.assertIn(kept, shown)
+
+    def test_text_that_only_looks_like_a_url_password_is_left_alone(self):
+        at = "@"
+        for command in ["/usr/bin/skopeo copy docker://nginx:1.25" + at + "sha256:abcd dir:/srv/out",
+                        "/usr/bin/curl https://api.internal:443?email=bob" + at + "mail.internal",
+                        "/usr/bin/curl http://host.internal:8080/users/a" + at + "b",
+                        "/usr/bin/curl https://api.internal:8443/path#frag" + at + "x"]:
+            with self.subTest(command=command):
+                self.assertEqual(mem.shown(command), command)
+
 
 class ParsingAndCliTests(unittest.TestCase):
+    def test_bom_is_accepted(self):
+        sample = (SKILL / "assets" / "ps-3.txt").read_bytes()
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ps.txt"
+            path.write_bytes(b"\xef\xbb\xbf" + sample)
+            self.assertNotEqual(cli(str(path)).returncode, 2)
+        self.assertNotEqual(cli("-", stdin="\ufeff" + sample.decode("utf-8")).returncode, 2)
+
+    def test_system_file_with_nothing_recognisable_is_noted(self):
+        rows = ps(SHELL)
+        for junk in ("", "{\"a\": 1}\n", "\x00\x01 binary"):
+            with self.subTest(junk=junk), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "system.txt"
+                path.write_text(junk, encoding="utf-8")
+                result = cli("-", "--system", str(path), stdin=rows)
+                data = json.loads(result.stdout)
+                self.assertEqual(data["system"], {})
+                self.assertTrue(any("--system" in note for note in data["notes"]), data.get("notes"))
+        good = json.loads(cli(str(SKILL / "assets" / "ps-3.txt"), "--system", str(SKILL / "assets" / "system.txt")).stdout)
+        self.assertEqual(good["notes"], [])
+        self.assertEqual(json.loads(cli("-", stdin=rows).stdout)["notes"], [])
+
     def test_elapsed_formats(self):
         self.assertEqual(mem.seconds_of("05:07"), 307)
         self.assertEqual(mem.seconds_of("02:00:00"), 7200)

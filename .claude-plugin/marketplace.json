@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Agent skills that stay out of your context until they are needed.",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "name": "ops",
-      "description": "Kubernetes workload triage and manifest review, Dockerfile review, GitHub Actions hardening and workstation memory triage, each with a dependency-free script.",
+      "description": "Kubernetes workload triage and manifest review, Dockerfile review, GitHub Actions hardening, PostgreSQL migration review, flaky test triage and workstation memory triage, each with a dependency-free script.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -47,7 +47,9 @@
         "./skills/k8s-manifest-review",
         "./skills/dockerfile-review",
         "./skills/github-actions-hardening",
-        "./skills/memory-bloat-triage"
+        "./skills/memory-bloat-triage",
+        "./skills/sql-migration-review",
+        "./skills/flaky-test-triage"
       ]
     },
     {
@@ -63,6 +65,16 @@
         "./skills/masked-session-to-sop",
         "./skills/grounded-synthetic-datasets",
         "./skills/pdf-table-evidence"
+      ]
+    },
+    {
+      "name": "web",
+      "description": "Accessibility audit of HTML markup and a review of security response headers and cookies, each with a dependency-free script.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/html-accessibility-audit",
+        "./skills/http-security-headers"
       ]
     },
     {

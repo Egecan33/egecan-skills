@@ -68,8 +68,8 @@ class InputError(Exception):
 def read_text(path):
     try:
         if path == "-":
-            return sys.stdin.read()
-        with open(path, "r", encoding="utf-8") as handle:
+            return sys.stdin.read().removeprefix("\ufeff")
+        with open(path, "r", encoding="utf-8-sig") as handle:  # a UTF-8 byte order mark is not content
             return handle.read()
     except (OSError, UnicodeDecodeError) as error:
         raise InputError(f"cannot read {path}: {error}")
@@ -81,8 +81,8 @@ def strip_comment(text):
         if quote:
             if char == quote:
                 quote = None
-        elif char in "\"'":
-            quote = char
+        elif char in "\"'" and (index == 0 or not text[index - 1].isalnum()):
+            quote = char  # an apostrophe inside a word, as in it's, opens nothing
         elif char == "#" and (index == 0 or text[index - 1].isspace()):
             return text[:index].rstrip()
     return text.rstrip()

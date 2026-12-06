@@ -61,7 +61,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(self.errors(), [])
 
     def test_description_over_budget(self):
-        self.edit("skills/verify-done/SKILL.md", "not for planning", "not for " + "padding " * 40 + "planning")
+        self.edit("skills/verify-done/SKILL.md", "not for reviewing", "not for " + "padding " * 40 + "reviewing")
         self.assertTrue(any("description over budget" in e for e in self.errors()))
 
     def test_body_over_budget(self):
@@ -222,6 +222,48 @@ class RouterTests(unittest.TestCase):
             result = run(link / "scripts/route.py", "dockerfile runs as root", env=env)
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertEqual(json.loads(result.stdout)["candidates"][0]["skill"], "dockerfile-review")
+
+    def bad_catalog(self, temp, manifest=None, skill_bytes=None):
+        skills = Path(temp) / "cat" / "skills"
+        for name in ("alpha-skill", "beta-skill"):
+            (skills / name).mkdir(parents=True)
+            (skills / name / "SKILL.md").write_text(
+                f"---\nname: {name}\ndescription: Lint a docker file. Use when asked.\n---\n\n# {name}\n", encoding="utf-8")
+        if manifest is not None:
+            (skills.parent / "catalog.json").write_text(manifest, encoding="utf-8")
+        if skill_bytes is not None:
+            (skills / "beta-skill" / "SKILL.md").write_bytes(skill_bytes)
+        return skills
+
+    def test_cli_bad_catalog_is_unusable_input_not_a_traceback(self):
+        env = {k: v for k, v in os.environ.items() if k != "EGECAN_SKILLS_DIR"}
+        script = ROOT / "skills/skill-router/scripts/route.py"
+        cases = [("[]", None), ("{not json", None), ('{"hints": [], "packs": {}}', None),
+                 ('{"hints": {"alpha-skill": "docker"}, "packs": {"p": []}}', None),
+                 ("[" * 100000 + "]" * 100000, None), (None, b"\xff\xfe\x00bad")]
+        for manifest, skill_bytes in cases:
+            with self.subTest(manifest=(manifest or "bad SKILL.md")[:20]), tempfile.TemporaryDirectory() as temp:
+                skills = self.bad_catalog(temp, manifest, skill_bytes)
+                result = run(script, "docker lint", "--catalog", skills, env=env)
+                self.assertEqual(result.returncode, 2, result.stderr[-300:])
+                self.assertIn("error", json.loads(result.stdout))
+
+    def test_cli_minimal_catalog_without_manifest_works(self):
+        env = {k: v for k, v in os.environ.items() if k != "EGECAN_SKILLS_DIR"}
+        with tempfile.TemporaryDirectory() as temp:
+            skills = self.bad_catalog(temp)
+            result = run(ROOT / "skills/skill-router/scripts/route.py", "docker lint", "--catalog", skills, env=env)
+        self.assertEqual(result.returncode, 0, result.stderr[-300:])
+        self.assertEqual(json.loads(result.stdout)["candidates"][0]["pack"], None)
+
+    def test_cli_explicit_catalog_that_does_not_exist_is_not_replaced(self):
+        env = {k: v for k, v in os.environ.items() if k != "EGECAN_SKILLS_DIR"}
+        script = ROOT / "skills/skill-router/scripts/route.py"
+        with tempfile.TemporaryDirectory() as temp:
+            for missing in (Path(temp) / "nowhere" / "skills", Path(temp), ""):
+                result = run(script, "dockerfile runs as root", "--catalog", missing, env=env)
+                self.assertEqual(result.returncode, 2, result.stdout[:200])
+                self.assertIn("error", json.loads(result.stdout))
 
     def test_cli_copied_alone_reports_missing_catalog(self):
         with tempfile.TemporaryDirectory() as temp:

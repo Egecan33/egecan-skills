@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "egecan-skills",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "packs": {
     "essentials": {
       "title": "Essentials",
@@ -29,13 +29,15 @@
     },
     "ops": {
       "title": "Ops",
-      "summary": "Kubernetes triage and manifest review, Dockerfile review, GitHub Actions hardening and workstation memory triage, each with a dependency-free script.",
+      "summary": "Kubernetes triage and manifest review, Dockerfile review, GitHub Actions hardening, PostgreSQL migration review, flaky test triage and workstation memory triage, each with a dependency-free script.",
       "skills": [
         "k8s-workload-triage",
         "k8s-manifest-review",
         "dockerfile-review",
         "github-actions-hardening",
-        "memory-bloat-triage"
+        "memory-bloat-triage",
+        "sql-migration-review",
+        "flaky-test-triage"
       ]
     },
     "evidence": {
@@ -49,6 +51,14 @@
         "masked-session-to-sop",
         "grounded-synthetic-datasets",
         "pdf-table-evidence"
+      ]
+    },
+    "web": {
+      "title": "Web",
+      "summary": "Accessibility audit of HTML markup and a review of security response headers and cookies, each with a dependency-free script.",
+      "skills": [
+        "html-accessibility-audit",
+        "http-security-headers"
       ]
     },
     "studio": {
@@ -402,6 +412,63 @@
       "oyun prototipi",
       "fikirden oynanabilir oyuna",
       "oyun tasarımı ve sanat yönetimi"
+    ],
+    "sql-migration-review": [
+      "postgres migration",
+      "ALTER TABLE lock",
+      "CREATE INDEX CONCURRENTLY",
+      "add column not null",
+      "zero downtime migration",
+      "table rewrite",
+      "lock_timeout",
+      "foreign key NOT VALID",
+      "migration tabloyu kilitler mi",
+      "canlı veritabanında şema değişikliği",
+      "migration incele",
+      "kesintisiz migration"
+    ],
+    "flaky-test-triage": [
+      "flaky test",
+      "intermittent CI failure",
+      "test sometimes fails",
+      "junit xml reports",
+      "rerun until green",
+      "test order dependence",
+      "quarantine test",
+      "random test failure",
+      "arada bir kırılan test",
+      "test bazen geçiyor bazen kalıyor",
+      "kararsız test",
+      "CI rastgele kırmızı"
+    ],
+    "html-accessibility-audit": [
+      "accessibility audit",
+      "a11y",
+      "WCAG",
+      "missing alt text",
+      "form label",
+      "screen reader",
+      "color contrast",
+      "aria role",
+      "keyboard access",
+      "erişilebilirlik denetimi",
+      "alt metni eksik",
+      "ekran okuyucu",
+      "kontrast oranı"
+    ],
+    "http-security-headers": [
+      "security headers",
+      "Content-Security-Policy",
+      "CSP unsafe-inline",
+      "HSTS",
+      "cookie Secure HttpOnly SameSite",
+      "CORS allow origin",
+      "X-Frame-Options clickjacking",
+      "curl -I response headers",
+      "güvenlik başlıkları",
+      "çerez bayrakları",
+      "site başlıklarını incele",
+      "nosniff"
     ]
   }
 }

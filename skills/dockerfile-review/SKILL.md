@@ -25,6 +25,8 @@ Use this when a Dockerfile is added or changed and you want a repeatable review 
 
 ## Run it
 
+Paths are relative to this skill's folder.
+
 ```sh
 python3 scripts/dockerfile_lint.py assets/Dockerfile.bad   # exit 1
 python3 scripts/dockerfile_lint.py assets/Dockerfile.good  # exit 0

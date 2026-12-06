@@ -10,9 +10,9 @@ Most wasted agent work comes from building the wrong thing well. Spend a few min
 ## Workflow
 
 1. Read the repository's own instructions and the code path the request touches. Look at the working tree first, so someone's uncommitted work is not mistaken for the baseline.
-2. Write the definition of done as checks that can fail: a test that should pass, a command with its expected output, a before-and-after example. "Works correctly" is not a check.
+2. Write the definition of done as checks that can fail: a test that should pass, a command with its expected output, a before-and-after example. "Works correctly" is not a check. At least one done-check must fail on the current code: a check that already passes cannot tell the change from no change.
 3. List the assumptions you are making. For each one ask whether a different answer would change what gets built. If it would and the code does not settle it, ask one specific question. If it would not, write the assumption down and move on.
-4. Follow the behavior to its owner and its consumers. Pick the smallest coherent change. Mention an alternative only when it changes the tradeoff, and say what it costs.
+4. Follow the behavior to its owner (the function or module that decides it) and its consumers. Pick the smallest coherent change. Mention an alternative only when it changes the tradeoff, and say what it costs.
 5. Order the steps so each one ends in a check: the step, then how you will know it worked.
 6. Note anything that cannot be undone (a data migration, deleted files, a public interface change) and how to roll it back.
 

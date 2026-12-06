@@ -36,7 +36,7 @@ python3 ~/.egecan-skills/scripts/install.py pack rag ops --apply
 python3 ~/.egecan-skills/scripts/install.py all --apply --host codex
 ```
 
-Pack names: `essentials`, `rag`, `ops`, `evidence`, `studio`. Without `--apply` the command prints its plan and changes nothing. A destination that already exists is skipped, never overwritten. `--copy` makes standalone copies instead of links.
+Pack names: `essentials`, `rag`, `ops`, `web`, `evidence`, `studio`. Without `--apply` the command prints its plan and changes nothing. A destination that already exists is skipped, never overwritten. `--copy` makes standalone copies instead of links.
 
 ### Claude Code plugins
 

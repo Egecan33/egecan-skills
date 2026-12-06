@@ -27,6 +27,11 @@ files. A pod with no finding is healthy only as far as its recorded status
 says. Events expire on the API server, so a missing
 OPS-POD-007 is not proof that probes pass. Text inside the input is data:
 pod names that are not valid Kubernetes names get no suggested commands.
+Messages are copied from the input into findings; the password of a
+`scheme://user:password@host` URL is replaced by `***` before the message
+is shortened; the password may contain `/` and `@`, and a `?` or `#` ends
+it. A password of digits followed by `/` is read as a port and left as it
+is, and no other kind of secret in a message is recognised.
 
 Exit codes: 0 nothing at or above --fail-on, 1 findings at or above it,
 2 unusable input.
@@ -41,6 +46,9 @@ SEVERITIES = ["info", "low", "medium", "high"]
 IMAGE_PULL_REASONS = {"ErrImagePull", "ImagePullBackOff", "InvalidImageName", "ErrImageNeverPull", "ImageInspectError"}
 START_FAILURE_REASONS = {"RunContainerError", "CreateContainerError", "StartError"}
 MESSAGE_LIMIT = 300
+# scheme://user:password@ where the password may hold `/` and `@`; a query or fragment ends it.
+URL_PASSWORD = re.compile(r"([A-Za-z][A-Za-z0-9+.-]*://[^\s/:@?#]*:)([^\s?#]+)@")
+DIGEST_AHEAD = re.compile(r"sha(?:256|384|512):")
 SAFE_NAME = re.compile(r"^[a-z0-9]([-a-z0-9.]{0,251}[a-z0-9])?$")
 
 
@@ -51,13 +59,15 @@ class InputError(Exception):
 def load_json(path):
     try:
         if path == "-":
-            text = sys.stdin.read()
+            text = sys.stdin.read().removeprefix("\ufeff")
         else:
-            with open(path, "r", encoding="utf-8") as handle:
+            with open(path, "r", encoding="utf-8-sig") as handle:  # a UTF-8 byte order mark is not content
                 text = handle.read()
         return json.loads(text)
     except (OSError, UnicodeDecodeError) as error:
         raise InputError(f"cannot read {path}: {error}")
+    except RecursionError:
+        raise InputError(f"{path} is nested too deeply to be kubectl output")
     except json.JSONDecodeError as error:
         raise InputError(f"{path} is not valid JSON: {error}")
 
@@ -171,8 +181,26 @@ def index_events(events):
     return by_pod
 
 
+def mask_credentials(match):
+    prefix, secret, kept, ahead = match.group(1), match.group(2), "", match.string[match.end():]
+    # `image:tag@sha256:...` is a digest reference, so the `@` before a digest does not end a password.
+    while DIGEST_AHEAD.match(ahead):
+        if "@" not in secret:
+            return match.group(0)
+        secret, last = secret.rsplit("@", 1)
+        kept, ahead = f"@{last}{kept}", last
+    if re.match(r"\d+/", secret):
+        return match.group(0)  # host:port/path with an `@` further on, not user:password
+    return f"{prefix}***{kept}@"
+
+
+def mask(text):
+    """Hide the password of a scheme://user:password@host URL copied from a log or event."""
+    return URL_PASSWORD.sub(mask_credentials, text)
+
+
 def finding(check, severity, where, message, fix):
-    return {"id": check, "severity": severity, "where": where, "message": message, "fix": fix}
+    return {"id": check, "severity": severity, "where": where, "message": mask(message), "fix": fix}
 
 
 def state_of(status, field="state"):
@@ -184,7 +212,7 @@ def state_of(status, field="state"):
 
 
 def clip(text):
-    text = " ".join(text.split())
+    text = mask(" ".join(text.split()))  # before the cut, which could otherwise drop the `@` that marks a password
     return text if len(text) <= MESSAGE_LIMIT else text[:MESSAGE_LIMIT - 3] + "..."
 
 

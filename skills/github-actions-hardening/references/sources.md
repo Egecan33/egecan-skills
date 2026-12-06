@@ -16,3 +16,7 @@ The checks and their wording are this skill's own; nothing is copied from the pa
 - The severity levels are this skill's judgement. Using a lower severity for `actions/*` and `github/*` reflects that those actions are published by the platform owner; it is not a statement from the sources.
 - The list of untrusted expression fields in the script is a subset chosen for this script; other event fields can also carry attacker-controlled text.
 - Treating `self-hosted` as a problem only on pull request triggers is a simplification; the secure-use reference advises caution with self-hosted runners more broadly.
+
+## This skill's own measurements
+
+- Validation: the linter was run on 179 public workflow files; rules 004 and 010 had no real examples among them. Recorded in the repository's docs/RELEASE.md.
