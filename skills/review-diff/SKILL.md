@@ -14,7 +14,7 @@ A review is worth reading when each finding says what input breaks, what happens
 3. Trace changed inputs and outputs through the contracts they touch, including error paths, empty and boundary values, and concurrent callers.
 4. Check whether a test covers the behavior most likely to regress. Run the safe, relevant checks if you can, and record what happened. Running the base revision beside the new one on the same input is the cheapest proof that a behavior is a regression and not older than the change. A test that still passes without the fix is a finding too.
 5. For each candidate finding write the trigger, the consequence and the location. Then look for the thing that would make it a non-issue: a guard upstream, a type that forbids the input, a test that already covers it. Drop findings that do not survive.
-6. Order by impact. Blocker: data loss, security exposure, wrong result or crash on ordinary input. Major: wrong on a realistic edge case, or a broken contract for existing callers. Minor: correct but fragile. If you cannot name the trigger and the consequence, ask it as a question. Label a defect that predates the change as pre-existing. Keep optional cleanup separate from defects.
+6. Order by impact. Blocker: data loss, security exposure, wrong result or crash on ordinary input. Major: wrong on a realistic edge case, or a broken contract for existing callers. Minor: correct but fragile. If you cannot name the trigger and the consequence, ask it as a question. A defect that predates the change keeps its severity and is also marked pre-existing. Keep optional cleanup separate from defects.
 
 Use [the finding guide](references/findings.md) when wording a finding is hard or time is short.
 
